@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc52
+# Portable edition scope — 0.1.0rc53
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -180,3 +180,7 @@ Original eight-state Rust gate reused, independent exhaustive 65,536-state test;
 ## Basic documents
 
 Native document-format generation ported: DOCX, literal-cell XLSX, optional Cairo/Pango PDF, bounded ZIP/XML and isolated Poppler read. Explicit file creation without overwrite; no macro/formula execution, OCR or visual quality certification.
+
+## Ephemeral semantic memory
+
+Optional native E5 CPU worker, pinned separate ONNX/tokenizer, scoped canonical session/range, derived vectors only in memory. Bilingual retrieval verified on synthetic messages. Explicit privacy opt-outs and stale source checks; similarity is not evidence of truth.

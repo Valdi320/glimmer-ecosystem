@@ -29,7 +29,7 @@ No models, permissions or external services are installed or activated automatic
 |---|---|
 | Conversation and planning | `assistant`, `chat`, `route`, `plan` — [adaptive planning](SMART-PLAN.md), [chat](CHAT.md) |
 | Plans supported by public evidence | `evidence-plan`, `research-evidence`, `web-evidence`, `local-search` — [research](RESEARCH.md), [evidence planning](EVIDENCE-PLAN.md), [optional search](LOCAL-SEARCH.md), [web evidence](WEB-EVIDENCE.md) |
-| History and memory | `sessions`, `memory-chat`, `session-transfer` — [sessions](SESSIONS.md), [memory](MEMORY.md), [context](CONTEXT-MEMORY.md), [private transfer](SESSION-TRANSFER.md) |
+| History and memory | `sessions`, `semantic-memory`, `memory-chat`, `session-transfer` — [sessions](SESSIONS.md), [memory](MEMORY.md), [context](CONTEXT-MEMORY.md), [private transfer](SESSION-TRANSFER.md) |
 | Recoverable goals | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [goals](GOALS.md), [step](GOAL-WORKER.md), [run](GOAL-RUN.md), [recovery](GOAL-INSPECT.md) |
 | Project tools | `permissions`, `tool-chat`, `project-map`, `project-propose` — [permissions](CAPABILITIES.md), [model tools](TOOL-CHAT.md), [source map](PROJECT-MAP.md), [change proposal](PROJECT-PROPOSE.md) |
 | Approved writes | `patch`, `bundle-patch`, `save-code` — [single file](PROJECT-PATCH.md), [bundle](BUNDLE-PATCH.md), [save code](GUIDED-SAVE.md) |
@@ -65,3 +65,5 @@ MIT covers the original project code and adapted original guides. External tools
 [ProofGate regression evidence / evidencia de regresión](PROOF-QA.md).
 
 [Documents / documentos](DOCUMENTS.md).
+
+[Semantic memory / memoria semántica](SEMANTIC-MEMORY.md).

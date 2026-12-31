@@ -66,11 +66,13 @@ def thread_note(text):
 # marker. This deliberately does not attempt semantic secret recognition.
 _EN_PRIVATE=re.compile(r"\b(?:(?:do not|don't|never) (?:save|store|remember|record|index)\b[^.!?;]{0,80}(?:memory|history|this|that|outside)|(?:keep|save|remember) (?:this|that|it) (?:only )?(?:private|in this (?:thread|chat|session) only)|only (?:in|for) this (?:thread|chat|session))\b",re.I)
 _ES_PRIVATE=re.compile(r"\b(?:no (?:quiero que )?(?:guardes|memorices|anotes|recuerdes|indices) (?:esto|eso)|(?:solo|solamente|exclusivamente) (?:en|dentro de) (?:este (?:hilo|chat)|esta (?:sesion|conversacion))|mant[eé]n(?:lo|la)? (?:en )?privado)\b",re.I)
+# Common Spanish/Spanglish opt-out spelling, explicit target only.
+_ES_NO_INDEX=re.compile(r"\b(?:no|nunca) (?:quiero que )?(?:indexes|indexes?lo|indexe|indexes?la|indices|indexar) (?:esto|eso|esta nota|esta conversacion|este texto|este mensaje|en el historial)\b")
 def safe_message(msg):
  if not isinstance(msg,dict) or msg.get('role') not in ('user','assistant'):return None
  val=msg.get('content')
  if not isinstance(val,str) or not val.strip() or contains_secret(val):return None
- if msg['role']=='user' and (thread_note(val) or _NO_INDEX.search(val) or _EN_PRIVATE.search(val) or _ES_PRIVATE.search(norm(val))):return None
+ if msg['role']=='user' and (thread_note(val) or _NO_INDEX.search(val) or _EN_PRIVATE.search(val) or _ES_PRIVATE.search(norm(val)) or _ES_NO_INDEX.search(norm(val))):return None
  return val
 
 def history_view(messages):

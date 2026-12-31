@@ -1,0 +1,19 @@
+# Semantic memory / memoria semántica
+
+Optional CPU-only ephemeral retrieval from one explicitly selected portable session. It reuses the native E5 embedding worker and 320-character chunks with 240-character stride. No GPU, network, automatic model downloads, background service or persistent vector index. The selected session is filtered through the existing privacy view; it is rechecked after inference. The returned reference and SHA correspond to canonical message text and can be verified by the existing memory source command. A similarity score is only a retrieval candidate, not factual proof.
+
+## Separately installed trusted dependencies
+
+The exact quantized model and tokenizer are available upstream:
+- [Xenova multilingual-e5-small quantized ONNX](https://huggingface.co/Xenova/multilingual-e5-small/blob/main/onnx/model_quantized.onnx), expected SHA-256 `f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193`.
+- [Tokenizer](https://huggingface.co/Xenova/multilingual-e5-small/blob/main/tokenizer.json), expected SHA-256 `0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39`.
+
+Install them separately under their original terms. No weights are bundled. The tested runtime is a trusted standalone UV Python 3.13 root with separate site-packages containing numpy 2.3.4, onnxruntime 1.23.2 and tokenizers 0.22.1. Dependencies are not fetched or installed by Glimmer. Use the actual root and site-packages paths; they are mounted read-only along with the exact two model files. The model uses CPUExecutionProvider exclusively.
+
+```sh
+printf '%s' 'Where did we discuss electric motorcycle range?' | ./glimmer semantic-memory --store /absolute/private/sessions --session SESSION_ID --python-root /absolute/cpython-3.13.15-linux-x86_64-gnu --packages /absolute/site-packages --model /absolute/model_quantized.onnx --tokenizer /absolute/tokenizer.json --confirm-local-embedding
+```
+
+At most 96 selected messages and 128 chunks per run. For long sessions specify `--start` and `--end` (exclusive) and smaller ranges; it refuses a larger range rather than silently leaving out messages. Use `--role user` to retrieve only user messages; `--min-score` changes the relevance cutoff (default 0.78). It does not summarize automatically, retrieve across other sessions, or infer that a hit is true.
+
+En español: busca por significado, no solo por palabras exactas, sobre una sesión escogida. Usa un modelo multilingüe y devuelve la referencia al texto original. Se ocultan las notas excluidas, no se guarda un índice persistente y no se envía el historial por internet.

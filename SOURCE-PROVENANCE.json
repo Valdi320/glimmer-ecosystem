@@ -439,5 +439,16 @@
     "file": "glimmer_core/documents_qa.py",
     "source_name": "Original portable document adapter using existing descriptor and isolated CPU laboratory",
     "adaptation": "Explicit read/create, bounded archive and XML, Poppler in offline sandbox, atomic no-overwrite candidate, digest and text-extraction observations. No private inputs bundled."
+  },
+  {
+    "file": "glimmer_core/e5_worker.py",
+    "source_name": "Native local E5 CPU embedding worker (original e5_worker.py)",
+    "source_sha256": "5b1ca1b343a401c1a277c8131372e6add6e90129651ff8db37e58a5032b3dc5a",
+    "adaptation": "Explicit read-only model/tokenizer mounts, isolated dependency path, one inference thread, 12-vector batch bound. No weights or user history included."
+  },
+  {
+    "file": "glimmer_core/semantic_memory.py",
+    "source_name": "Portable ephemeral retrieval using native E5 worker, native chunking and canonical portable memory source verification",
+    "adaptation": "Explicit session/range and local disclosure, bounded CPU embeddings, SHA-pinned model/tokenizer, vector validation, ranking and original message source recheck. Similarity not factual evidence; no persistent derived index."
   }
 ]
