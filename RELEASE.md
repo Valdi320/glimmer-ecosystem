@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc75
+# Portable edition scope — 0.1.0rc76
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -364,3 +364,18 @@ subject-bearing clauses within the same quote limit, the real model correctly
 reviewed both 45 km and 120 euros with their distinct source references.
 This is one real positive trial plus the earlier useful negative controls,
 not a claim of universal factual accuracy.
+
+
+## RC76 — optional shared local runtime FIFO
+
+A caller can explicitly use a common private queue directory for cooperating
+runtime launches. Strictly increasing tickets, FIFO admission, atomic durable
+state under a private transaction lock, bounded wait and same-boot/PID-namespace
+identity prevent ordinary concurrent admissions. Dead waiting owners are pruned
+only after identity checks; an active orphan stays blocked, because its child
+may still run. No arbitrary command runner, automatic orphan unlock, private
+scheduler or new resource permission. Existing per-runtime lock, six-sample
+preflight, port checks, and monitor remain in force. 14 new tests cover real
+process contention, cancellation and orphan/invalid-state controls; two actual
+CPU runtime launches using an inert mock engine also obtained tickets in order
+and returned the queue empty. This is not a real inference benchmark.

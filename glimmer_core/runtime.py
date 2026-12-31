@@ -1,5 +1,5 @@
 import argparse, contextlib, dataclasses, fcntl, json, os, pathlib, re, signal, socket, stat, subprocess, sys, time
-from . import secure_files
+from . import secure_files,runtime_fifo
 
 # Portable adapter of the installed launcher resource thresholds.
 KIB = 1024
@@ -149,12 +149,19 @@ def run(args):
     if any(not x.is_dir() for x in libs):raise ValueError("Explicit library directories must exist.")
     cmd=command(engine,model,key,args.port,args.alias,args.context,args.backend,args.profile,draft)
     ram_required=max(args.min_ram_mib, (model.stat().st_size+MIB-1)//MIB+2048 if args.backend=="cpu" else 8192)
+    queue_dir=getattr(args,"queue_dir",None)
+    queue_wait=getattr(args,"queue_wait",None)
+    if queue_wait is not None and not queue_dir:raise ValueError("Queue wait requires an explicit queue directory.")
+    if queue_dir and pathlib.Path(queue_dir).expanduser().resolve()==state.resolve():raise ValueError("Queue and engine state directories must be separate.")
     sample=lambda:read_sample(args.backend,args.index,args.block_process)
     stop=[False]
     def mark(*_):stop[0]=True
     old_sig={s:signal.signal(s,mark) for s in (signal.SIGINT,signal.SIGTERM)}
     try:
-        with runtime_lock(state) as parent:
+        turn=runtime_fifo.lease(queue_dir,queue_wait if queue_wait is not None else 60,lambda:stop[0]) if queue_dir else contextlib.nullcontext(None)
+        if queue_dir:print("Waiting for shared runtime FIFO.",flush=True)
+        with turn as ticket, runtime_lock(state) as parent:
+            if ticket is not None:print("Granted cooperative runtime ticket "+str(ticket.number)+".",flush=True)
             samples=[]
             for _ in range(6):
                 if stop[0]:return 0
@@ -174,7 +181,13 @@ def run(args):
             print("Starting owned local server at http://127.0.0.1:"+str(args.port)+"; private engine log created.",flush=True)
             with os.fdopen(fd,"wb") as log:
                 p=subprocess.Popen(cmd,env=env,cwd=state,stdin=subprocess.DEVNULL,stdout=log,stderr=log)
-                rc,reason=supervise(p,sample,samples[-1].swap_used_kib,args.backend,lambda:stop[0],time.monotonic()+args.seconds)
+                try:rc,reason=supervise(p,sample,samples[-1].swap_used_kib,args.backend,lambda:stop[0],time.monotonic()+args.seconds)
+                finally:
+                    if ticket is not None:
+                        try:
+                            if p.poll() is None:ticket.retain()
+                        except BaseException:
+                            ticket.retain();raise
             if reason:print("Stopped for resource protection: "+reason,file=sys.stderr)
             return rc
     finally:
@@ -185,6 +198,7 @@ def main():
     sub=parser.add_subparsers(dest="action",required=True)
     info=sub.add_parser("inspect")
     info.add_argument("--backend",choices=("cpu","cuda"),default="cpu");info.add_argument("--index",type=int,default=0)
+    q=sub.add_parser("queue-status");q.add_argument("--queue-dir",required=True)
     p=sub.add_parser("serve")
     p.add_argument("--engine",required=True);p.add_argument("--model",required=True);p.add_argument("--key-file",required=True);p.add_argument("--state-dir",required=True)
     p.add_argument("--backend",choices=("cpu","cuda"),default="cpu");p.add_argument("--index",type=int,default=0)
@@ -192,10 +206,14 @@ def main():
     p.add_argument("--port",type=int,default=18119);p.add_argument("--alias",default="local-model");p.add_argument("--context",type=int,default=32768)
     p.add_argument("--min-vram-mib",type=int,default=0);p.add_argument("--min-ram-mib",type=int,default=8192);p.add_argument("--seconds",type=int,default=43200)
     p.add_argument("--library-dir",action="append",default=[]);p.add_argument("--block-process",action="append",default=[])
+    p.add_argument("--queue-dir");p.add_argument("--queue-wait",type=int)
     args=parser.parse_args()
     try:
         if args.action=="inspect":
             print(json.dumps(dataclasses.asdict(read_sample(args.backend,args.index,[]))));return 0
+        if args.action=="queue-status":
+            with runtime_fifo.Queue(args.queue_dir) as queue:print(json.dumps(queue.status()))
+            return 0
         return run(args)
     except (ValueError,RuntimeError,OSError,subprocess.SubprocessError) as e:
         print("Runtime refused or stopped: "+type(e).__name__+": "+str(e)[:300],file=sys.stderr);return 2

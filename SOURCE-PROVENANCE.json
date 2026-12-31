@@ -586,5 +586,11 @@
     "source_name": "facts.py",
     "source_sha256": "23e2fadc27bc3f25768bc59db364eb5c48fb9cdde76a99afcfddd5a8fea437ea",
     "adaptation": "Port separate claim review and citation-local literal number checks to the existing selected-source report. No native resolver, source catalog, private question data, or automatic web disclosure."
+  },
+  {
+    "file": "glimmer_core/runtime_fifo.py",
+    "source_name": "native FIFO scheduler",
+    "source_sha256": "85edc4550b5be4b741b32c22f6ee6157fc66ece0553ad4c99d2ff5f86ab22128",
+    "adaptation": "Portable bounded shared runtime ticket queue inspired by monotonic tickets, PID identity, atomic locked state and conservative orphan handling. No private paths, engine reservation scripts, game special cases, arbitrary command runner or production scheduler controls."
   }
 ]
