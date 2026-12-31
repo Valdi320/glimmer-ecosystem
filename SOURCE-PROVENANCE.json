@@ -616,5 +616,11 @@
     "source_name": "code_lab.py",
     "source_sha256": "7cf9a2735b508e94c028d35a966e3352986650da751c94854b187348882b0137",
     "adaptation": "Port SQLite fixture execution into the existing fixed offline sandbox, with separate setup/read-only authorizers, exact ordered row/column oracle and resource limits. No native database paths, production data or live database access."
+  },
+  {
+    "file": "glimmer_core/sql_qa.py",
+    "source_name": "code_lab.py",
+    "source_sha256": "7cf9a2735b508e94c028d35a966e3352986650da751c94854b187348882b0137",
+    "adaptation": "Port existing database read-only mode with stricter closed rollback-mode snapshot, explicit private path/hash/consents, sidecar rejection, immutable sandbox copy, schema and authorizer restrictions, and revalidation after execution. No access to live WAL files."
   }
 ]

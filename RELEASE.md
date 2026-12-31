@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc80
+# Portable edition scope — 0.1.0rc81
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -438,3 +438,5 @@ numeric tokens was separately rejected by the reviewer. This is a document-
 specific positive and negative check, not external fact verification.
 
 RC80 ports the native SQLite fixture laboratory as `sql-qa`: explicit in-memory setup, one read-only query, exact columns and ordered rows, bounded output and independent oracle. No real database file is opened, no attachment or extension, and no host fallback. See [SQL QA](SQL-QA.md).
+
+RC81 adds explicitly selected, owner-private, hash-pinned closed SQLite snapshot reading. The original is never opened by SQLite; a verified immutable copy is queried in the offline sandbox, with source identity and sidecar checks before and after. WAL-mode files and complex schemas are refused. [SQL QA](SQL-QA.md).
