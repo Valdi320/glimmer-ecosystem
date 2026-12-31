@@ -1,5 +1,5 @@
 """Generate a bounded built-in garment simulation with trusted Muslin 2.1.0."""
-import argparse,hashlib,json,math,os,pathlib,sys,tempfile
+import argparse,hashlib,json,os,pathlib,sys,tempfile
 from . import bob_asset,bob_build,code_qa,secure_files,session_transfer,model_profiles
 
 TEMPLATES=("tshirt","panel","drape","stack","layered","ensemble")
@@ -42,6 +42,8 @@ def normalize(report,spec):
         out[k]=s[k]
     if any(a>b for a,b in zip(out["bounds_min_m"],out["bounds_max_m"])):raise ValueError("Inverted bounds.")
     if s.get("self_collision") is not True:raise ValueError("Self collision disabled.")
+    if s.get("fabric")!=spec["fabric"].replace("-","_") or s.get("body_size")!={"s":"small","m":"medium","l":"large"}[spec["body_size"]]:raise ValueError("Requested preset not observed.")
+    out.update(fabric=s["fabric"],body_size=s["body_size"])
     return out
 
 def checked(phase):
