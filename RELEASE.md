@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc63
+# Portable edition scope — 0.1.0rc64
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -246,3 +246,10 @@ Natural-language request to reviewed exact image schema; explicit local
 disclosure, locked fields, exact literal visible text from the request,
 reference digest not disclosed, clarification/no action when missing.
 Actual DFlash examples verified; no generation without separate owner approval.
+
+## Adopted skill project templates and pinned bundles
+
+Explicit project input path and fixed bounded read-only template files, full
+pinned runtime bundle mounted separately where a tool needs adjacent libraries.
+Actual Blood 0.0.28 offline check and test verification, incorrect test refused.
+No generic postprocessor or automatic installation.

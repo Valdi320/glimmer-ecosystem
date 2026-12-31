@@ -20,6 +20,58 @@ def trusted_binary(value):
     with secure_files.directory_fd(p.parent):
         if p.is_symlink() or not p.is_file() or not os.access(p,os.X_OK):raise ValueError("Trusted real executable required.")
     return p
+def work_path(value):
+    v=text(value,200)
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*(?:/[a-zA-Z0-9][a-zA-Z0-9._-]*){0,7}",v):
+        raise ValueError("Bounded relative project path required.")
+    p=pathlib.PurePosixPath(v)
+    if p.is_absolute() or any(x in (".","..") or x.startswith(".") for x in p.parts):
+        raise ValueError("Invalid project path.")
+    return p
+
+def project_of(project,extension):
+    if not isinstance(project,dict) or set(project)!={"input_path","files"} or not isinstance(project["files"],dict) or len(project["files"])>16:
+        raise ValueError("Invalid project template.")
+    source=work_path(project["input_path"])
+    if source.suffix!=extension:raise ValueError("Input extension differs from template.")
+    all_paths=[source];total=0
+    for name,value in project["files"].items():
+        p=work_path(name);text(value,16000,empty=True);total+=len(value.encode())
+        all_paths.append(p)
+    if total>64000 or len(set(all_paths))!=len(all_paths):
+        raise ValueError("Duplicate or oversized project template.")
+    for p in all_paths:
+        if any(other!=p and p in other.parents for other in all_paths):raise ValueError("Project file/directory collision.")
+    return source
+
+def bundle_spec(r):
+    if "bundle" not in r:return None
+    b=r["bundle"]
+    if not isinstance(b,dict) or set(b)!={"root","entry","tree_sha256"} or not isinstance(b["tree_sha256"],str) or not HASH.fullmatch(b["tree_sha256"]):
+        raise ValueError("Explicit pinned runtime bundle required.")
+    root=pathlib.Path(text(b["root"],4096));entry=work_path(b["entry"])
+    if not root.is_absolute() or ".." in root.parts or root==pathlib.Path(root.anchor) or root==pathlib.Path.home() or len(root.parts)<3:
+        raise ValueError("Select dedicated runtime directory.")
+    if root/entry!=pathlib.Path(r["executable"]):raise ValueError("Executable is not the selected bundle entry.")
+    with secure_files.directory_fd(root):pass
+    return root,entry
+
+def observed_bundle(r):
+    info=bundle_spec(r)
+    if info is None:return None
+    # Reuse the image adapter's general-purpose bounded file tree hashing.
+    # This path only fingerprints the selected local runtime; no GPU action.
+    from . import image_engine
+    root,entry=info
+    snapshot=image_engine.snapshot(root);h=hashlib.sha256()
+    for rel,fp in snapshot:
+        leaf,d=image_engine.file_digest(root/rel,image_engine.MAX_ENGINE_BYTES)
+        if d!=fp:raise ValueError("Runtime bundle changed.")
+        h.update(rel.encode()+b"\0"+bytes.fromhex(leaf))
+    if h.hexdigest()!=r["bundle"]["tree_sha256"] or image_engine.snapshot(root)!=snapshot:
+        raise ValueError("Runtime bundle fingerprint mismatch.")
+    return root,entry,snapshot
+
 def validate(m):
     if not isinstance(m,dict) or set(m)!={"id","name","version","aliases","purpose","guide","sources","runtime"}:raise ValueError("Invalid skill manifest.")
     sid_of(m["id"])
@@ -34,24 +86,28 @@ def validate(m):
         if p.scheme!="https" or not p.hostname or p.username or p.password or p.fragment:raise ValueError("HTTPS source link without credentials required.")
     r=m["runtime"]
     if r is None:return m
-    if not isinstance(r,dict) or set(r)!={"executable","sha256","operations"} or not isinstance(r["sha256"],str) or not HASH.fullmatch(r["sha256"]):raise ValueError("Invalid executable manifest.")
-    trusted_binary(r["executable"]);ops=r["operations"]
+    if not isinstance(r,dict) or not {"executable","sha256","operations"}<=set(r)<={"executable","sha256","operations","bundle"} or not isinstance(r["sha256"],str) or not HASH.fullmatch(r["sha256"]):raise ValueError("Invalid executable manifest.")
+    trusted_binary(r["executable"]);bundle_spec(r);ops=r["operations"]
     if not isinstance(ops,dict) or not 1<=len(ops)<=12:raise ValueError("Explicit fixed operations required.")
     for op,o in ops.items():
         sid_of(op)
-        if not isinstance(o,dict) or set(o)!={"argv","extension","description","smoke_input","smoke_output"}:raise ValueError("Invalid operation.")
+        if not isinstance(o,dict) or not {"argv","extension","description","smoke_input","smoke_output"}<=set(o)<={"argv","extension","description","smoke_input","smoke_output","project"}:raise ValueError("Invalid operation.")
         text(o["description"],500);text(o["smoke_input"],8000);text(o["smoke_output"],4000)
         if not isinstance(o["extension"],str) or not re.fullmatch(r"\.[a-z0-9]{1,12}",o["extension"]):raise ValueError("Invalid extension.")
+        project=project_of(o["project"],o["extension"]) if "project" in o else None
         args=o["argv"]
-        if not isinstance(args,list) or not 1<=len(args)<=25 or args.count("{input}")!=1:raise ValueError("Exactly one input placeholder required.")
+        if not isinstance(args,list) or not 1<=len(args)<=25 or args.count("{input}") not in ((0,1) if project is not None else (1,)):
+            raise ValueError("Exact input placeholder or explicit project template required.")
         for arg in args:
-            if arg!="{input}" and not re.fullmatch(r"[A-Za-z0-9._+=,-]{1,150}",text(arg,150)):raise ValueError("Only fixed path-free argument tokens allowed.")
+            if arg=="{input}" or (project is not None and arg=="/work"):continue
+            if not re.fullmatch(r"[A-Za-z0-9._+=,-]{1,150}",text(arg,150)):raise ValueError("Only fixed path-free argument tokens allowed.")
     return m
 
 def observed_binary(m):
     if m["runtime"] is None:return None
     r=m["runtime"];p=trusted_binary(r["executable"])
     if proof_qa.file_hash(p)!=r["sha256"]:raise ValueError("Executable fingerprint mismatch.")
+    observed_bundle(r)
     return p
 
 def invoke(m,op,source,runner=code_qa.run_isolated):
@@ -60,13 +116,24 @@ def invoke(m,op,source,runner=code_qa.run_isolated):
     source=text(source,32000,empty=True);o=m["runtime"]["operations"][op]
     code_qa.check_dependencies()
     with tempfile.TemporaryDirectory(prefix="glimmer-adopted-skill-") as directory:
-        w=pathlib.Path(directory);p=w/("input"+o["extension"]);raw=source.encode();p.write_bytes(raw);p.chmod(0o600)
-        pre=runner(w,["/usr/bin/python3","-I","-B","-c",code_qa.PREFLIGHT,os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],timeout=5,adopted=binary,label="skill-preflight")
+        w=pathlib.Path(directory);project=o.get("project")
+        filename=project_of(project,o["extension"]) if project is not None else pathlib.PurePosixPath("input"+o["extension"])
+        contents={pathlib.PurePosixPath(k):v.encode() for k,v in (project["files"].items() if project else [])}
+        contents[filename]=source.encode()
+        for rel,raw in contents.items():
+            dest=w/rel;dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+            dest.write_bytes(raw);dest.chmod(0o600)
+        bundle=observed_bundle(m["runtime"])
+        mounts={"adopted":binary} if bundle is None else {"adopted_bundle":bundle[0]}
+        exe="/opt/adopted-binary" if bundle is None else "/opt/adopted-bundle/"+bundle[1].as_posix()
+        pre=runner(w,["/usr/bin/python3","-I","-B","-c",code_qa.PREFLIGHT,os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],timeout=5,label="skill-preflight",**mounts)
         if not proof_qa.clean(pre) or pre["output"].strip()!="GLIMMER_SANDBOX_OK":raise ValueError("Skill sandbox unavailable.")
-        args=["/opt/adopted-binary",*[("/work/"+p.name) if x=="{input}" else x for x in o["argv"]]]
-        r=runner(w,args,timeout=10,adopted=binary,label="skill-operation")
-        with secure_files.directory_fd(w) as fd:
-            if secure_files.read_at(fd,p.name,32000)!=raw:raise ValueError("Input changed.")
+        args=[exe,*[("/work/"+filename.as_posix()) if x=="{input}" else x for x in o["argv"]]]
+        r=runner(w,args,timeout=10,label="skill-operation",**mounts)
+        for rel,raw in contents.items():
+            dest=w/rel
+            with secure_files.directory_fd(dest.parent) as fd:
+                if secure_files.read_at(fd,dest.name,32000)!=raw:raise ValueError("Input or template changed.")
     if observed_binary(m)!=binary:raise ValueError("Executable changed.")
     return {"ok":proof_qa.clean(r),"returncode":r["returncode"],"timeout":r["timeout"],"output_incomplete":r["output_incomplete"],"untrusted_output":r["output"]}
 

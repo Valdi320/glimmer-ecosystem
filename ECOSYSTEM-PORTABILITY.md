@@ -55,3 +55,8 @@ verified all-or-nothing publication into a new directory; edit stays single.
 RC63 adds local model natural-language image proposal with explicit locked
 parameters and a separate reviewed generation step. The interpretation does
 not execute the image engine.
+
+RC64 adds native project-template operations and pinned adjacent runtime bundles
+to the existing adopted skills registry; tested with Blood and its standard
+library. Arbitrary post scripts / additional compiler-specific dependencies
+remain outside this version.

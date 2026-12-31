@@ -520,5 +520,11 @@
     "source_name": "photo_image.py",
     "source_sha256": "1e87280543285a0b67b1b53ebae3297a4f0d42722f98000cbf9155233e8da1cc",
     "adaptation": "Port model-assisted visual composition into explicit review-only request schema and deterministic plan; no session disclosure or generation before separate owner confirmation."
+  },
+  {
+    "file": "glimmer_core/adopted_skills.py",
+    "source_name": "skill_registry.py",
+    "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
+    "adaptation": "Port fixed project template inputs and explicitly pinned complete runtime bundle; use exact smoke output and read-only isolated workspace. No private manifest or arbitrary postprocessor."
   }
 ]
