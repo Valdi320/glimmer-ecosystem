@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc47
+# Portable edition scope — 0.1.0rc48
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -160,3 +160,7 @@ RC45 adds isolated Bob-Pipe candidate generation, checked structural inspection,
 RC46 adds the explicit Bob-Pipe guide and local-model generation with bounded retries, trusted offline Bob evaluation and independent optional geometric criteria; only a verified new candidate is created.
 
 RC47 adds isolated Sculta geometric contact critique and an optional independent contact oracle before Bob guided generation. Real tests distinguish flush contact, gap and volumetric intersection even when Sculta's generic clean flag is true for a gap.
+
+## Muslin garment QA
+
+Optional separately installed Muslin 2.1.0 and Bob 1.4, bounded template simulation and structural inspection of a new GLB. No wearable or visual certification, no production replacement.

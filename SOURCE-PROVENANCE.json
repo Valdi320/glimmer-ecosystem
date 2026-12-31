@@ -402,5 +402,10 @@
     "file": "glimmer_core/sculta_qa.py",
     "source_name": "new original adapter to separately installed Sculta 0.6.0, using its actual documented CLI and existing Bob-guided workflow",
     "adaptation": "Read-only no-fs strict visual/general/mechanical/print critique, typed contacts and independent operator contact oracle, optional pre-Bob guided repair with exact script digest. No visual or physical simulation certification."
+  },
+  {
+    "file": "glimmer_core/muslin_qa.py",
+    "source_name": "Original bounded adapter to separately installed Muslin 2.1.0 and Bob 1.4 via documented CLI",
+    "adaptation": "Built-in patterns only; validated metrics and matching triangle count, explicit trusted runtimes, CPU-only isolation and exact no-overwrite GLB candidate. No visual, settled or wearable certification."
   }
 ]
