@@ -80,3 +80,6 @@ Consulta [GOAL-WORKER.md](GOAL-WORKER.md). Reserva antes de llamar al modelo, co
 
 ## Metas de varios pasos
 Consulta [GOAL-RUN.md](GOAL-RUN.md). Encadena 1–8 pasos de texto expresamente autorizados. Cada paso deja recibo y descuenta tiempo; cualquier pausa, error o revisión nueva detiene la secuencia.
+
+## Verificación de lenguajes compilados
+Consulta [COMPILED-LANGUAGES.md](COMPILED-LANGUAGES.md). C ejecutado, C++ compilado y Rust enlazado verificados con toolchains explícitas. C++ enlazado con Zig rechazado por tiempo; no se instala nada ni se retiran límites.

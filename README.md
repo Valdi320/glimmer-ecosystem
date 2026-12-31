@@ -89,3 +89,6 @@ See [GOAL-WORKER.md](GOAL-WORKER.md), or `glimmer goal-step --help`. Reserve the
 
 ## Bounded multi-step text goals
 See [GOAL-RUN.md](GOAL-RUN.md). Explicitly chain 1–8 local text steps, each conservatively budgeted and durable. No automatic retries, external actions or queue start.
+
+## Compiled language verification
+See [COMPILED-LANGUAGES.md](COMPILED-LANGUAGES.md). Explicit already installed trusted Zig/Rust toolchains enable C tests, C++ compile checks and Rust linked user-case tests. Default compilation cap 10s; optional up to 20s, unchanged resource limits.

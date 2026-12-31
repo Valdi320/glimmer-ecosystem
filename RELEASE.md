@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc13
+# Portable edition scope — 0.1.0rc14
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -77,3 +77,8 @@ Independent integrated verification: 185/185 Python tests including QA and proce
 Explicit 1–8 local text steps, exact revisions, deterministic per-run operation IDs and conservative time reservation. A used run ID cannot be replayed automatically; no external actions, automatic completion or queue transfer.
 
 Independent integrated verification: 196/196 Python tests including real QA and durable process tests. A real compatible CUDA DFlash2 session executed two consecutive authorized text steps, correctly preserved the fictional code from the first in the second, finalized two receipts, reserved 90 of 180 seconds, and rejected replay without changing state. No external actions or automatic queue start.
+
+## Compiled language verification
+Optional explicit trusted Zig release supplies C compile/test, C++ object compile and Rust linked tests. Compilation cap defaults to 10 seconds, opt-in 20 seconds without changing CPU/memory/task caps. C++ Zig linked execution refused. Independent hidden user oracles remain unchanged.
+
+Independent integrated verification: 210/210 tests, including actual isolated compiled language fixtures. Real compatible CUDA DFlash2 session: C four hidden cases after one invalid model proposal was corrected; linked Rust three hidden cases on first proposal. C++ Zig compile validated; linked C++ Zig refused under limits. No compiler redistribution, no reduced safety limits.

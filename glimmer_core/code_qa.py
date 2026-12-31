@@ -20,6 +20,7 @@ MAX_INPUT=32_000
 MAX_OUTPUT=32_000
 MAX_CASES=8
 MAX_TIMEOUT=10
+MAX_COMPILE_TIMEOUT=20
 ARTIFACT_LIMIT=8*1024*1024
 PREFLIGHT="""import os,sys
 assert os.environ.get('HOME')=='/tmp'
@@ -30,6 +31,8 @@ assert not os.path.exists('/dev/nvidia0')
 assert os.readlink('/proc/self/ns/net')!=sys.argv[1]
 assert os.readlink('/proc/self/ns/pid')!=sys.argv[2]
 assert os.statvfs('/usr').f_flag & os.ST_RDONLY
+for optional in ('/opt/rust','/opt/zig'):
+ if os.path.exists(optional): assert os.statvfs(optional).f_flag & os.ST_RDONLY
 print('GLIMMER_SANDBOX_OK')
 """
 PY_CHECK="import pathlib; compile(pathlib.Path('/work/main.py').read_text(encoding='utf-8'),'/work/main.py','exec')"
@@ -84,12 +87,31 @@ def trusted_rust_toolchain(path):
     return p
 
 
+def trusted_zig_toolchain(path):
+    if path is None:return None
+    p=pathlib.Path(path)
+    arch=os.uname().machine
+    if not p.is_absolute() or ".." in p.parts or not re.fullmatch(r"zig-"+re.escape(arch)+r"-linux-[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?",p.name):
+        raise ValueError("Select exact trusted Zig release directory.")
+    with secure_files.directory_fd(p):
+        binary=p/"zig"
+        if binary.is_symlink() or not binary.is_file() or not os.access(binary,os.X_OK):
+            raise ValueError("Invalid Zig executable.")
+        for part in ("lib/std","lib/libc","lib/libcxx"):
+            with secure_files.directory_fd(p/part):pass
+    return p
+
+# Fixed trusted shim translating the rustc linker invocation into Zig's C
+# frontend; never user/model-generated, no shell, inside the sandbox only.
+ZIG_LINKER = "#!/usr/bin/python3 -I\nimport os,sys\nos.execv('/opt/zig/zig', ['/opt/zig/zig', 'cc', *sys.argv[1:]])\n"
+
+
 def check_dependencies():
     missing=[name for name in REQUIRED if not (SYSTEM/name).is_file() or not os.access(SYSTEM/name,os.X_OK)]
     if missing:raise RuntimeError("Sandbox prerequisites missing: "+", ".join(missing))
 
 
-def isolated_command(work,unit,argv,*,writable=False,rust=None):
+def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None):
     # Original fixed argv, namespaces, private HOME, clean env and capped scope;
     # all mounts are explicit and /dev is synthetic (no GPU devices).
     cmd=[str(SYSTEM/"prlimit"),limit_arg("cpu",20,25),limit_arg("fsize",ARTIFACT_LIMIT),
@@ -104,13 +126,23 @@ def isolated_command(work,unit,argv,*,writable=False,rust=None):
          "--chdir","/work","--clearenv","--setenv","HOME","/tmp",
          "--setenv","PATH","/usr/bin","--setenv","LANG","C.UTF-8"]
     if rust is not None:cmd+=["--ro-bind",str(rust),"/opt/rust"]
+    if zig is not None:
+        # Keep Zig's internal thread pools within existing task/CPU limits.
+        # Pin child affinity rather than weaken sandbox quotas.
+        taskset=SYSTEM/"taskset"
+        cpus=os.sched_getaffinity(0)
+        if not taskset.is_file() or not cpus:raise RuntimeError("Zig requires a bounded CPU affinity.")
+        i=cmd.index(str(SYSTEM/"bwrap"))
+        cmd[i:i]=[str(taskset),"--cpu-list",str(min(cpus))]
+        cmd+=["--ro-bind",str(zig),"/opt/zig","--setenv","ZIG_LOCAL_CACHE_DIR","/tmp/zig-local",
+              "--setenv","ZIG_GLOBAL_CACHE_DIR","/tmp/zig-global"]
     return cmd+["--",*argv]
 
 
-def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,label="phase"):
+def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,label="phase"):
     safe_text(stdin,MAX_INPUT)
     unit="glimmer-qa-"+uuid.uuid4().hex+".scope"
-    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust)
+    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig)
     started=time.monotonic()
     with tempfile.TemporaryFile() as output:
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)
@@ -134,7 +166,7 @@ def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,label="
             "seconds":round(time.monotonic()-started,3),"output":out,"output_incomplete":truncated}
 
 
-def commands(spec,rust):
+def commands(spec,rust,zig=None):
     lang=spec["language"];st=spec["standard"];mode=spec["mode"]
     if lang=="python":
         return ["/usr/bin/python3","-I","-B","-c",PY_CHECK],["/usr/bin/python3","-I","-B","/work/main.py"]
@@ -142,32 +174,48 @@ def commands(spec,rust):
         compiler="/opt/rust/bin/rustc" if rust else "/usr/bin/rustc"
         if not rust and not (SYSTEM/"rustc").is_file():raise RuntimeError("Rust compiler not installed; select a trusted toolchain explicitly.")
         command=[compiler,"--edition="+st,"-C","debuginfo=0","main.rs"]
-        command+=["--crate-type=lib","--emit=metadata","-o","program.rmeta"] if mode=="compile" else ["-o","program"]
+        if mode=="compile":command+=["--crate-type=lib","--emit=metadata","-o","program.rmeta"]
+        else:
+            if zig:command+=["-C","linker=/work/zig-linker","-C","linker-flavor=gcc"]
+            elif not any((SYSTEM/name).is_file() for name in ("cc","gcc")):raise RuntimeError("Rust linked test requires a system C linker driver or explicit Zig toolchain.")
+            command+=["-o","program"]
     else:
         binary="gcc" if lang=="c" else "g++"
-        if not (SYSTEM/binary).is_file():raise RuntimeError("System compiler unavailable.")
-        command=["/usr/bin/"+binary,"-std="+st,"-Wall","-Wextra","-Wpedantic","-O1",SOURCES[lang]]
+        if zig:
+            if lang=="cpp" and mode=="test":raise RuntimeError("Cold Zig C++ linking remains unverified within caps; use a trusted system g++ for linked tests.")
+            frontend=["/opt/zig/zig","cc" if lang=="c" else "c++"]
+        elif (SYSTEM/binary).is_file():frontend=["/usr/bin/"+binary]
+        else:raise RuntimeError("System compiler unavailable; explicit trusted Zig release can supply a C/C++ frontend.")
+        command=frontend+["-std="+st,"-Wall","-Wextra","-Wpedantic","-O1",SOURCES[lang]]
         command+=["-c","-o","program.o"] if mode=="compile" else ["-o","program"]
     return command,["/work/program"]
 
 
-def run(spec,*,rust_toolchain=None):
+def run(spec,*,rust_toolchain=None,zig_toolchain=None,compile_seconds=MAX_TIMEOUT):
     spec=validate(spec)
+    if type(compile_seconds) is not int or not MAX_TIMEOUT<=compile_seconds<=MAX_COMPILE_TIMEOUT:raise ValueError("Invalid explicit compilation time cap.")
     if rust_toolchain is not None and spec["language"]!="rust":raise ValueError("Rust toolchain only for Rust.")
+    if zig_toolchain is not None and not (spec["language"] in ("c","cpp") or (spec["language"]=="rust" and spec["mode"]=="test")):
+        raise ValueError("Zig only for C/C++ or Rust linked tests.")
     check_dependencies()
     rust=trusted_rust_toolchain(rust_toolchain)
-    compile_cmd,run_cmd=commands(spec,rust)
+    zig=trusted_zig_toolchain(zig_toolchain)
+    compile_cmd,run_cmd=commands(spec,rust,zig)
     with tempfile.TemporaryDirectory(prefix="glimmer-portable-qa-") as name:
         work=pathlib.Path(name)
         # Explicit source only; never inspect a project or a user's files.
         source=spec["source"].encode("utf-8")
         (work/SOURCES[spec["language"]]).write_bytes(source)
+        if zig and spec["language"]=="rust" and spec["mode"]=="test":
+            shim=work/"zig-linker"
+            shim.write_text(ZIG_LINKER,encoding="utf-8")
+            shim.chmod(0o700)
         pre=run_isolated(work,["/usr/bin/python3","-I","-B","-c",PREFLIGHT,
                                os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],
-                         timeout=5,rust=rust,label="sandbox_preflight")
+                         timeout=5,rust=rust,zig=zig,label="sandbox_preflight")
         if pre["returncode"]!=0 or pre["timeout"] or pre["output_incomplete"] or pre["output"].strip()!="GLIMMER_SANDBOX_OK":
             return {"status":"sandbox_unavailable","steps":[pre],"source_sha256":hashlib.sha256(source).hexdigest()}
-        compile=run_isolated(work,compile_cmd,timeout=MAX_TIMEOUT,writable=True,rust=rust,label="compile")
+        compile=run_isolated(work,compile_cmd,timeout=compile_seconds,writable=True,rust=rust,zig=zig,label="compile")
         result={"status":"compile_error_or_infrastructure_failure","source_sha256":hashlib.sha256(source).hexdigest(),"steps":[pre,compile],"cases":[]}
         if compile["returncode"]!=0 or compile["timeout"] or compile["output_incomplete"]:return result
         if spec["mode"]=="compile":

@@ -13,13 +13,13 @@
 | Goal persistence / pause, resume, replacement queue and checkpoints | Published: durable manual goal state, FIFO queue, explicit replacement, checkpoints, revision and retry ledger | Actual runtime integration remains separate; no automatic execution |
 | Tool dispatch / capability and project scoping | Explicit owner-granted, bounded read-only project list/read/search with hashed observations | Explicit read-only model dispatch verified with one compatible local model; guarded writes and external tools remain pending |
 | Project context and graph indexing | Installed environment-specific catalogs and graph adapters, not published | Generic empty configuration; third-party adapters not included by default |
-| Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Explicit bounded single-file Python test and Rust compilation lab; C/C++ interface unverified | Project builds, patch guards and LSP integration remain pending |
+| Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Explicit bounded Python, C and linked Rust tests, C++ compile checks; system C++ linking remains unverified | Project builds, patch guards and LSP integration remain pending |
 | Evidence and tool activity receipts | Original session and tool modules not included | Synthetic fixtures and explicit bounded input, no real receipts |
 | Startup/GPU supervision, terminal UI, model adapters | Explicit compatible local llama-server launch and cooperative guard; real CUDA DFlash2 32K verified | Other engines, GUI, cross-application resource scheduler and clean hardware matrix still pending |
 | Normal conversational assistant | Local text conversation with explicit session store and selected context | Automatic context compaction, authorized tools and goal integration remain pending |
 | Web research, images, assets, external services | Installation-specific tools and external packages, not included | Document optional integrations only; no secrets, service state or third-party assets |
 
-| Language guidance | 27 original adapted language and companion tool guides, explicit opt-in registry | Explicit guide-backed single-file generation and opt-in Python QA/Rust metadata validation; broader runtime adapters pending |
+| Language guidance | 27 original adapted language and companion tool guides, explicit opt-in registry | Explicit guide-backed single-file generation and approved Python/C/Rust tests, C++ compile checks; other runtime adapters pending |
 
 | Offline install and unified CLI | Explicit verified clean-source installation, version-specific launcher and fixed command dispatcher | Test another Linux host; graphical UI and full environment setup remain pending |
 

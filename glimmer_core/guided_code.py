@@ -29,7 +29,7 @@ def canonical(obj):
 def sha_text(text):return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def validate_request(data,guide_id,qa_mode,approved,rust_toolchain):
+def validate_request(data,guide_id,qa_mode,approved,rust_toolchain,zig_toolchain=None):
     if not isinstance(data,dict) or not {"objective"}<=set(data)<={"objective","cases","timeout","standard"}:
         raise ValueError("Invalid user request fields.")
     objective=plan_text(data["objective"],6000,"objective")
@@ -46,16 +46,20 @@ def validate_request(data,guide_id,qa_mode,approved,rust_toolchain):
     timeout=data.get("timeout",3)
     if type(timeout) is not int or not 1<=timeout<=MAX_TIMEOUT:raise ValueError("Invalid case timeout.")
     standard=data.get("standard")
-    if qa_mode=="test" and (guide_id!="python" or not cases):
-        raise ValueError("Executable tests require Python and independent user cases.")
-    if qa_mode=="compile" and guide_id not in ("python","rust"):
-        raise ValueError("Only Python and Rust compile checks are implemented here.")
+    if qa_mode=="test" and (guide_id not in ("python","c","cpp","rust") or not cases):
+        raise ValueError("Executable tests require a supported language and independent user cases.")
+    if qa_mode=="compile" and guide_id not in ("python","rust","c","cpp"):
+        raise ValueError("Only Python, Rust, C and C++ compile checks are implemented here.")
     if qa_mode=="compile" and cases:
         raise ValueError("Compile mode does not validate behavioral cases; choose test mode or draft.")
-    if qa_mode=="compile" and guide_id=="rust" and not rust_toolchain:
+    if qa_mode in ("compile","test") and guide_id=="rust" and not rust_toolchain:
         raise ValueError("Explicit trusted Rust toolchain required.")
-    if rust_toolchain and not (qa_mode=="compile" and guide_id=="rust"):
-        raise ValueError("Rust toolchain only for explicitly approved Rust compile.")
+    if rust_toolchain and not (qa_mode in ("compile","test") and guide_id=="rust"):
+        raise ValueError("Rust toolchain only for explicitly approved Rust checks.")
+    if zig_toolchain and not (qa_mode in ("compile","test") and guide_id in ("c","cpp") or qa_mode=="test" and guide_id=="rust"):
+        raise ValueError("Zig toolchain only for C/C++ or Rust linked QA.")
+    if zig_toolchain and guide_id=="cpp" and qa_mode=="test":
+        raise ValueError("Cold Zig C++ linking is not verified within limits. Use system g++ if available.")
     if qa_mode!="none":
         validate_qa(guide_id,"pass" if guide_id=="python" else "pub fn example() {}",qa_mode,cases,timeout,standard)
     elif standard is not None:
@@ -131,6 +135,7 @@ def summarize_result(result,candidate,mode,oracle):
         if isinstance(out,str) and not last["timeout"] and not last["output_incomplete"] and last.get("phase")=="compile":
             if candidate["language"]=="python":repairable=bool(re.search(r"(?:SyntaxError|IndentationError|TabError):",out))
             elif candidate["language"]=="rust":repairable=bool(re.search(r"error\[E[0-9]{4}\]|error: aborting due to",out))
+            elif candidate["language"] in ("c","cpp"):repairable=bool(re.search(r"main\.(?:c|cpp):[0-9]+(?::[0-9]+)?: error:",out))
             if repairable and not router.contains_secret(out):
                 diagnostic=out[:MAX_DIAGNOSTIC]
             else:repairable=False
@@ -148,11 +153,13 @@ def summarize_result(result,candidate,mode,oracle):
 
 
 def workflow(model,registry,guide_id,guide_sha,request,*,qa_mode="none",approve_qa=False,
-             repairs=0,seconds=180,rust_toolchain=None,qa_runner=code_qa.run):
+             repairs=0,seconds=180,rust_toolchain=None,zig_toolchain=None,compile_seconds=10,qa_runner=code_qa.run):
     if type(repairs) is not int or not 0<=repairs<=MAX_REPAIRS or type(seconds) is not int or not 1<=seconds<=600:
         raise ValueError("Invalid workflow limits.")
+    if type(compile_seconds) is not int or not code_qa.MAX_TIMEOUT<=compile_seconds<=code_qa.MAX_COMPILE_TIMEOUT or (qa_mode=="none" and compile_seconds!=10):
+        raise ValueError("Invalid explicit compilation time cap.")
     guide=checked_guide(registry,guide_id,guide_sha)
-    user=validate_request(request,guide_id,qa_mode,approve_qa,rust_toolchain)
+    user=validate_request(request,guide_id,qa_mode,approve_qa,rust_toolchain,zig_toolchain)
     # User tests are held outside model prompts. Canonical copy prevents a
     # mutable caller object from altering the oracle between attempts.
     cases=json.loads(canonical(user["cases"]))
@@ -193,10 +200,10 @@ def workflow(model,registry,guide_id,guide_sha,request,*,qa_mode="none",approve_
                 history.append({"attempt":attempt+1,"status":"unverified_draft","source_sha256":candidate["source_sha256"]})
                 return finish("unverified_draft",0,"No code was executed; behavior not verified.")
             # Existing QA preflight/compile/case caps and cleanup worst-case reserve.
-            if deadline-time.monotonic()<30+len(cases)*(user["timeout"]+6):
+            if deadline-time.monotonic()<30+(compile_seconds-10)+len(cases)*(user["timeout"]+6):
                 return finish("incomplete",3,"Insufficient remaining time for bounded QA.")
             qa_spec=validate_qa(guide_id,candidate["source"],qa_mode,json.loads(canonical(cases)),user["timeout"],user["standard"])
-            result=qa_runner(qa_spec,rust_toolchain=rust_toolchain)
+            result=qa_runner(qa_spec,rust_toolchain=rust_toolchain,zig_toolchain=zig_toolchain,compile_seconds=compile_seconds)
             receipt,repairable,diagnostic=summarize_result(result,candidate,qa_mode,cases)
             history.append({"attempt":attempt+1,**receipt})
             checked_guide(registry,guide_id,guide_sha)
@@ -225,13 +232,15 @@ def main():
     parser.add_argument("--qa-mode",choices=("none","compile","test"),default="none")
     parser.add_argument("--approve-qa",action="store_true")
     parser.add_argument("--rust-toolchain")
+    parser.add_argument("--zig-toolchain")
+    parser.add_argument("--compile-seconds",type=int,default=10)
     args=parser.parse_args();args.calls=args.repairs+1
     try:
         if not 0<=args.repairs<=MAX_REPAIRS or not 1<=args.seconds<=600:raise ValueError("Invalid workflow limits.")
         request=model_profiles.parse_arguments(bounded_input(80000))
         result,rc=workflow(LocalModel(args),languages.Registry(args.registry),args.guide,args.guide_sha256,
                            request,qa_mode=args.qa_mode,approve_qa=args.approve_qa,repairs=args.repairs,
-                           seconds=args.seconds,rust_toolchain=args.rust_toolchain)
+                           seconds=args.seconds,rust_toolchain=args.rust_toolchain,zig_toolchain=args.zig_toolchain,compile_seconds=args.compile_seconds)
         print(json.dumps(result,ensure_ascii=False));return rc
     except (ValueError,RuntimeError,OSError,TimeoutError,TypeError,UnicodeError,KeyError):
         print("Guided workflow refused; explicit guide and independent QA authorization required.",file=sys.stderr)

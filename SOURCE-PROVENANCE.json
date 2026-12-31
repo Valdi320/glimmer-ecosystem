@@ -181,5 +181,20 @@
     "file": "glimmer_core/goal_run.py",
     "source_name": "new original code",
     "adaptation": "Explicit bounded chain using published goal_worker one-step reservation and receipts. No new durable state, retry, scheduler or external actions."
+  },
+  {
+    "file": "glimmer_core/code_qa.py",
+    "source_name": "public RC11 code_qa.py",
+    "adaptation": "Explicit recognized read-only Zig release mount and tmpfs caches, fixed C/C++ frontends and Rust linker shim, single CPU affinity preserving existing quotas, opt-in compiler wall cap 10–20s. C++ Zig linking refused after timeout. No external binaries or toolchains included."
+  },
+  {
+    "file": "glimmer_core/guided_code.py",
+    "source_name": "public RC11 guided_code.py",
+    "adaptation": "Extend explicit independently authorized QA to C/C++/Rust under existing oracle and receipt guards. Operator compiler selection and monotonic deadline reserve, no model authority to change flags or cases."
+  },
+  {
+    "file": "glimmer_core/qa_cli.py",
+    "source_name": "public RC11 qa_cli.py",
+    "adaptation": "Explicit trusted Zig toolchain and bounded compile time options; validation mode remains non-executing."
   }
 ]
