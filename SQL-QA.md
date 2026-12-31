@@ -64,3 +64,14 @@ En castellano: permite consultar una copia cerrada y privada de una base
 SQLite real sin modificar el original. Si cambia, hay un archivo de escritura
 pendiente o no coincide su huella SHA-256, rechaza la consulta. No admite bases
 activas ni WAL, ni envía datos a la IA.
+
+### Fictional ledger regression
+
+In the synthetic payout test, each of two snapshots (before and after reopening)
+contains three contracts with amounts 4, 7 and 7, starting balance 100. The
+correct grouped result is 118 in both snapshots. Deduplicating on amount with
+SUM(DISTINCT amount) incorrectly yields 111; replaying contract 3 in the reopened
+snapshot incorrectly yields 125. Both are rejected by the exact row oracle.
+A separate per-contract count catches the repeated ID even if other totals
+happen to offset it. This is purely fictitious fixture evidence, not a game
+engine integration, real database or save-file test.
