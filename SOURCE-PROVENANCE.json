@@ -428,5 +428,16 @@
     "file": "glimmer_core/proof_qa.py",
     "source_name": "Original portable bounded regression profile using existing code_qa and native Rust gate",
     "adaptation": "Reviewed source, mutant, contract and selected tool artifact binding, positive and negative real runs, reordered interaction, source unchanged, independent decision cross-check. Not formal proof of whole program or complete environment attestation."
+  },
+  {
+    "file": "glimmer_core/document_formats.py",
+    "source_name": "Native Glimmer doc_tools.py pure DOCX/XLSX/PDF generators and bounded Office extraction",
+    "source_sha256": "830a679b94ab353950dedd75b479f1ace63828fb83375e01647d4b4d1a635b31",
+    "adaptation": "Excluded private project and PC routing; hardened XML character/encoding validation, ZIP timestamps, cumulative text budget and exact safe integer range; preserves literal spreadsheet strings."
+  },
+  {
+    "file": "glimmer_core/documents_qa.py",
+    "source_name": "Original portable document adapter using existing descriptor and isolated CPU laboratory",
+    "adaptation": "Explicit read/create, bounded archive and XML, Poppler in offline sandbox, atomic no-overwrite candidate, digest and text-extraction observations. No private inputs bundled."
   }
 ]

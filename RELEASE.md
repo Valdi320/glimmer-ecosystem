@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc51
+# Portable edition scope — 0.1.0rc52
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -176,3 +176,7 @@ Explicit Muslin/Ferracotta selection and independent parameter criteria; bounded
 ## ProofGate console regression profile
 
 Original eight-state Rust gate reused, independent exhaustive 65,536-state test; reviewed source/contract/selected tool binding, real positive and mutant observations and reordered input run. No whole-program, visual or formal-proof claim.
+
+## Basic documents
+
+Native document-format generation ported: DOCX, literal-cell XLSX, optional Cairo/Pango PDF, bounded ZIP/XML and isolated Poppler read. Explicit file creation without overwrite; no macro/formula execution, OCR or visual quality certification.

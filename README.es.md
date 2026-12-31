@@ -36,7 +36,7 @@ No se descargan modelos, crean permisos ni contactan servicios automáticamente.
 | Lenguajes y comprobaciones | `languages`, `code`, `qa`, `cargo-qa`, `proof-qa`, `script-qa`, `go-qa`, `check` — [28 guías](LANGUAGES.md), [programación guiada](GUIDED-CODE.md), [QA](QA.md), [C/C++ y Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md) |
 | Navegar código y grafos | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
 | Estructura de assets | `bob-inspect`, `bob-build`, `bob-export`, `bob-guided`, `sculta-qa`, `muslin-qa`, `ferracotta-qa`, `asset-guided` — [assets Bob](BOB-ASSET.md), [contactos Sculta](SCULTA-QA.md) |
-| Instalación y diagnóstico | `quickstart`, `install`, `doctor`, `runtime` — [primer uso](QUICKSTART.md), [instalar](INSTALL.md), [diagnóstico](DOCTOR.md), [motor local](RUNTIME.md) |
+| Instalación y diagnóstico | `quickstart`, `documents`, `install`, `doctor`, `runtime` — [primer uso](QUICKSTART.md), [instalar](INSTALL.md), [diagnóstico](DOCTOR.md), [motor local](RUNTIME.md) |
 
 Ejecuta `./glimmer COMMAND --help` para conocer las opciones exactas. Los compiladores, Graphify, Rust Analyzer, SearXNG y el motor de inferencia son opcionales, se configuran expresamente y no se incluyen en este repositorio.
 
@@ -63,3 +63,5 @@ MIT cubre nuestro código y las guías originales adaptadas. Los programas y mod
 [Guided assets / assets guiados](ASSET-GUIDED.md).
 
 [ProofGate regression evidence / evidencia de regresión](PROOF-QA.md).
+
+[Documents / documentos](DOCUMENTS.md).

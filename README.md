@@ -36,7 +36,7 @@ No models, permissions or external services are installed or activated automatic
 | Languages and verification | `languages`, `code`, `qa`, `cargo-qa`, `proof-qa`, `script-qa`, `go-qa`, `check` — [28 guides](LANGUAGES.md), [guided code](GUIDED-CODE.md), [QA](QA.md), [C/C++ and Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md) |
 | Code and graph navigation | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
 | Asset structure | `bob-inspect`, `bob-build`, `bob-export`, `bob-guided`, `sculta-qa`, `muslin-qa`, `ferracotta-qa`, `asset-guided` — [Bob assets](BOB-ASSET.md), [Sculta contact QA](SCULTA-QA.md) |
-| Installation and diagnosis | `quickstart`, `install`, `doctor`, `runtime` — [first use](QUICKSTART.md), [install](INSTALL.md), [diagnosis](DOCTOR.md), [runtime](RUNTIME.md) |
+| Installation and diagnosis | `quickstart`, `documents`, `install`, `doctor`, `runtime` — [first use](QUICKSTART.md), [install](INSTALL.md), [diagnosis](DOCTOR.md), [runtime](RUNTIME.md) |
 
 Run `./glimmer COMMAND --help` for exact options. Compilers, Graphify, Rust Analyzer, SearXNG and the inference engine are explicitly configured optional dependencies, not bundled.
 
@@ -63,3 +63,5 @@ MIT covers the original project code and adapted original guides. External tools
 [Guided assets / assets guiados](ASSET-GUIDED.md).
 
 [ProofGate regression evidence / evidencia de regresión](PROOF-QA.md).
+
+[Documents / documentos](DOCUMENTS.md).
