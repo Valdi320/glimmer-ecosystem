@@ -83,3 +83,6 @@ See [GUIDED-CODE.md](GUIDED-CODE.md). Explicit enabled language guide, model-gen
 
 ## Offline installation and unified launcher
 See [INSTALL.md](INSTALL.md). Verify a freshly extracted release with its independently obtained manifest digest, copy to a new version-specific directory, and use its direct launcher. No network, sudo, credentials, or automatic state creation.
+
+## Explicit durable goal step
+See [GOAL-WORKER.md](GOAL-WORKER.md), or `glimmer goal-step --help`. Reserve the bounded time before a single local model call. Recover explicitly without repeating a possibly executed call; no automatic queue or tools.

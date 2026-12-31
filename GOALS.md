@@ -41,3 +41,6 @@ Limits: 250,000 encoded bytes total, 64 goals including archives, 16 queued goal
 
 ## Español
 Este bloque guarda encargos y una cola duradera en una carpeta nueva. Puedes crear una meta, encolarla, pausarla, continuarla, registrar avance, cancelarla, sustituirla y recuperar el estado tras cerrar el programa. Cada cambio exige el identificador de operación y revisión actual; repetir exactamente la misma operación no vuelve a ejecutarla ni gasta dos veces el presupuesto. Una meta sustituida conserva sus resultados en el archivo. Las metas nuevas o de la cola sólo empiezan si lo pides. Si hay corrupción se informa y se impide escribir encima; no se inventa el estado. Es una máquina de estados manual/simulada, no un trabajador autónomo, y no conecta modelos ni ejecuta comandos. No contiene metas ni datos reales.
+
+## Explicit durable text worker
+See [GOAL-WORKER.md](GOAL-WORKER.md). Format 1 remains readable until a first explicit reservation upgrades the same file to format 2. A previous release cannot load the upgraded store; do not restore an outdated ledger and replay operations.

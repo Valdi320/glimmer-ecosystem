@@ -74,3 +74,6 @@ Consulta [GUIDED-CODE.md](GUIDED-CODE.md). Una guía habilitada orienta al model
 
 ## Instalación offline y acceso único
 Consulta [INSTALL.md](INSTALL.md). Comprueba la huella y copia la versión nueva a una carpeta elegida, sin sobrescribir las anteriores. Ejecuta los comandos desde cualquier directorio mediante su acceso directo.
+
+## Paso duradero de una meta
+Consulta [GOAL-WORKER.md](GOAL-WORKER.md). Reserva antes de llamar al modelo, conserva recibos y recupera interrupciones sin repetir una llamada incierta. No ejecuta herramientas ni inicia metas automáticamente.

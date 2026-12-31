@@ -16,3 +16,5 @@ goals.json
 capabilities.json
 
 languages.json
+
+.goal-worker.lock

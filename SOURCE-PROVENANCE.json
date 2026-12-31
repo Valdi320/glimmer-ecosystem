@@ -166,5 +166,15 @@
     "file": "glimmer",
     "source_name": "new original code",
     "adaptation": "New original version-specific launcher that disables bytecode output."
+  },
+  {
+    "file": "glimmer_core/goals.py",
+    "source_name": "public RC9 goals.py",
+    "adaptation": "Backward readable format 1 plus format 2 attempt ledger in same atomic authority; charged reservations, checked receipt/closure fingerprints, capacity reserve and pending transition restrictions. Existing manual operations remain."
+  },
+  {
+    "file": "glimmer_core/goal_worker.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Explicit one-step local text worker with lifetime lock, reserve-before-call, no automatic retry, explicit recovery/finalization without model. Reuses public goal state and validated local text adapter."
   }
 ]

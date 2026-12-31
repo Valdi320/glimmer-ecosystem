@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc11
+# Portable edition scope — 0.1.0rc12
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -67,3 +67,8 @@ Independent integrated verification: 152/152 Python tests (including real sandbo
 See INSTALL.md. A fixed command dispatcher and version-specific verified source installer. Explicit existing destination, independent manifest SHA-256, strict clean archive, no replacement or network. Old versions and user state retained.
 
 Independent integrated verification: 164/164 Python tests including real sandbox QA; installer twelve cases pass. A clean archive was installed in isolated Linux with empty synthetic HOME, no network or GPU, then its version-specific launcher ran routing, listed 27 guides and initialized distinct private session/goal stores from another directory. Duplicate installation was refused. Same host under isolation, not a second physical Linux machine.
+
+## Durable text goal step
+Explicit one-step local text model worker with conservative time reservation, single state authority, life lock, atomic receipts and explicit crash recovery. Format 2 upgrade is one-way for old readers; no retry or autonomous queue start.
+
+Independent integrated verification: 185/185 Python tests including QA and process interruption/concurrency. Real local CUDA DFlash2: one authorized text result finalized, conservative time reservation 45/180 seconds, remaining135, duplicate replay refused and byte-identical state preserved, successful pause, local key and endpoint closed. No autonomous queue or externally effective actions.
