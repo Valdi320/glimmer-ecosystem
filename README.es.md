@@ -31,7 +31,7 @@ No se descargan modelos, crean permisos ni contactan servicios automáticamente.
 | Plan con fuentes públicas | `evidence-plan`, `research-evidence`, `web-evidence`, `local-search` — [investigación](RESEARCH.md), [plan con fuentes](EVIDENCE-PLAN.md), [búsqueda opcional](LOCAL-SEARCH.md), [evidencia web](WEB-EVIDENCE.md) |
 | Historial y memoria | `sessions`, `semantic-memory`, `semantic-index`, `memory-chat`, `session-transfer` — [sesiones](SESSIONS.md), [memoria](MEMORY.md), [contexto](CONTEXT-MEMORY.md), [transferencia privada](SESSION-TRANSFER.md) |
 | Metas recuperables | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [metas](GOALS.md), [paso](GOAL-WORKER.md), [ejecución](GOAL-RUN.md), [recuperación](GOAL-INSPECT.md) |
-| Herramientas de proyecto | `permissions`, `tool-chat`, `project-map`, `project-propose` — [permisos](CAPABILITIES.md), [herramientas del modelo](TOOL-CHAT.md), [mapa de fuentes](PROJECT-MAP.md), [propuesta de cambios](PROJECT-PROPOSE.md) |
+| Herramientas de proyecto | `permissions`, `tool-chat`, `project-map`, `structural-search`, `project-propose` — [permisos](CAPABILITIES.md), [herramientas del modelo](TOOL-CHAT.md), [mapa de fuentes](PROJECT-MAP.md), [propuesta de cambios](PROJECT-PROPOSE.md) |
 | Escrituras aprobadas | `patch`, `bundle-patch`, `save-code` — [archivo individual](PROJECT-PATCH.md), [lote](BUNDLE-PATCH.md), [guardar código](GUIDED-SAVE.md) |
 | Lenguajes y comprobaciones | `languages`, `skills`, `skill-guided`, `code`, `qa`, `cargo-qa`, `proof-qa`, `script-qa`, `go-qa`, `check` — [28 guías](LANGUAGES.md), [programación guiada](GUIDED-CODE.md), [QA](QA.md), [C/C++ y Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md) |
 | Navegar código y grafos | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
@@ -69,3 +69,5 @@ MIT cubre nuestro código y las guías originales adaptadas. Los programas y mod
 [Semantic memory / memoria semántica](SEMANTIC-MEMORY.md).
 
 [Custom skills / habilidades propias](SKILLS.md).
+
+[Búsqueda estructural de código](STRUCTURAL-SEARCH.md): analizador ast-grep opcional.

@@ -472,5 +472,11 @@
     "source_name": "adopted_skills.py + guided_assets.py (public RC56)",
     "source_sha256": "58456ffb1410007b220434d8a35f443bfcb9eebf3b2d3ac1e8f8f2a265bac3ff",
     "adaptation": "New bounded two-phase selection using existing verified registry and LocalModel; no private data."
+  },
+  {
+    "file": "glimmer_core/structural_search.py",
+    "source_name": "code_intel.py",
+    "source_sha256": "58f1ff508d666323a5432f56f0df19e7fd2ec91037bd26a1c9b88887880e5fba",
+    "adaptation": "Port structural_search using explicit project read grants, selected snapshots, pinned ast-grep and verified actual ranges; no private paths or native global catalog."
   }
 ]

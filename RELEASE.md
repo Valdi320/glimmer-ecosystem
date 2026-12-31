@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc57
+# Portable edition scope — 0.1.0rc58
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -202,3 +202,9 @@ Explicit private guide or fixed trusted executable manifest, exact owner-reviewe
 Local model selects one approved operation from a bounded list, or abstains.
 The source is not sent to the model. Separate digest-bound preview and execution
 approval; only the reviewed fixed operation and exact source can execute.
+
+## Structural AST search
+
+Optional pinned ast-grep runtime, explicitly authorized source snapshot, isolated
+read-only execution and exact text/byte/Unicode-coordinate checks. Eight language
+parsers exercised in real tests; limits and C pattern syntax documented.

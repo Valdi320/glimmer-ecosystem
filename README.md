@@ -31,7 +31,7 @@ No models, permissions or external services are installed or activated automatic
 | Plans supported by public evidence | `evidence-plan`, `research-evidence`, `web-evidence`, `local-search` — [research](RESEARCH.md), [evidence planning](EVIDENCE-PLAN.md), [optional search](LOCAL-SEARCH.md), [web evidence](WEB-EVIDENCE.md) |
 | History and memory | `sessions`, `semantic-memory`, `semantic-index`, `memory-chat`, `session-transfer` — [sessions](SESSIONS.md), [memory](MEMORY.md), [context](CONTEXT-MEMORY.md), [private transfer](SESSION-TRANSFER.md) |
 | Recoverable goals | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [goals](GOALS.md), [step](GOAL-WORKER.md), [run](GOAL-RUN.md), [recovery](GOAL-INSPECT.md) |
-| Project tools | `permissions`, `tool-chat`, `project-map`, `project-propose` — [permissions](CAPABILITIES.md), [model tools](TOOL-CHAT.md), [source map](PROJECT-MAP.md), [change proposal](PROJECT-PROPOSE.md) |
+| Project tools | `permissions`, `tool-chat`, `project-map`, `structural-search`, `project-propose` — [permissions](CAPABILITIES.md), [model tools](TOOL-CHAT.md), [source map](PROJECT-MAP.md), [change proposal](PROJECT-PROPOSE.md) |
 | Approved writes | `patch`, `bundle-patch`, `save-code` — [single file](PROJECT-PATCH.md), [bundle](BUNDLE-PATCH.md), [save code](GUIDED-SAVE.md) |
 | Languages and verification | `languages`, `skills`, `skill-guided`, `code`, `qa`, `cargo-qa`, `proof-qa`, `script-qa`, `go-qa`, `check` — [28 guides](LANGUAGES.md), [guided code](GUIDED-CODE.md), [QA](QA.md), [C/C++ and Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md) |
 | Code and graph navigation | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
@@ -69,3 +69,5 @@ MIT covers the original project code and adapted original guides. External tools
 [Semantic memory / memoria semántica](SEMANTIC-MEMORY.md).
 
 [Custom skills / habilidades propias](SKILLS.md).
+
+[Structural code search](STRUCTURAL-SEARCH.md): optional ast-grep runtime.

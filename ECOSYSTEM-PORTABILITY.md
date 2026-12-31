@@ -32,3 +32,6 @@ For exact per-component usage and limits, follow the linked command guides in th
 
 RC57 adds model-guided selection of previously adopted fixed operations, with
 separate reviewed execution and no model access to source bytes or local paths.
+
+RC58 ports the native structural code search with explicitly scoped project
+sources, pinned ast-grep, and independently checked source coordinates.
