@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc43
+# Portable edition scope — 0.1.0rc44
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -152,3 +152,5 @@ RC41 optionally advertises project Rust Analyzer queries to the explicit local t
 RC42 permits explicitly approved Graphify existing-graph queries in tool-chat, with the same grant and receipt controls, and supports using Rust Analyzer in the same local conversation. No model-led graph creation or edits.
 
 RC43 consolidates the English and Spanish quick-start documentation and the current capability inventory, with an explicit command coverage/documentation consistency test. No functional permissions or model changes.
+
+RC44 adds optional Bob 1.4 structural inspection of explicitly selected self-contained GLB assets. Real closed and open mesh metrics verified; malformed/external-reference inputs refused. No visual or physical quality certification, no asset modifications.

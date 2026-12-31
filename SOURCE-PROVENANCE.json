@@ -382,5 +382,10 @@
     "file": "glimmer_core/tool_chat.py",
     "source_name": "extension of original bounded tool conversation using public Graphify query adapter",
     "adaptation": "Explicit optional existing-graph query tool for the model, per-turn allowlist, project read grant with pre-read and post-read checks, bounded execution time, trusted separately installed packages, strict operations and hashed untrusted result."
+  },
+  {
+    "file": "glimmer_core/bob_asset.py",
+    "source_name": "new original adapter to separately installed Bob 1.4 (https://github.com/Bndrwe/bob) using documented GLB structure and existing sandbox",
+    "adaptation": "Explicit self-contained GLB path, bounded descriptor read and recheck, strict header/URI validation, trusted Bob version read-only in offline CPU sandbox, typed structural mesh metrics without visual or physical correctness claims."
   }
 ]

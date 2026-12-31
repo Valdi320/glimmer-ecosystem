@@ -35,6 +35,7 @@ No models, permissions or external services are installed or activated automatic
 | Approved writes | `patch`, `bundle-patch`, `save-code` — [single file](PROJECT-PATCH.md), [bundle](BUNDLE-PATCH.md), [save code](GUIDED-SAVE.md) |
 | Languages and verification | `languages`, `code`, `qa`, `cargo-qa`, `script-qa`, `go-qa`, `check` — [27 guides](LANGUAGES.md), [guided code](GUIDED-CODE.md), [QA](QA.md), [C/C++ and Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md) |
 | Code and graph navigation | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
+| Asset structure | `bob-inspect` — [optional Bob GLB inspection](BOB-ASSET.md) |
 | Installation and diagnosis | `quickstart`, `install`, `doctor`, `runtime` — [first use](QUICKSTART.md), [install](INSTALL.md), [diagnosis](DOCTOR.md), [runtime](RUNTIME.md) |
 
 Run `./glimmer COMMAND --help` for exact options. Compilers, Graphify, Rust Analyzer, SearXNG and the inference engine are explicitly configured optional dependencies, not bundled.
