@@ -75,3 +75,5 @@ See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact g
 **Approved multi-file changes:** glimmer bundle-patch previews up to eight changes; exact approval and per-file application. See [BUNDLE-PATCH.md](BUNDLE-PATCH.md).
 
 **Recover a text goal:** glimmer goal-inspect reports observed attempts without changing state; [GOAL-INSPECT.md](GOAL-INSPECT.md).
+
+**C/C++ source navigation:** glimmer lsp-qa uses explicit trusted Clangd to obtain bounded hover and definition. See [LSP-QA.md](LSP-QA.md).

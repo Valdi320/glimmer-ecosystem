@@ -267,5 +267,15 @@
     "file": "glimmer_core/goal_inspect.py",
     "source_name": "new original candidate using existing public goal store and runner",
     "adaptation": "Read-only selected goal/run inspection from validated state, observed attempts and hashes, explicit next operator action, no inferred original planned steps or completion. No model or state mutation."
+  },
+  {
+    "file": "glimmer_core/lsp_worker.py",
+    "source_name": "new original candidate based on protocol workflow of original lsp_tools.py",
+    "adaptation": "Fixed bounded stdio JSON-RPC worker, only initialize, open explicitly supplied sources, hover/definition, shutdown. All server-initiated requests refused."
+  },
+  {
+    "file": "glimmer_core/lsp_qa.py",
+    "source_name": "new original candidate using existing public code_qa sandbox",
+    "adaptation": "Explicit trusted clangd path, bounded C/C++ source-only read-only lab, filter exact source URI and ranges, self-location unconfirmed; no diagnostics certification."
   }
 ]
