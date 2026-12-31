@@ -104,3 +104,5 @@ Guide-backed Go generation now includes explicit approved offline QA and guarded
 **Private dialogue transfer:** glimmer session-transfer previews an explicit private export and imports a checked dialogue into a new ID. [SESSION-TRANSFER.md](SESSION-TRANSFER.md).
 
 **Project change proposal:** glimmer project-propose reads explicitly granted files and produces an independently reviewed replacement bundle. See [PROJECT-PROPOSE.md](PROJECT-PROPOSE.md).
+
+**Evidence-backed design:** glimmer evidence-plan combines explicitly selected public sources, the existing successive critical reviews and checked claim references per step. See [EVIDENCE-PLAN.md](EVIDENCE-PLAN.md).

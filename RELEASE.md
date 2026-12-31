@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc34
+# Portable edition scope — 0.1.0rc35
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -134,3 +134,5 @@ RC32 adds a fresh private no-clobber workspace initializer and explicit existing
 RC33 adds private reviewed dialogue transfer with digest-checked new session and duplicate-safe matching import.
 
 RC34 adds read-scoped local model replacement proposals with verified source digest and separate bundle preview/approval.
+
+Selected-source planning: preserves source failure receipts, shares model budget, validates step references without certifying semantic truth, and never executes the plan. See [EVIDENCE-PLAN.md](EVIDENCE-PLAN.md).
