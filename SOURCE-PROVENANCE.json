@@ -652,5 +652,11 @@
     "source_name": "quality_tools.py",
     "source_sha256": "755ac3bcb884309ce264b50ecf2ccb4c063cef3b39dbb4370c833aabdea5e953",
     "adaptation": "Port fixed Proptest 1.9.0 256-case recipe to independent integer arithmetic oracle, deterministic seeded generator and shrinking; compile against explicit pinned release dependency libraries and run exact ELF separately. No dependency installation, private paths or host fallback."
+  },
+  {
+    "file": "glimmer_core/idris2_qa.py",
+    "source_name": "quality_tools.py",
+    "source_sha256": "755ac3bcb884309ce264b50ecf2ccb4c063cef3b39dbb4370c833aabdea5e953",
+    "adaptation": "Port fixed Idris 2 check recipe into explicitly pinned Chez/Idris runtime with direct Linux loader, total checking, separate natural-number equality witness generation and real no-hole check. No original binary changes, code generation/run, native paths or host fallback."
   }
 ]

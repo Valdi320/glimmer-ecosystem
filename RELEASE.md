@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc86
+# Portable edition scope — 0.1.0rc87
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -450,3 +450,5 @@ RC84 ports standalone Koka compilation through fixed one-job optimized GCC and p
 RC85 ports fixed offline Flix 0.82.3 checks and separately authored assertions using a dedicated pinned JDK/JAR tree and an empty dependency manifest. No generated sample tests; exact nonzero named test count, skipped and failed tests refused. [Flix QA](FLIX-QA.md).
 
 RC86 adds fixed deterministic Proptest 1.9.0 integer property QA: independent restricted arithmetic oracle, 256 generated cases per seed, shrinking counterexamples, explicit pinned prebuilt dependency bundle and artifact-only execution. Existing sandbox caps remain unchanged. [Proptest QA](PROPTEST-QA.md).
+
+RC87 ports Idris 2 0.8.0 standalone total type checks and separately authored natural-number equality witnesses, with a second explicit no-metavariables attestation. An incomplete hole may otherwise return zero from Idris. Pinned relocated Chez/Idris runtime, system loader, no network/host fallback. [Idris 2 QA](IDRIS2-QA.md).
