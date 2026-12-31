@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc21
+# Portable edition scope — 0.1.0rc22
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -108,3 +108,5 @@ RC19 adds a bounded read-only doctor with explicit optional resource and loopbac
 RC20 adds bounded offline multi-file Rust library QA using explicit sources only; arbitrary project, dependencies and independent test attestation remain outside scope.
 
 RC21 adds bounded explicit multi-file previews and batch approval; independently verified per-file application and honest partial failure. No automatic replay, rollback, external writes or atomic multi-file guarantee.
+
+RC22 adds read-only selected goal/run inspection and recovery guidance without inferring original planned steps, model calls or state mutation.

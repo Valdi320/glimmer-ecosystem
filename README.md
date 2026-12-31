@@ -73,3 +73,5 @@ See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact g
 **Multi-file Rust QA:** glimmer cargo-qa checks an explicitly supplied dependency-free library offline. See [CARGO-QA.md](CARGO-QA.md).
 
 **Approved multi-file changes:** glimmer bundle-patch previews up to eight changes; exact approval and per-file application. See [BUNDLE-PATCH.md](BUNDLE-PATCH.md).
+
+**Recover a text goal:** glimmer goal-inspect reports observed attempts without changing state; [GOAL-INSPECT.md](GOAL-INSPECT.md).

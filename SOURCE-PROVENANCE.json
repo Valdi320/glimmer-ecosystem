@@ -262,5 +262,10 @@
     "file": "glimmer_core/project_bundle.py",
     "source_name": "new original candidate using public project_patch",
     "adaptation": "Bounded ordered explicit changes, complete previews and batch approval, revalidation before each independent operation, stop on partial or unverified outcome. Not atomic, no automatic rollback or inferred completion."
+  },
+  {
+    "file": "glimmer_core/goal_inspect.py",
+    "source_name": "new original candidate using existing public goal store and runner",
+    "adaptation": "Read-only selected goal/run inspection from validated state, observed attempts and hashes, explicit next operator action, no inferred original planned steps or completion. No model or state mutation."
   }
 ]

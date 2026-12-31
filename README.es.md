@@ -73,3 +73,5 @@ Consulta [GUIDED-SAVE.md](GUIDED-SAVE.md). Revisa el archivo exacto generado y a
 **Rust de varios archivos:** glimmer cargo-qa comprueba una biblioteca pequeña sin dependencias y sin red. Consulta [CARGO-QA.md](CARGO-QA.md).
 
 **Cambios de varios archivos:** glimmer bundle-patch permite revisar y aprobar hasta ocho cambios ordenados. Consulta [BUNDLE-PATCH.md](BUNDLE-PATCH.md).
+
+**Recuperar una meta de texto:** glimmer goal-inspect explica los intentos observados sin modificar el estado. [GOAL-INSPECT.md](GOAL-INSPECT.md).

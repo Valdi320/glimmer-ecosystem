@@ -32,3 +32,5 @@ Local read-only diagnosis is available, with explicit optional host resource and
 Bounded dependency-free Rust multi-file Cargo laboratory is now available. Existing arbitrary projects, external dependencies and full LSP integration are not supported.
 
 Explicit ordered multi-file creation/replacement preview and approval now available. Application is per-file, not an atomic multi-file transaction or durable workflow.
+
+Read-only text-run recovery guidance is available; operator must explicitly recover pending attempts and choose fresh run ID and steps.
