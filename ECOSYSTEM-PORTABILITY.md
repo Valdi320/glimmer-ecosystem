@@ -38,3 +38,5 @@ Read-only text-run recovery guidance is available; operator must explicitly reco
 Bounded C/C++ Clangd hover and definition now available for explicit source snapshots. Full project LSP and other language servers remain pending.
 
 Explicit one-file JavaScript and native TypeScript QA is now available; guided generation adapter remains separate.
+
+Guide-backed JavaScript/native TypeScript generation with explicitly approved QA and guarded save is also implemented.

@@ -5,10 +5,12 @@ import json
 import re
 import sys
 import time
-from . import code_qa, languages, model_profiles, router
+from . import code_qa, script_qa, languages, model_profiles, router
 from .cli import LocalModel,bounded_input
 from .planner import plan_text
 
+SCRIPT_LANGUAGES={"javascript","typescript"}
+QA_LANGUAGES={"python","c","cpp","rust"}|SCRIPT_LANGUAGES
 MAX_REPAIRS=2
 MAX_CASES=4
 MAX_TIMEOUT=5
@@ -29,7 +31,7 @@ def canonical(obj):
 def sha_text(text):return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def validate_request(data,guide_id,qa_mode,approved,rust_toolchain,zig_toolchain=None):
+def validate_request(data,guide_id,qa_mode,approved,rust_toolchain,zig_toolchain=None,node=None,typescript=None):
     if not isinstance(data,dict) or not {"objective"}<=set(data)<={"objective","cases","timeout","standard"}:
         raise ValueError("Invalid user request fields.")
     objective=plan_text(data["objective"],6000,"objective")
@@ -46,10 +48,10 @@ def validate_request(data,guide_id,qa_mode,approved,rust_toolchain,zig_toolchain
     timeout=data.get("timeout",3)
     if type(timeout) is not int or not 1<=timeout<=MAX_TIMEOUT:raise ValueError("Invalid case timeout.")
     standard=data.get("standard")
-    if qa_mode=="test" and (guide_id not in ("python","c","cpp","rust") or not cases):
+    if qa_mode=="test" and (guide_id not in QA_LANGUAGES or not cases):
         raise ValueError("Executable tests require a supported language and independent user cases.")
-    if qa_mode=="compile" and guide_id not in ("python","rust","c","cpp"):
-        raise ValueError("Only Python, Rust, C and C++ compile checks are implemented here.")
+    if qa_mode=="compile" and guide_id not in QA_LANGUAGES:
+        raise ValueError("Only explicitly supported language compile checks are implemented here.")
     if qa_mode=="compile" and cases:
         raise ValueError("Compile mode does not validate behavioral cases; choose test mode or draft.")
     if qa_mode in ("compile","test") and guide_id=="rust" and not rust_toolchain:
@@ -60,6 +62,12 @@ def validate_request(data,guide_id,qa_mode,approved,rust_toolchain,zig_toolchain
         raise ValueError("Zig toolchain only for C/C++ or Rust linked QA.")
     if zig_toolchain and guide_id=="cpp" and qa_mode=="test":
         raise ValueError("Cold Zig C++ linking is not verified within limits. Use system g++ if available.")
+    script=qa_mode in ("compile","test") and guide_id in SCRIPT_LANGUAGES
+    if bool(node)!=script:raise ValueError("Explicit Node executable only for approved JS/TS QA.")
+    if bool(typescript)!=(script and guide_id=="typescript"):raise ValueError("Explicit native TypeScript only for approved TS QA.")
+    if script:
+        script_qa.trusted_node(node)
+        if typescript:script_qa.trusted_typescript(typescript)
     if qa_mode!="none":
         validate_qa(guide_id,"pass" if guide_id=="python" else "pub fn example() {}",qa_mode,cases,timeout,standard)
     elif standard is not None:
@@ -70,6 +78,7 @@ def validate_request(data,guide_id,qa_mode,approved,rust_toolchain,zig_toolchain
 def validate_qa(language,source,mode,cases,timeout,standard):
     spec={"language":language,"source":source,"mode":mode,"cases":cases,"timeout":timeout}
     if standard is not None:spec["standard"]=standard
+    if language in SCRIPT_LANGUAGES:return script_qa.validate(spec)
     return code_qa.validate(spec)
 
 
@@ -136,6 +145,8 @@ def summarize_result(result,candidate,mode,oracle):
             if candidate["language"]=="python":repairable=bool(re.search(r"(?:SyntaxError|IndentationError|TabError):",out))
             elif candidate["language"]=="rust":repairable=bool(re.search(r"error\[E[0-9]{4}\]|error: aborting due to",out))
             elif candidate["language"] in ("c","cpp"):repairable=bool(re.search(r"main\.(?:c|cpp):[0-9]+(?::[0-9]+)?: error:",out))
+            elif candidate["language"]=="javascript":repairable=bool(re.search(r"main\.js:[0-9]+[\s\S]{0,800}SyntaxError:",out))
+            elif candidate["language"]=="typescript":repairable=bool(re.search(r"main\.ts\([0-9]+,[0-9]+\): error TS[0-9]+:",out))
             if repairable and not router.contains_secret(out):
                 diagnostic=out[:MAX_DIAGNOSTIC]
             else:repairable=False
@@ -153,13 +164,13 @@ def summarize_result(result,candidate,mode,oracle):
 
 
 def workflow(model,registry,guide_id,guide_sha,request,*,qa_mode="none",approve_qa=False,
-             repairs=0,seconds=180,rust_toolchain=None,zig_toolchain=None,compile_seconds=10,qa_runner=code_qa.run):
+             repairs=0,seconds=180,rust_toolchain=None,zig_toolchain=None,compile_seconds=10,qa_runner=code_qa.run,node=None,typescript=None,script_runner=script_qa.run):
     if type(repairs) is not int or not 0<=repairs<=MAX_REPAIRS or type(seconds) is not int or not 1<=seconds<=600:
         raise ValueError("Invalid workflow limits.")
     if type(compile_seconds) is not int or not code_qa.MAX_TIMEOUT<=compile_seconds<=code_qa.MAX_COMPILE_TIMEOUT or (qa_mode=="none" and compile_seconds!=10):
         raise ValueError("Invalid explicit compilation time cap.")
     guide=checked_guide(registry,guide_id,guide_sha)
-    user=validate_request(request,guide_id,qa_mode,approve_qa,rust_toolchain,zig_toolchain)
+    user=validate_request(request,guide_id,qa_mode,approve_qa,rust_toolchain,zig_toolchain,node,typescript)
     # User tests are held outside model prompts. Canonical copy prevents a
     # mutable caller object from altering the oracle between attempts.
     cases=json.loads(canonical(user["cases"]))
@@ -168,6 +179,9 @@ def workflow(model,registry,guide_id,guide_sha,request,*,qa_mode="none",approve_
     prompt={"objective":user["objective"],"language":guide_id,"standard":user["standard"],
             "guide":{"name":guide["name"],"reference_version":guide["reference_version"],"advice":guide["guide"]},
             "contract":"Single file. No model-created tests are accepted as an independent oracle. User validation cases, if any, are held by the host."}
+    if qa_mode!="none" and guide_id in SCRIPT_LANGUAGES:
+        prompt["compiler_profile"]=("Node single-file CommonJS, built-in facilities only." if guide_id=="javascript" else
+            "Native tsc strict ES2022 CommonJS with standard DOM/ES declarations (console already declared). Do not redeclare console. Declare only minimal Node APIs such as require if needed; no external type packages.")
     history=[];candidate=None;diagnostic=None;seen=set()
     def finish(status,rc,reason=None):
         answer={"status":status,"guide_id":guide_id,"guide_sha256":guide_sha,
@@ -203,7 +217,17 @@ def workflow(model,registry,guide_id,guide_sha,request,*,qa_mode="none",approve_
             if deadline-time.monotonic()<30+(compile_seconds-10)+len(cases)*(user["timeout"]+6):
                 return finish("incomplete",3,"Insufficient remaining time for bounded QA.")
             qa_spec=validate_qa(guide_id,candidate["source"],qa_mode,json.loads(canonical(cases)),user["timeout"],user["standard"])
-            result=qa_runner(qa_spec,rust_toolchain=rust_toolchain,zig_toolchain=zig_toolchain,compile_seconds=compile_seconds)
+            if guide_id in SCRIPT_LANGUAGES:
+                result=script_runner(qa_spec,node=node,typescript=typescript,compile_seconds=compile_seconds)
+                # Reuse the generic receipt schema only after confirming the
+                # language-specific phase returned by the real adapter.
+                steps=result.get("steps") if isinstance(result,dict) else None
+                if isinstance(steps,list) and len(steps)>=2:
+                    expected="javascript_syntax" if guide_id=="javascript" else "typescript_check_emit"
+                    if steps[1].get("phase")!=expected:raise ValueError("Unexpected script compilation phase.")
+                    result=dict(result,steps=[steps[0],dict(steps[1],phase="compile"),*steps[2:]])
+            else:
+                result=qa_runner(qa_spec,rust_toolchain=rust_toolchain,zig_toolchain=zig_toolchain,compile_seconds=compile_seconds)
             receipt,repairable,diagnostic=summarize_result(result,candidate,qa_mode,cases)
             history.append({"attempt":attempt+1,**receipt})
             checked_guide(registry,guide_id,guide_sha)
@@ -233,6 +257,8 @@ def main():
     parser.add_argument("--approve-qa",action="store_true")
     parser.add_argument("--rust-toolchain")
     parser.add_argument("--zig-toolchain")
+    parser.add_argument("--node")
+    parser.add_argument("--typescript")
     parser.add_argument("--compile-seconds",type=int,default=10)
     args=parser.parse_args();args.calls=args.repairs+1
     try:
@@ -240,7 +266,7 @@ def main():
         request=model_profiles.parse_arguments(bounded_input(80000))
         result,rc=workflow(LocalModel(args),languages.Registry(args.registry),args.guide,args.guide_sha256,
                            request,qa_mode=args.qa_mode,approve_qa=args.approve_qa,repairs=args.repairs,
-                           seconds=args.seconds,rust_toolchain=args.rust_toolchain,zig_toolchain=args.zig_toolchain,compile_seconds=args.compile_seconds)
+                           seconds=args.seconds,rust_toolchain=args.rust_toolchain,zig_toolchain=args.zig_toolchain,compile_seconds=args.compile_seconds,node=args.node,typescript=args.typescript)
         print(json.dumps(result,ensure_ascii=False));return rc
     except (ValueError,RuntimeError,OSError,TimeoutError,TypeError,UnicodeError,KeyError):
         print("Guided workflow refused; explicit guide and independent QA authorization required.",file=sys.stderr)

@@ -79,3 +79,5 @@ See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact g
 **C/C++ source navigation:** glimmer lsp-qa uses explicit trusted Clangd to obtain bounded hover and definition. See [LSP-QA.md](LSP-QA.md).
 
 **JavaScript and TypeScript QA:** glimmer script-qa runs explicit one-file Node/native TypeScript checks and exact cases. See [SCRIPT-QA.md](SCRIPT-QA.md).
+
+Guide-backed JavaScript and native TypeScript generation now supports the same explicit independent oracle workflow and guarded save. See [GUIDED-CODE.md](GUIDED-CODE.md).

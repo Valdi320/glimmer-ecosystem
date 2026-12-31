@@ -50,3 +50,5 @@ Un proceso de programación de un solo archivo con una guía concreta previament
 
 ## Save the exact result
 See [GUIDED-SAVE.md](GUIDED-SAVE.md). Review and approve the exact generated source as a separate guarded file operation. The save command does not independently certify the supplied QA receipt.
+
+**JavaScript / TypeScript:** enable the corresponding packaged guide. For approved script QA pass --node /absolute/path/to/node; native TypeScript additionally needs --typescript /absolute/path/to/typescript-linux-x64. Use explicit mode and independent stdin/expected_stdout cases as for other languages. No compiler path or oracle answers go to the model. The same guarded save-code preview can save the resulting candidate. See [SCRIPT-QA.md](SCRIPT-QA.md).

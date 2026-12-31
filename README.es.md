@@ -79,3 +79,5 @@ Consulta [GUIDED-SAVE.md](GUIDED-SAVE.md). Revisa el archivo exacto generado y a
 **Análisis semántico C/C++:** glimmer lsp-qa localiza definiciones y consulta tipos con Clangd explícito. Consulta [LSP-QA.md](LSP-QA.md).
 
 **JavaScript y TypeScript:** glimmer script-qa verifica sintaxis, tipos estrictos y casos de prueba de un archivo. [SCRIPT-QA.md](SCRIPT-QA.md).
+
+Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generación, verificación con casos independientes y guardado aprobado. Consulta [GUIDED-CODE.md](GUIDED-CODE.md).

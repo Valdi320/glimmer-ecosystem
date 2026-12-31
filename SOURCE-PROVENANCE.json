@@ -282,5 +282,15 @@
     "file": "glimmer_core/script_qa.py",
     "source_name": "new original candidate using existing public code_qa sandbox",
     "adaptation": "Explicit one-file JS syntax/native TS strict compile and read-only exact user oracle cases, trusted operator paths, no package manager or host fallback. Fixed limits."
+  },
+  {
+    "file": "glimmer_core/guided_code.py",
+    "source_name": "original public guided workflow, new script_qa integration",
+    "adaptation": "Explicit Node and native TypeScript tool paths validated before model call, independent oracle and approval preserved; existing receipt reused only after verifying language phase."
+  },
+  {
+    "file": "glimmer_core/guided_save.py",
+    "source_name": "original public guarded save",
+    "adaptation": "Accept existing validated receipt schema for explicitly approved JS/TS, same exact source preview and guarded destination."
   }
 ]
