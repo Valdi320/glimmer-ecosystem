@@ -62,3 +62,6 @@ See [MEMORY.md](MEMORY.md) for private local search, verified source retrieval a
 
 ## Durable local goals
 See [GOALS.md](GOALS.md) for a manual durable goal state machine. No goal is executed automatically.
+
+## Local model runtime and normal chat
+See [RUNTIME.md](RUNTIME.md) to start your own explicitly configured local server under resource guards, and [CHAT.md](CHAT.md) to converse and continue a selected local session. No model or engine is included. This is not the full private automation/authorization supervisor.

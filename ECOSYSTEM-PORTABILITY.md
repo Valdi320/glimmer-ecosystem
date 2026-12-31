@@ -15,7 +15,8 @@
 | Project context and graph indexing | Installed environment-specific catalogs and graph adapters, not published | Generic empty configuration; third-party adapters not included by default |
 | Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Original modules not included | Prioritize pure parsers and verifiers, review execution boundaries and provenance before porting |
 | Evidence and tool activity receipts | Original session and tool modules not included | Synthetic fixtures and explicit bounded input, no real receipts |
-| Startup/GPU supervision, terminal UI, model adapters | Installation-specific and external dependencies, not included | Portable launch profiles only after real hardware matrix and safe configuration tests |
+| Startup/GPU supervision, terminal UI, model adapters | Explicit compatible local llama-server launch and cooperative guard; real CUDA DFlash2 32K verified | Other engines, GUI, cross-application resource scheduler and clean hardware matrix still pending |
+| Normal conversational assistant | Local text conversation with explicit session store and selected context | Automatic context compaction, authorized tools and goal integration remain pending |
 | Web research, images, assets, external services | Installation-specific tools and external packages, not included | Document optional integrations only; no secrets, service state or third-party assets |
 
 This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.

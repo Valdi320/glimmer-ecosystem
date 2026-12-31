@@ -79,5 +79,16 @@
     "file": "glimmer_core/goal_cli.py",
     "source_name": "new original candidate code",
     "adaptation": "Manual local state inspection and explicit transitions; no runtime or automatic external effects."
+  },
+  {
+    "file": "glimmer_core/runtime.py",
+    "source_name": "glimmer-launcher.py",
+    "source_sha256": "e7962f6213e6a16b1d3151e4ef062bcebc73517e0d8e7c74a46eb4d2d070cb78",
+    "adaptation": "Original resource stop thresholds, explicit local runtime and compatible 32K DFlash2 flag profile. New portable per-user cooperative lock and resource preflight; no private scheduler, engine, weights, credentials or paths."
+  },
+  {
+    "file": "glimmer_core/chat.py",
+    "source_name": "new original integration code",
+    "adaptation": "Connects the published local-only model client and explicit session store, preserving atomic conversation pair and rejecting conflicts. No autonomous tools or retrieval."
   }
 ]

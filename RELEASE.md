@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc4
+# Portable edition scope — 0.1.0rc5
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -34,3 +34,6 @@ See MEMORY.md. The RC2 data format and existing commands remain unchanged. Adds 
 
 ## Durable local goals in this release
 See GOALS.md. RC3 memory and session data formats remain unchanged. Adds explicit durable goal and FIFO queue transitions, independent idempotency receipts and recovery tests. 59 Python tests passed, including 16 new goal tests. Not an autonomous worker.
+
+## Local model launch and conversation in this release
+See RUNTIME.md and CHAT.md. The optional explicit llama-server companion uses the original resource thresholds; the conversation command connects the local-only client to the private session store. No model or engine is shipped. A real compatible CUDA 32K DFlash2 launch, generation and three-step plan with two stable reviews completed, and the owned server closed. Unsupported hardware/builds are not certified; the test with a 1536-token output cap failed closed and preserved the last valid candidate. Ordinary chat uses explicit local session selection; no automatic tools or memory discovery. In a separate real DFlash2 run two chat processes preserved four turns, returned the exact fictional code and time, and located the original source with the session bytes unchanged. The integrated Python suite passed 77 tests; the Rust solver is unchanged (11 tests verified).
