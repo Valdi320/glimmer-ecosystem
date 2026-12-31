@@ -1,0 +1,22 @@
+{
+  "source": "print(int(input())*2)",
+  "mutant": "n=int(input()); print(1 if n==0 else n*2)",
+  "contract": {
+    "language": "python",
+    "cases": [
+      {
+        "stdin": "3\n",
+        "expected_stdout": "6\n"
+      },
+      {
+        "stdin": "5\n",
+        "expected_stdout": "10\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected_stdout": "0\n"
+      }
+    ],
+    "timeout": 2
+  }
+}

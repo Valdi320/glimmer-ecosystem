@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc66
+# Portable edition scope — 0.1.0rc67
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -265,3 +265,12 @@ explicit experimental unproved build, not a formal proof.
 ## RC66 — Gleam JavaScript verification
 
 Adds a fixed offline compiler + Node harness for dependency-free Gleam. Pinned compiler and Node binaries, exact input retention, bounded regular generated module copies and a separate read-only execution sandbox. Gleam 1.19.2 and Node 20.20.2 passed a correct example, rejected a wrong result, and rejected invalid source. The tool is an explicit QA command, not a generic postprocessor.
+
+## RC67 — first-run offline demonstration
+
+Two fixed JSON requests use the same program and mutant, adding just one
+independent zero case. Real Bazzite verification with the RC66 proof gate:
+weak contract rejected (exit 3, zero mutant mismatches), expanded contract
+admitted (exit 0, one mutant mismatch). No model, GPU or code changes to the
+gate. Both READMEs link the demo. Independent Debian cloud sandbox execution
+was not available; the previous clean installation test is separate.

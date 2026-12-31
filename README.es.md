@@ -4,6 +4,9 @@
 
 [English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md) · [RC60 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.60)
 
+
+**Prueba Glimmer sin modelo ni GPU:** [¿Tu prueba detecta un fallo?](examples/proofgate/README.md)
+
 ## Empieza en tres pasos
 
 1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión previa RC60 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.60) (no estable) u otra [versión previa numerada](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
