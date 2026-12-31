@@ -387,5 +387,10 @@
     "file": "glimmer_core/bob_asset.py",
     "source_name": "new original adapter to separately installed Bob 1.4 (https://github.com/Bndrwe/bob) using documented GLB structure and existing sandbox",
     "adaptation": "Explicit self-contained GLB path, bounded descriptor read and recheck, strict header/URI validation, trusted Bob version read-only in offline CPU sandbox, typed structural mesh metrics without visual or physical correctness claims."
+  },
+  {
+    "file": "glimmer_core/bob_build.py",
+    "source_name": "new original adapter to separately installed Bob 1.4 using existing asset inspection and guarded private file creation",
+    "adaptation": "Explicit Bob script, offline isolated strict evaluation, validated and independently inspected GLB candidate, destination identity/no-overwrite creation, digest-bound export preview/apply, no model authority or visual quality certification."
   }
 ]

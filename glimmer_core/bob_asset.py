@@ -92,20 +92,24 @@ def normalize(raw):
         parts.append(row)
     return parts
 
+def sandbox_ready(work,binary,runner):
+    code_qa.check_dependencies()
+    pre=runner(work,["/usr/bin/python3","-I","-B","-c",code_qa.PREFLIGHT,
+                     os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],
+               timeout=5,bob=binary,label="bob-preflight")
+    if pre["returncode"]!=0 or pre["timeout"] or pre["output_incomplete"] or pre["output"].strip()!="GLIMMER_SANDBOX_OK":
+        raise ValueError("Bob sandbox unavailable.")
+    version=runner(work,["/opt/bob","version"],timeout=5,bob=binary,label="bob-version")
+    if version["returncode"]!=0 or version["timeout"] or version["output_incomplete"] or version["output"].splitlines()[:1]!=["bob 1.4"]:
+        raise ValueError("Unsupported Bob version.")
+
 def inspect(value,*,bob,confirm_trusted_runtime=False,runner=code_qa.run_isolated):
     if confirm_trusted_runtime is not True:raise ValueError("Explicit trusted Bob runtime approval required.")
     raw,digest=read_asset(value);metadata=validate_glb(raw);binary=trusted_bob(bob)
     code_qa.check_dependencies()
     with tempfile.TemporaryDirectory(prefix="glimmer-bob-asset-") as directory:
         work=pathlib.Path(directory);p=work/"asset.glb";p.write_bytes(raw);p.chmod(0o600)
-        pre=runner(work,["/usr/bin/python3","-I","-B","-c",code_qa.PREFLIGHT,
-                         os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],
-                   timeout=5,bob=binary,label="bob-preflight")
-        if pre["returncode"]!=0 or pre["timeout"] or pre["output_incomplete"] or pre["output"].strip()!="GLIMMER_SANDBOX_OK":
-            raise ValueError("Bob sandbox unavailable.")
-        version=runner(work,["/opt/bob","version"],timeout=5,bob=binary,label="bob-version")
-        if version["returncode"]!=0 or version["timeout"] or version["output_incomplete"] or version["output"].splitlines()[:1]!=["bob 1.4"]:
-            raise ValueError("Unsupported Bob version.")
+        sandbox_ready(work,binary,runner)
         phase=runner(work,["/opt/bob","inspect","--json","/work/asset.glb"],timeout=10,bob=binary,label="bob-inspect")
         if phase["returncode"]!=0 or phase["timeout"] or phase["output_incomplete"]:raise ValueError("Incomplete Bob inspection.")
         parts=normalize(phase["output"])

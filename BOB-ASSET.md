@@ -22,3 +22,31 @@ With your own resolved Bob binary:
 GLIMMER_BOB_REAL=1 GLIMMER_BOB_BINARY=/absolute/path/bob \
   python3 -m unittest discover -s tests -p test_bob_asset_real.py
 ```
+
+## Build and separately export a candidate (RC45)
+
+An explicitly supplied Bob-Pipe script can be evaluated inside the existing offline CPU sandbox. The command creates only a **new private candidate** in the explicitly selected user-owned directory (never overwrites). Use a valid Bob script such as:
+
+```sh
+printf '%s\n' 'example = box(1, 2, 3, at=(0,0,1.5)) | mat("wood")' |
+  glimmer bob-build --bob /absolute/path/bob --candidate /absolute/path/candidate.glb \
+    --confirm-trusted-runtime --confirm-create-candidate
+```
+
+The input is bounded to 32,000 bytes. Bob runs with strict mode and scene export only, without GPU, network or production project files. The generated self-contained GLB is independently inspected as in the read-only adapter, and its exact digest is returned. An invalid script creates no candidate and yields a bounded untrusted diagnostic for correction. The script is not executed outside the sandbox.
+
+For a separate final export, review an exact new-file preview, then explicitly approve its digest:
+
+```sh
+glimmer bob-export preview --candidate /absolute/path/candidate.glb \
+  --output /absolute/path/final.glb --expect-sha EXACT_CANDIDATE_SHA
+glimmer bob-export apply --candidate /absolute/path/candidate.glb \
+  --output /absolute/path/final.glb --expect-sha EXACT_CANDIDATE_SHA \
+  --approve-sha EXACT_PREVIEW_SHA --confirm-create
+```
+
+Both target parents must already exist and be user-owned, not group/world writable. The candidate must be unchanged and the output absent. No automatic overwrite, production asset substitution or visual quality approval. The export only copies the exact checked GLB bytes.
+
+### Real Glimmer test
+
+Glimmer's first table script used unsupported `piece name { ... }` syntax and Bob refused it without creating an asset. After one independently verified syntax example, Glimmer returned five valid Bob-Pipe lines. The second exact script built a five-part table, all parts closed, with measured dimensions 1.20 × 0.60 × 0.75 m (within 0.00001 m), four legs resting at z=0 with their tops in contact with the underside of the tabletop. The independently approved export was byte-identical. This verifies geometry for this test, not general Bob mastery, material appearance or visual quality.
