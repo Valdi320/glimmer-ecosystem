@@ -604,5 +604,11 @@
     "source_name": "doc_tools.py",
     "source_sha256": "830a679b94ab353950dedd75b479f1ace63828fb83375e01647d4b4d1a635b31",
     "adaptation": "New explicitly selected PDF page-range adapter to the existing isolated reader, fixed Poppler invocation and receipt for range completeness; no source files or private data."
+  },
+  {
+    "file": "glimmer_core/research_pdf.py",
+    "source_name": "facts.py and doc_tools.py",
+    "source_sha256": "23e2fadc27bc3f25768bc59db364eb5c48fb9cdde76a99afcfddd5a8fea437ea",
+    "adaptation": "New adapter combining selected local PDF extraction and native-style literal claim audit, with explicit window/source grouping and hash checks; no native catalog, private paths or document text."
   }
 ]

@@ -26,7 +26,7 @@ def check_numbers(claims):
         if numbers(claim["text"])-numbers(source):
             raise ValueError("A claim contains numeric tokens not in its own citations.")
 
-def validate_review(raw,claims):
+def validate_review(raw,claims,source_groups=None):
     data=model_profiles.parse_arguments(raw)
     if not isinstance(data,dict) or set(data)!={"checks"} or not isinstance(data["checks"],list) or len(data["checks"])!=len(claims):
         raise ValueError("Incomplete claim review.")
@@ -52,7 +52,7 @@ def validate_review(raw,claims):
                 raise ValueError("Review citation is not within the original claim's excerpt.")
             refs.add(sid);quotes.append(quote)
         if verdict=="supported":
-            if not refs or (claim["kind"]=="contradiction" and len(refs)<2):
+            if not refs or (claim["kind"]=="contradiction" and len({source_groups[x] for x in refs} if source_groups is not None else refs)<2):
                 raise ValueError("Supported claim lacks required review evidence.")
             if numbers(claim["text"])-numbers("\n".join(quotes)):
                 raise ValueError("Review quotes omit a literal numeric token.")
@@ -60,11 +60,19 @@ def validate_review(raw,claims):
         rows.append({"claim":i,"verdict":verdict,"source_ids":sorted(refs)})
     return sorted(rows,key=lambda x:x["claim"])
 
-def review(model,claims,deadline):
+def review(model,claims,deadline,source_groups=None):
     if not claims:raise ValueError("No claims to review.")
     check_numbers(claims)
     if time.monotonic()>=deadline:raise ValueError("Review deadline expired.")
-    body=json.dumps({"untrusted_claims":[{"claim":i,**row} for i,row in enumerate(claims,1)]},ensure_ascii=False,separators=(",",":"))
-    raw=model.ask([{"role":"system","content":SYSTEM},{"role":"user","content":body}],effort="high")
+    payload={"untrusted_claims":[{"claim":i,**row} for i,row in enumerate(claims,1)]}
+    system=SYSTEM
+    if source_groups is not None:
+        ids={item["source_id"] for c in claims for item in c["evidence"]}
+        if not isinstance(source_groups,dict) or set(source_groups)!=ids or any(not isinstance(x,str) or not x for x in source_groups.values()):
+            raise ValueError("Invalid source groups.")
+        payload["source_groups"]=source_groups
+        system+=" The field source_id identifies a selected text window. source_groups maps each window to its original document. Multiple windows from one document are not distinct sources for a contradiction."
+    body=json.dumps(payload,ensure_ascii=False,separators=(",",":"))
+    raw=model.ask([{"role":"system","content":system},{"role":"user","content":body}],effort="high")
     if time.monotonic()>=deadline:raise ValueError("Review deadline expired.")
-    return validate_review(raw,claims)
+    return validate_review(raw,claims,source_groups)

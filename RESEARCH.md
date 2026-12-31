@@ -43,3 +43,36 @@ one-call interface is unchanged.
 En español: el modo opcional revisa cada afirmación dos veces, verifica que
 sus cifras estén en sus propias citas y rechaza el informe si la revisión no
 las respalda. No demuestra que una afirmación sea verdadera.
+
+
+## Selected local PDF evidence (RC79)
+
+Use a separately obtained authorized PDF when relevant information is in
+distant pages or unavailable through the bounded public HTML reader.
+This workflow does not download the file, discover sources or change the web
+URL policy. Obtain the document hash and explicitly list the ranges to read:
+
+```sh
+sha256sum /YOUR/PRIVATE/report.pdf
+printf '%s' '{"question":"What does the report say?","documents":[{"path":"/YOUR/PRIVATE/report.pdf","sha256":"REPLACE_WITH_EXACT_SHA256","ranges":[[1,1],[24,25]]}]}' |
+  ./glimmer research-pdf --endpoint http://127.0.0.1:8080 --model YOUR_LOCAL_MODEL --confirm-read --confirm-local-disclosure
+```
+
+Choose up to four distinct PDFs, six ordered disjoint windows overall, ten pages
+per document and twenty pages total. Each document's normalized selected text
+must fit within 8,000 characters, and clipped extraction is refused. No
+path metadata is sent to the model. The returned receipt identifies each
+document SHA, page count, window ID, page range and normalized text SHA.
+Whitespace is canonicalized; excerpts must match a literal substring of a
+particular selected window. Multiple windows from the same PDF may jointly
+support one claim, but do not count as different sources. The second local
+model call reviews only the submitted citations, checks literal numbers and
+subject relationships, and cannot use tools. Unsupported or incomplete review
+does not return an approved report. A change to a selected file before or
+after either model call causes refusal. The program does not save raw PDF
+text or send it over the web, and does not guarantee factual truth.
+
+En español: elige el PDF, su huella SHA y páginas concretas, incluso
+separadas entre sí. Glimmer puede contrastar, por ejemplo, un encabezado
+con una tabla situada al final. No envía la ruta del documento al modelo ni
+equivale a verificar una fuente independiente por tener dos páginas.

@@ -31,7 +31,7 @@ No se descargan modelos, crean permisos ni contactan servicios automáticamente.
 | Función | Comandos y guía |
 |---|---|
 | Conversación y planificación | `assistant`, `chat`, `route`, `plan` — [plan inteligente](SMART-PLAN.md), [chat](CHAT.md), [terminal](TERMINAL.md) |
-| Plan con fuentes públicas | `evidence-plan`, `research-evidence`, `web-evidence`, `local-search` — [investigación](RESEARCH.md), [plan con fuentes](EVIDENCE-PLAN.md), [búsqueda opcional](LOCAL-SEARCH.md), [evidencia web](WEB-EVIDENCE.md) |
+| Plan con fuentes públicas | `evidence-plan`, `research-evidence`, `research-pdf`, `web-evidence`, `local-search` — [investigación](RESEARCH.md), [plan con fuentes](EVIDENCE-PLAN.md), [búsqueda opcional](LOCAL-SEARCH.md), [evidencia web](WEB-EVIDENCE.md) |
 | Historial y memoria | `sessions`, `semantic-memory`, `semantic-index`, `semantic-multi`, `memory-chat`, `session-transfer` — [sesiones](SESSIONS.md), [memoria](MEMORY.md), [contexto](CONTEXT-MEMORY.md), [transferencia privada](SESSION-TRANSFER.md), [búsqueda híbrida entre sesiones](SEMANTIC-MULTI.md) |
 | Metas recuperables | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [metas](GOALS.md), [paso](GOAL-WORKER.md), [ejecución](GOAL-RUN.md), [recuperación](GOAL-INSPECT.md) |
 | Herramientas de proyecto | `permissions`, `tool-chat`, `project-map`, `structural-search`, `project-propose` — [permisos](CAPABILITIES.md), [herramientas del modelo](TOOL-CHAT.md), [mapa de fuentes](PROJECT-MAP.md), [propuesta de cambios](PROJECT-PROPOSE.md) |

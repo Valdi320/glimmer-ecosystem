@@ -31,7 +31,7 @@ No models, permissions or external services are installed or activated automatic
 | Capability | Commands and documentation |
 |---|---|
 | Conversation and planning | `assistant`, `chat`, `route`, `plan` — [adaptive planning](SMART-PLAN.md), [chat](CHAT.md), [terminal](TERMINAL.md) |
-| Plans supported by public evidence | `evidence-plan`, `research-evidence`, `web-evidence`, `local-search` — [research](RESEARCH.md), [evidence planning](EVIDENCE-PLAN.md), [optional search](LOCAL-SEARCH.md), [web evidence](WEB-EVIDENCE.md) |
+| Plans supported by public evidence | `evidence-plan`, `research-evidence`, `research-pdf`, `web-evidence`, `local-search` — [research](RESEARCH.md), [evidence planning](EVIDENCE-PLAN.md), [optional search](LOCAL-SEARCH.md), [web evidence](WEB-EVIDENCE.md) |
 | History and memory | `sessions`, `semantic-memory`, `semantic-index`, `semantic-multi`, `memory-chat`, `session-transfer` — [sessions](SESSIONS.md), [memory](MEMORY.md), [context](CONTEXT-MEMORY.md), [private transfer](SESSION-TRANSFER.md), [multi-session hybrid retrieval](SEMANTIC-MULTI.md) |
 | Recoverable goals | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [goals](GOALS.md), [step](GOAL-WORKER.md), [run](GOAL-RUN.md), [recovery](GOAL-INSPECT.md) |
 | Project tools | `permissions`, `tool-chat`, `project-map`, `structural-search`, `project-propose` — [permissions](CAPABILITIES.md), [model tools](TOOL-CHAT.md), [source map](PROJECT-MAP.md), [change proposal](PROJECT-PROPOSE.md) |

@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc78
+# Portable edition scope — 0.1.0rc79
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -412,3 +412,27 @@ ten did not contain the target municipality rows, but pages 24–25 contained
 both target rows; page 1 contained the year heading. No official document
 bytes or extracted text are bundled. This validates document selection,
 not model reasoning or legal advice.
+
+
+## RC79 — selected local PDF evidence and claim review
+
+The new `research-pdf` workflow reads only explicit hash-pinned local PDFs
+and bounded selected page windows through the existing isolated Poppler
+reader. The local model receives no path metadata or entire document unless
+the selected windows happen to cover it. Normalized whitespace allows literal
+window citations; distinct pages within one document do not count as distinct
+sources in contradiction checks. Each claim receives numeric-token checks
+and a second local model review of the exact selected citations. Source hashes
+are checked before and after each model call. No network, tool execution,
+new permission or raw document persistence; truth verification remains false.
+Thirteen new unit tests cover window identity, range, quotes, audit and
+changed files. The public web URL restrictions are unchanged.
+
+Real local 32K DFlash2 trial on a hash-pinned public 25-page official PDF:
+the year heading on page 1 and municipality row on pages 24–25 provided
+two distinct windows of the same document. The original model output had
+an incorrect limitations field type; the strict parser refused it. After
+clarifying the schema prompt, the answer explicitly cited both windows and
+passed review; a deliberately incorrect municipality attribution with unchanged
+numeric tokens was separately rejected by the reviewer. This is a document-
+specific positive and negative check, not external fact verification.
