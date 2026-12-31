@@ -217,5 +217,10 @@
     "file": "glimmer_core/chat.py",
     "source_name": "public RC14 chat.py",
     "adaptation": "Optional effort argument preserving existing medium default."
+  },
+  {
+    "file": "glimmer_core/context_memory.py",
+    "source_name": "new original candidate code, based on public RC3 memory_search.py, memory_view.py and RC2 session_store.py",
+    "adaptation": "Explicit finite session scope; reuse lexical matching, exact excerpts, filtered view and canonical store locking. Preview binds authorized revisions and exact disclosure to loopback model profile; recheck source hashes before one text-only model call. No history mutation or invented summary."
   }
 ]

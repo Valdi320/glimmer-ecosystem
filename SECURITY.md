@@ -27,3 +27,5 @@ RC13 bounded text chaining does not expand permissions. Each step uses the separ
 RC14 adds explicit trusted Zig directory in read-only sandbox mounts and a fixed Rust linker shim, not arbitrary commands. Optional longer compilation wall time does not raise CPU, memory, process or device permissions.
 
 RC15 routing selects planning effort only, never permissions. The interactive modes are transient and intelligent is restored on restart. The assistant does not execute plans or automatically research the Internet.
+
+RC16 contextual memory sends only explicit selected, previewed evidence to a trusted local API. Changed sources, session scope or approval stop disclosure. Pinned hashes identify bytes, not truth; historical text is untrusted.

@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc15
+# Portable edition scope — 0.1.0rc16
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -87,3 +87,8 @@ Independent integrated verification: 210/210 tests, including actual isolated co
 Original pure intelligent-action router with session-local mode controls, depth-adjusted plan/refutation budgets and exact session append. Offline external-evidence blocker, ambiguous scope clarification, no plan execution.
 
 Independent integrated verification: 221/221 Python tests including real QA and two literal Markdown example regressions; the exact QA.md Python sample executed and printed the expected newline-terminated output. A real compatible CUDA DFlash2 conversation used direct text, brief and deep plans, one shared session and explicit external-evidence refusal/mode switches. First explicit high-reasoning run hit time limits and preserved valid incomplete designs. After adjusting brief effort and using the normal profile, both brief (5 steps) and deep (7 steps) reached stable design in four calls each; this is limited observed behavior, not proof of correct implementation. No plan execution. Bilingual README consolidated; independent RC14 Debian install evidence retained.
+
+## Explicit contextual memory
+Scoped session selection, previewed source excerpts and approval bound to exact current evidence, destination and store revision. No full-history disclosure, hidden search, model-written memory or automatic persistence.
+
+Independent integrated verification: 236/236 Python tests. Real DFlash2 contextual memory selected only one authorized fictional session, correctly recovered its code/color and reference, excluded a conflicting unauthorized session, left store bytes unchanged and rejected stale approval after a deliberate append. No full history sent or persistence.

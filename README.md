@@ -20,7 +20,7 @@ For a local model, provide a trusted loopback OpenAI-compatible endpoint. You ca
 | Command | What it does |
 |---|---|
 | `assistant` | [Adaptive planning and conversation](SMART-PLAN.md): default intelligent mode, individual and constant planning, bounded review and explicit exit. |
-| `chat`, `sessions` | [Local text sessions](CHAT.md), [storage and recovery](SESSIONS.md), [lexical memory](MEMORY.md) with verifiable source references. |
+| `chat`, `sessions` | [Local text sessions](CHAT.md), [storage and recovery](SESSIONS.md), [lexical memory](MEMORY.md) and [explicit contextual memory](CONTEXT-MEMORY.md) with verifiable source references. |
 | `plan`, `route`, `check` | Read-only design, effort/routing inspection, finite formal constraints verified by the optional trusted Rust solver. |
 | `permissions`, `tool-chat` | [Scoped read-only project permissions](CAPABILITIES.md) and [explicit local-model tool conversation](TOOL-CHAT.md). |
 | `languages`, `code` | [27 language/companion guides](LANGUAGES.md) and [guided single-file programming](GUIDED-CODE.md) with separately approved QA. |

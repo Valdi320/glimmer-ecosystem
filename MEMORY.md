@@ -32,3 +32,6 @@ Safety and resource bounds:
 
 ## Español
 La memoria busca en conversaciones locales ya guardadas por el usuario, con alcance explícito. Encuentra palabras incluso con tildes y mayúsculas distintas, o una frase literal con `--exact`. No inventa recuerdos ni atribuye significado: devuelve la cita real, su identificador de sesión y número de turno, además del hash del texto original. `source` vuelve a verificar esa cita; `topics` agrupa preguntas según palabras coincidentes y usa como etiqueta el texto real, sin inventar decisiones. Se excluyen mensajes reconocidos como privados o sensibles y respuestas posteriores que pudieran repetirlos. Los filtros no son infalibles; `get` sigue siendo una lectura completa explícita. Si hay corrupción se informa, y la búsqueda global se rechaza al superar sus límites. No hay ningún modelo de embeddings ni historial ajeno.
+
+## Explicit contextual memory
+See [CONTEXT-MEMORY.md](CONTEXT-MEMORY.md). Select individual permitted sessions, preview exact bounded source excerpts and approve the disclosure fingerprint before asking a trusted local model. No full-history disclosure, no automatic persistence or semantic search.

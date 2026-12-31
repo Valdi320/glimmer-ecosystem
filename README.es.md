@@ -20,7 +20,7 @@ Para usar un modelo, indica un servidor local compatible en loopback. Puede ser 
 | Comando | Función |
 |---|---|
 | `assistant` | [Conversación con plan inteligente](SMART-PLAN.md), individual o constante, y salidas explícitas. |
-| `chat`, `sessions` | [Conversación local](CHAT.md), [sesiones recuperables](SESSIONS.md) y [memoria lexical](MEMORY.md) con fuentes comprobables. |
+| `chat`, `sessions` | [Conversación local](CHAT.md), [sesiones recuperables](SESSIONS.md) y [memoria lexical](MEMORY.md) y [recuerdos contextualizados](CONTEXT-MEMORY.md) con fuentes comprobables. |
 | `plan`, `route`, `check` | Planificación refutada, clasificación de esfuerzo y comprobación de restricciones finitas mediante solver Rust opcional. |
 | `permissions`, `tool-chat` | [Lectura de proyecto con permisos explícitos](CAPABILITIES.md) y [consulta del modelo mediante herramientas autorizadas](TOOL-CHAT.md). |
 | `languages`, `code` | [27 guías de lenguajes y herramientas](LANGUAGES.md) y [programación guiada](GUIDED-CODE.md) con comprobaciones autorizadas. |
