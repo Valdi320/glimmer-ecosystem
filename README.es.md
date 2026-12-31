@@ -2,14 +2,14 @@
 
 **Ecosistema de herramientas para asistentes de IA local, con licencia MIT.** Aprende a usar tus modelos locales con planificación, memoria, comprobaciones de código y herramientas bajo permisos explícitos. Esta es una edición pública portátil en desarrollo: no incluye pesos de modelos, motores ajenos, credenciales, proyectos personales ni la instalación privada completa.
 
-[English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md) · [RC60 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.60)
+[English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md) · [RC70 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.70)
 
 
 **Prueba Glimmer sin modelo ni GPU:** [¿Tu prueba detecta un fallo?](examples/proofgate/README.md)
 
 ## Empieza en tres pasos
 
-1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión previa RC60 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.60) (no estable) u otra [versión previa numerada](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
+1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión previa RC70 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.70) (no estable) u otra [versión previa numerada](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
 2. **Crea un espacio privado.** Desde el directorio instalado, sustituye la ruta por una carpeta nueva de tu propiedad:
 
    ```sh
@@ -36,7 +36,7 @@ No se descargan modelos, crean permisos ni contactan servicios automáticamente.
 | Metas recuperables | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [metas](GOALS.md), [paso](GOAL-WORKER.md), [ejecución](GOAL-RUN.md), [recuperación](GOAL-INSPECT.md) |
 | Herramientas de proyecto | `permissions`, `tool-chat`, `project-map`, `structural-search`, `project-propose` — [permisos](CAPABILITIES.md), [herramientas del modelo](TOOL-CHAT.md), [mapa de fuentes](PROJECT-MAP.md), [propuesta de cambios](PROJECT-PROPOSE.md) |
 | Escrituras aprobadas | `patch`, `bundle-patch`, `save-code` — [archivo individual](PROJECT-PATCH.md), [lote](BUNDLE-PATCH.md), [guardar código](GUIDED-SAVE.md) |
-| Lenguajes y comprobaciones | `languages`, `skills`, `skill-recipes`, `skill-guided`, `code`, `qa`, `cargo-qa`, `proof-qa`, `code-benchmark`, `script-qa`, `gleam-qa`, `odin-qa`, `go-qa`, `check` — [28 guías](LANGUAGES.md), [programación guiada](GUIDED-CODE.md), [QA](QA.md), [C/C++ y Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md), [Gleam](GLEAM-QA.md), [recetas revisables de herramientas](SKILL-RECIPES.md), [Odin](ODIN-QA.md), [pruebas de juego sin GPU](SKILLS.md#fixed-headless-run-script-rc68) |
+| Lenguajes y comprobaciones | `languages`, `skills`, `skill-recipes`, `skill-guided`, `code`, `qa`, `cargo-qa`, `proof-qa`, `code-benchmark`, `script-qa`, `gleam-qa`, `odin-qa`, `zig-qa`, `go-qa`, `check` — [28 guías](LANGUAGES.md), [programación guiada](GUIDED-CODE.md), [QA](QA.md), [C/C++ y Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md), [Gleam](GLEAM-QA.md), [recetas revisables de herramientas](SKILL-RECIPES.md), [Odin](ODIN-QA.md), [Zig](ZIG-QA.md), [pruebas de juego sin GPU](SKILLS.md#fixed-headless-run-script-rc68) |
 | Navegar código y grafos | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
 | Estructura de assets | `bob-inspect`, `bob-build`, `bob-export`, `bob-guided`, `sculta-qa`, `muslin-qa`, `ferracotta-qa`, `asset-guided` — [assets Bob](BOB-ASSET.md), [contactos Sculta](SCULTA-QA.md) |
 | Instalación y diagnóstico | `quickstart`, `documents`, `install`, `doctor`, `runtime` — [primer uso](QUICKSTART.md), [instalar](INSTALL.md), [diagnóstico](DOCTOR.md), [motor local](RUNTIME.md) |

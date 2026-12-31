@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc70
+# Portable edition scope — 0.1.0rc71
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -300,3 +300,13 @@ outputs and independent semantic negative controls. The recipe command only
 generates a manifest, never downloads/adopts/runs a tool. Existing owner
 preview and adoption are unchanged. No external binaries, private paths or
 project data.
+
+## RC71 — native Zig and refreshed independent install baseline
+
+Full explicitly pinned Zig release tree, a profile-specific bounded file
+count, unchanged generic limits, and fixed safe stripped native build.
+Exact isolated result 42, incorrect result and invalid source distinguished
+on the real local Zig release. No external binaries bundled. The separate
+RC70 clean Debian install verified 242 files, passed 646 tests and skipped
+77 optional-tool tests; both README entry points now link to that tested
+preview.

@@ -9,7 +9,7 @@
 
 ## Get started in three steps
 
-1. **Install.** Linux, Python 3.11 or newer, no external Python dependencies for the core. Download a [reviewed preview RC60](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.60) (independently installed on Debian; not a stable release) or another [versioned preview](https://github.com/Valdi320/glimmer-ecosystem/releases), verify its manifest using [INSTALL.md](INSTALL.md), and use that version's launcher. No sudo or overwriting another version.
+1. **Install.** Linux, Python 3.11 or newer, no external Python dependencies for the core. Download a [reviewed preview RC70](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.70) (independently installed on Debian; not a stable release) or another [versioned preview](https://github.com/Valdi320/glimmer-ecosystem/releases), verify its manifest using [INSTALL.md](INSTALL.md), and use that version's launcher. No sudo or overwriting another version.
 2. **Create a private workspace.** From the installed directory, choose a new path you own:
 
    ```sh
@@ -36,7 +36,7 @@ No models, permissions or external services are installed or activated automatic
 | Recoverable goals | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [goals](GOALS.md), [step](GOAL-WORKER.md), [run](GOAL-RUN.md), [recovery](GOAL-INSPECT.md) |
 | Project tools | `permissions`, `tool-chat`, `project-map`, `structural-search`, `project-propose` — [permissions](CAPABILITIES.md), [model tools](TOOL-CHAT.md), [source map](PROJECT-MAP.md), [change proposal](PROJECT-PROPOSE.md) |
 | Approved writes | `patch`, `bundle-patch`, `save-code` — [single file](PROJECT-PATCH.md), [bundle](BUNDLE-PATCH.md), [save code](GUIDED-SAVE.md) |
-| Languages and verification | `languages`, `skills`, `skill-recipes`, `skill-guided`, `code`, `qa`, `cargo-qa`, `proof-qa`, `code-benchmark`, `script-qa`, `gleam-qa`, `odin-qa`, `go-qa`, `check` — [28 guides](LANGUAGES.md), [guided code](GUIDED-CODE.md), [QA](QA.md), [C/C++ and Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md), [Gleam](GLEAM-QA.md), [ready-to-review skill recipes](SKILL-RECIPES.md), [Odin](ODIN-QA.md), [headless game QA](SKILLS.md#fixed-headless-run-script-rc68) |
+| Languages and verification | `languages`, `skills`, `skill-recipes`, `skill-guided`, `code`, `qa`, `cargo-qa`, `proof-qa`, `code-benchmark`, `script-qa`, `gleam-qa`, `odin-qa`, `zig-qa`, `go-qa`, `check` — [28 guides](LANGUAGES.md), [guided code](GUIDED-CODE.md), [QA](QA.md), [C/C++ and Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md), [Gleam](GLEAM-QA.md), [ready-to-review skill recipes](SKILL-RECIPES.md), [Odin](ODIN-QA.md), [Zig](ZIG-QA.md), [headless game QA](SKILLS.md#fixed-headless-run-script-rc68) |
 | Code and graph navigation | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
 | Asset structure | `bob-inspect`, `bob-build`, `bob-export`, `bob-guided`, `sculta-qa`, `muslin-qa`, `ferracotta-qa`, `asset-guided` — [Bob assets](BOB-ASSET.md), [Sculta contact QA](SCULTA-QA.md) |
 | Installation and diagnosis | `quickstart`, `documents`, `install`, `doctor`, `runtime` — [first use](QUICKSTART.md), [install](INSTALL.md), [diagnosis](DOCTOR.md), [runtime](RUNTIME.md) |

@@ -556,5 +556,11 @@
     "source_name": "skill_registry.py and synthetic adopted tool smoke fixtures",
     "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
     "adaptation": "Six reviewed original tool recipes ported with complete observed synthetic outputs and independent semantic controls. No executable paths, third-party binaries, private project files, or automatic adoption. Public manifest generator is new adapter."
+  },
+  {
+    "file": "glimmer_core/zig_qa.py",
+    "source_name": "skill_registry.py",
+    "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
+    "adaptation": "Port original native Zig fixed recipe with full Zig-specific bounded tree, ReleaseSafe stripped build and separate exact ELF run. No third-party binaries."
   }
 ]
