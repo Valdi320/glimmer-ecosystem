@@ -292,5 +292,10 @@
     "file": "glimmer_core/guided_save.py",
     "source_name": "original public guarded save",
     "adaptation": "Accept existing validated receipt schema for explicitly approved JS/TS, same exact source preview and guarded destination."
+  },
+  {
+    "file": "glimmer_core/project_map.py",
+    "source_name": "new original candidate reusing public project_capabilities",
+    "adaptation": "Explicit source-read grant, bounded selected file hashes and Python AST observations, syntactic import path candidates only, detected changes refused. No execution, no private paths, no Graphify redistribution."
   }
 ]

@@ -81,3 +81,5 @@ Consulta [GUIDED-SAVE.md](GUIDED-SAVE.md). Revisa el archivo exacto generado y a
 **JavaScript y TypeScript:** glimmer script-qa verifica sintaxis, tipos estrictos y casos de prueba de un archivo. [SCRIPT-QA.md](SCRIPT-QA.md).
 
 Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generación, verificación con casos independientes y guardado aprobado. Consulta [GUIDED-CODE.md](GUIDED-CODE.md).
+
+**Mapa de proyecto:** glimmer project-map recoge huellas y declaraciones Python de archivos autorizados explícitamente. [PROJECT-MAP.md](PROJECT-MAP.md).

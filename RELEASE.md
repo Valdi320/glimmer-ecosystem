@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc25
+# Portable edition scope — 0.1.0rc26
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -116,3 +116,5 @@ RC23 adds explicit-source C/C++ Clangd hover/definition via bounded read-only of
 RC24 adds explicit-source Node and native TypeScript strict QA. No package installation, arbitrary projects, or host fallback.
 
 RC25 connects JS/native TS to the guide-backed generation and independent user-oracle workflow with guarded save; explicit toolchain and approval required.
+
+RC26 adds a bounded explicit project source map: hashes, Python AST observations and syntactic import candidates, no inferred runtime relationships.
