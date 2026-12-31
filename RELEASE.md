@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc79
+# Portable edition scope — 0.1.0rc80
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -436,3 +436,5 @@ clarifying the schema prompt, the answer explicitly cited both windows and
 passed review; a deliberately incorrect municipality attribution with unchanged
 numeric tokens was separately rejected by the reviewer. This is a document-
 specific positive and negative check, not external fact verification.
+
+RC80 ports the native SQLite fixture laboratory as `sql-qa`: explicit in-memory setup, one read-only query, exact columns and ordered rows, bounded output and independent oracle. No real database file is opened, no attachment or extension, and no host fallback. See [SQL QA](SQL-QA.md).
