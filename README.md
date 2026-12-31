@@ -56,3 +56,6 @@ MIT for original project code, as selected by the owner; see LICENSE. No model o
 
 ## Local session storage
 See [SESSIONS.md](SESSIONS.md) and [ECOSYSTEM-PORTABILITY.md](ECOSYSTEM-PORTABILITY.md). This adds local private text storage and explicit recovery, not semantic memory.
+
+## Local lexical memory
+See [MEMORY.md](MEMORY.md) for private local search, verified source retrieval and topic grouping. No model or index is started.

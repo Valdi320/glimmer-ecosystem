@@ -47,3 +47,6 @@ Licencia MIT para el código propio. SOURCE-PROVENANCE.json documenta los compon
 
 ## Candidatura de sesiones locales
 Consulta [SESSIONS.md](SESSIONS.md) y el [inventario de portabilidad](ECOSYSTEM-PORTABILITY.md). Añade almacenamiento privado de texto y recuperación explícita, no memoria semántica.
+
+## Candidatura de memoria léxica
+Consulta [MEMORY.md](MEMORY.md) para búsqueda local, recuperación verificable de citas y temas. No inicia ningún modelo ni índice.

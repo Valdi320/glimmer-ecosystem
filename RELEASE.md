@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc2
+# Portable edition scope — 0.1.0rc3
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -28,3 +28,6 @@ Verified candidate results: 12 Python unittest cases passed (including the origi
 
 ## Session storage in this release
 See SESSIONS.md. Adds a local empty store, explicit append/recovery and legacy import. The portable core and solver are unchanged; 26 Python tests passed, including 14 new session tests.
+
+## Local lexical memory in this release
+See MEMORY.md. The RC2 data format and existing commands remain unchanged. Adds explicit bounded lexical search, verifiable source references and conservative privacy filters; 43 Python tests passed, including 17 new memory tests.

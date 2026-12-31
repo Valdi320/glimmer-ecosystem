@@ -4,6 +4,7 @@ import json
 import sys
 from .session_store import Store, LIMIT
 from .model_profiles import parse_arguments
+from . import memory_search
 
 
 def stdin_messages():
@@ -28,6 +29,20 @@ def main():
     append.add_argument("id")
     append.add_argument("--expected-count", type=int, required=True)
     sub.add_parser("import-legacy").add_argument("source")
+    search = sub.add_parser("search")
+    scope = search.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--session")
+    scope.add_argument("--all", action="store_true")
+    search.add_argument("--exact", action="store_true")
+    search.add_argument("--role", choices=("user","assistant"))
+    search.add_argument("--limit", type=int, default=20)
+    # Query from stdin to avoid exposing potentially private text in argv.
+    source = sub.add_parser("source")
+    source.add_argument("reference")
+    source.add_argument("sha256")
+    source.add_argument("--start",type=int,default=0)
+    source.add_argument("--length",type=int,default=1600)
+    sub.add_parser("topics").add_argument("id")
     args = parser.parse_args()
     store = Store(args.store)
     try:
@@ -47,6 +62,18 @@ def main():
         elif args.action == "recover":
             record = store.recover_previous(args.id)
             result = {"id": record["id"], "count": len(record["messages"])}
+        elif args.action == "search":
+            raw=sys.stdin.buffer.read(4*memory_search.MAX_QUERY+5)
+            if len(raw)>4*memory_search.MAX_QUERY+4:
+                raise ValueError("Query too large.")
+            result=memory_search.search(store,raw.decode("utf-8").strip(),
+                                        session=args.session,all_sessions=args.all,
+                                        exact=args.exact,role=args.role,limit=args.limit)
+        elif args.action == "source":
+            result=memory_search.source(store,args.reference,args.sha256,
+                                        start=args.start,length=args.length)
+        elif args.action == "topics":
+            result=memory_search.topics(store,args.id)
         else:
             record = store.import_legacy(args.source)
             result = {"id": record["id"], "count": len(record["messages"])}

@@ -57,5 +57,16 @@
     "file": "glimmer_core/session_cli.py",
     "source_name": "new original candidate code",
     "adaptation": "CLI for explicit local operations. No external integrations or automatic context injection."
+  },
+  {
+    "file": "glimmer_core/memory_view.py",
+    "source_name": "memmap.py",
+    "source_sha256": "e9d13ce5fb3b02d9075361f8125d5efda64bdd47aa6201e7238ae410bccabafd",
+    "adaptation": "Extracted pure terms, topic_map, note_scope, thread_note, safe_message and history_view. Reuses published normalizer and secret/routing filters; explicit scope instead of implicit history discovery. Added narrow English/Spanish privacy patterns and kept short unrelated questions separate. No original data, search index, external dependency or installation paths."
+  },
+  {
+    "file": "glimmer_core/memory_search.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Standalone bounded lexical retrieval from published Store, inspired by original evidence-oriented source references; immutable text digest, original excerpts and pagination. No indexing, ranking model or web access."
   }
 ]
