@@ -1,66 +1,30 @@
-# Inventory: current ecosystem versus portable release
+# Capability inventory: portable edition vs. private ecosystem
 
-| Capability | Portable release status | Proposed next work |
+The portable core is an installable toolkit, not a byte-for-byte export of the private machine. Its scope is explicit; never infer that an unlisted test or capability passed. [README](README.md) · [Español](README.es.md).
+
+| Area | Available and verified in the portable toolkit | Not certified or not included |
 |---|---|---|
-| Effort, restriction and context routing | Published pure selector | Preserve regression cases |
-| Adaptive planning and critical review | Read-only plan/refutation and adaptive conversational route; real local planning tested | Broader research and classification remain pending |
-| Finite formalization / constraint solver | Published Python validator and Rust solver | Extend only with demonstrated test cases |
-| Model profiles / strict argument decoding | Published validators, local-only model API | Generic explicit configuration; no model downloads |
-| Local file guards | Published FD-based helpers | Maintain safe caller paths and permission checks |
-| Session persistence / recovery | Published: new local store, accumulated text, single previous revision, explicit migration | Review limits before extending; keep existing canonical model |
-| Local history retrieval / topics | Published: pure topic labels, privacy view, exact/all-word search and source references | Explicit selected-session context preview and approved disclosure; no imported history or semantic index |
-| Semantic/hybrid memory | Original implementation uses a local external indexing/vector adapter and dependencies | Keep separate; audit licenses and enable optional adapters only, no redistributed binaries |
-| Goal persistence / pause, resume, replacement queue and checkpoints | Published: durable manual goal state, FIFO queue, explicit replacement, checkpoints, revision and retry ledger | Bounded multi-step text worker verified; no automatic external actions |
-| Tool dispatch / capability and project scoping | Explicit owner-granted, bounded read-only project list/read/search with hashed observations | Explicit read-only model dispatch verified with one compatible local model; explicit single-file and bounded ordered multi-file creation/replacement preview and approval; automatic actions and external tools pending |
-| Project context and graph indexing | Installed environment-specific catalogs and graph adapters, not published | Generic empty configuration; third-party adapters not included by default |
-| Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Explicit bounded Python, C and linked Rust tests, C++ compile checks; system C++ linking remains unverified | Guarded single-file and bounded batch changes; dependency-free Rust library Cargo QA; arbitrary projects and LSP integration remain pending |
-| Evidence and tool activity receipts | Hashed memory source, observation and goal text receipts | Broader execution evidence and authenticated external proof remain pending |
-| Startup/GPU supervision, terminal UI, model adapters | Explicit compatible local llama-server launch and cooperative guard; real CUDA DFlash2 32K verified | Other engines, GUI, cross-application resource scheduler and clean hardware matrix still pending |
-| Normal conversational assistant | Local text conversation with explicit session store and selected context | Scoped tool conversation and text goal worker separate; explicit scoped contextual memory available |
-| Web research, images, assets, external services | Installation-specific tools and external packages, not included | Document optional integrations only; no secrets, service state or third-party assets |
-| Language guidance | 27 original adapted language and companion tool guides, explicit opt-in registry | Explicit guide-backed single-file generation and approved Python/C/Rust tests, C++ compile checks; other runtime adapters pending |
-| Offline install and unified CLI | Explicit verified clean-source installation, version-specific launcher and fixed command dispatcher | Independent Debian 13 install verified for RC14; GUI and full environment setup pending |
-| Durable local text step | Explicit one-step worker with conservative reservation and recovery | Explicit 1–8 text steps; independently authorized actions and automatic schedule remain pending |
-| Adaptive plan mode | Default smart plus individual/constant/off session controls, existing planner and chat | External research and broader contextual classification remain pending |
+| Local model and runtime | Loopback API, resource validation, explicitly configured llama-server and CUDA DFlash2 32K verified on one Bazzite GPU | Other engine/hardware combinations and full native launcher equivalence |
+| Conversations and effort | Adaptive plan mode, explicit individual/constant/off, transcript stores, bounded planning and same-model reviews | Universal reasoning accuracy; full private terminal/GUI workflow |
+| Memory and history | Durable local sessions, lexical search, explicit approved context and dialogue transfer | Full semantic/vector index, private history and knowledge stores |
+| Research | Explicit selected-source HTTPS evidence, quoted-source verification, critical planning with claim-reference audit; loopback SearXNG locale/page/time requests verified on real temporary provider | Automatic comprehensive discovery, truth/semantic verification, every-engine coverage |
+| Projects | Narrow read grants, hashed observations, Python AST source map and model proposals; guarded manual single/multi-file changes | General autonomous write authority, atomic multi-file transactions, arbitrary project-wide build |
+| Graphify | Explicit existing-graph queries using separate trusted installation, isolated selected-source generation, model query tool; Python call extraction tested | Static completeness; Rust test omitted real cross-module call, graph is not proof of execution |
+| Rust Analyzer / Clangd | Explicit scoped hover and definition. Rust cross-module definition and unknown-symbol control verified; DFlash used Rust + Graphify in one conversation and cross-checked result | Full Cargo dependencies, build scripts/proc macros, project-wide diagnostics or runtime correctness |
+| Programming QA | Explicit isolated Python, C, Rust, C++ compile checks, dependency-free Cargo library, JS/TS and Go; separately approved guided generation and save | Arbitrary dependency graphs or untested compiler platforms; no execution outside the sandbox |
+| Languages and guides | 27 original adapted language and companion guides, explicit opt-in; verified Rust, Python, C, JS/TS and Go workflows | A guide is not training or a benchmark of full language mastery |
+| Goals | Durable text goal state, queue, bounded steps, attempts and recovery guidance | External side effects or unrestricted scheduled autonomous actions |
+| Installation | Versioned verified source install, no overwrite, private workspace quickstart; Debian clean install independently tested | Automatic dependency/model installation, universal environment compatibility |
+| GPU/CPU scheduling | Portable runtime has cooperative resource guard; private isolated CPU/GPU cohort experimental proof | Dynamic cross-application resource arbitration and native scheduler production parity |
+| Assets, media and UI | External references and tool guidance where applicable | Full private graphical, music, asset-tool chains and proprietary/local user data redistribution |
 
-| Guided artifact save | Separate exact result/target preview with approval, only source bytes saved | Separate bounded batch patch is available; guided multi-file generation and arbitrary project builds remain pending |
+## Verification baseline
 
-This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.
+- RC42 on the development Bazzite machine: 521 integrated tests passed with configured real toolchains and optional services, plus a real DFlash model conversation using Graphify and Rust Analyzer together.
+- Independent RC41 clean Debian 13 installation: 152 manifest files verified, 463 tests passed and 50 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
+- Real SearXNG RC37 test used a temporary loopback provider on a separate host, returned distinct candidate sets for English and Japanese DFlash public queries, and was stopped afterward. Candidate lists aren't proof of truth or exhaustiveness.
+- The private production environment is not modified simply because a public release passes.
 
-Local read-only diagnosis is available, with explicit optional host resource and loopback checks. Presence does not certify compatibility. See [DOCTOR.md](DOCTOR.md).
+Weights, secrets, private histories and third-party binaries are intentionally excluded. They are not a missing public source-code deliverable. A full-featured private environment requires additional independently installed tooling and explicit configuration.
 
-Bounded dependency-free Rust multi-file Cargo laboratory is now available. Existing arbitrary projects, external dependencies and full LSP integration are not supported.
-
-Explicit ordered multi-file creation/replacement preview and approval now available. Application is per-file, not an atomic multi-file transaction or durable workflow.
-
-Read-only text-run recovery guidance is available; operator must explicitly recover pending attempts and choose fresh run ID and steps.
-
-Bounded C/C++ Clangd hover and definition now available for explicit source snapshots. Full project LSP and other language servers remain pending.
-
-Explicit one-file JavaScript and native TypeScript QA is now available; guided generation adapter remains separate.
-
-Guide-backed JavaScript/native TypeScript generation with explicitly approved QA and guarded save is also implemented.
-
-Explicit source-map snapshot now available with Python AST facts and hashed inventory for other languages; full graph indexing and third-party Graphify adapter remain pending.
-
-Explicit one-URL public HTTPS evidence retrieval is available; search, research orchestration, external services and automatic tool dispatch remain pending.
-
-Selected-source public HTTPS retrieval plus explicit local synthesis available; automatic search and broad research orchestration remain pending.
-
-Operator-configured optional loopback SearXNG search adapter available; synthetic HTTP contract verified, external provider not certified.
-
-Explicit one-file Go offline build and test now available; guided Go integration remains pending.
-
-Guide-backed Go generation, approved offline QA and guarded save now available.
-
-Fresh workspace quickstart initializes all stores privately without grants; existing assistant chat shortcut and explicit reopening.
-
-Private dialogue-only migration via exact approval and digest-checked import into a new session available. Permissions and configuration not migrated.
-
-Explicit selected-source read-to-replacement proposal with checked preview now available, no model write or execution authority.
-
-Selected-source planning with bounded research and audited claim references is available; automatic exhaustive search remains pending.
-
-Optional Graphify read-only query on selected existing graphs with explicitly trusted runtime and no network is available; graph construction and automatic contextual graph selection remain pending.
-
-Optional Graphify graph generation from selected source files is now available, with source checks and no production writes; full source-verified semantic graph relationships, larger projects and integrated autonomous context selection remain pending.
+For exact per-component usage and limits, follow the linked command guides in the README. For release history and source provenance, see [RELEASE.md](RELEASE.md) and [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json).

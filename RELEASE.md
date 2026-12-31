@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc42
+# Portable edition scope — 0.1.0rc43
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -150,3 +150,5 @@ RC40 adds an explicit project-granted Rust Analyzer query wrapper with before/af
 RC41 optionally advertises project Rust Analyzer queries to the explicit local tool-chat on request, preserving the existing grant, tool budget, source checks and observation receipts.
 
 RC42 permits explicitly approved Graphify existing-graph queries in tool-chat, with the same grant and receipt controls, and supports using Rust Analyzer in the same local conversation. No model-led graph creation or edits.
+
+RC43 consolidates the English and Spanish quick-start documentation and the current capability inventory, with an explicit command coverage/documentation consistency test. No functional permissions or model changes.

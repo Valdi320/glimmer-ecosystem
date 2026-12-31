@@ -1,106 +1,56 @@
 # Glimmer Core
 
-**Herramientas de IA local bajo licencia MIT.** Edición pública instalable de parte del ecosistema Glimmer. No incluye modelos, motores de inferencia, compiladores, datos personales ni la instalación privada completa. No incluye Goose ni Loop.
+**Ecosistema de herramientas para asistentes de IA local, con licencia MIT.** Aprende a usar tus modelos locales con planificación, memoria, comprobaciones de código y herramientas bajo permisos explícitos. Esta es una edición pública portátil en desarrollo: no incluye pesos de modelos, motores ajenos, credenciales, proyectos personales ni la instalación privada completa.
 
-[English](README.md) · [Instalación](INSTALL.md) · [Versiones](RELEASE.md) · [Inventario](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md)
+[English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md)
 
-## Empezar
+## Empieza en tres pasos
 
-Linux y Python 3.11 o superior, sin dependencias Python externas. Descarga una versión de confianza y verifica su manifiesto. Sigue [INSTALL.md](INSTALL.md) para una instalación offline en directorios versionados. No necesita sudo ni descarga automáticamente modelos o compiladores. Guarda tus datos en carpetas privadas elegidas por ti.
+1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión de confianza](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
+2. **Crea un espacio privado.** Desde el directorio instalado, sustituye la ruta por una carpeta nueva de tu propiedad:
 
-Desde el código extraído y verificado:
-```sh
-python3 -B -m glimmer_core --help
-python3 -B -m glimmer_core route 'Analiza la concurrencia a fondo, sin internet' --tokens 800
-```
-Para usar un modelo, indica un servidor local compatible en loopback. Puede ser tu servidor o el [adaptador opcional llama-server](RUNTIME.md) con tus propios archivos legítimos. Incluye límites de recursos y un perfil CUDA DFlash2 probado, pero no instala modelos, motores ni controladores. Si requiere clave, proporciona el nombre de una variable de entorno mediante `--auth-env`; no subas la clave al repositorio.
+   ```sh
+   ./glimmer quickstart init --workspace /path/owned/glimmer --enable-guide python --enable-guide rust
+   ./glimmer quickstart inspect --workspace /path/owned/glimmer
+   ```
 
-## Qué permite
+3. **Habla con tu modelo local.** Arranca tú un servidor compatible o usa el [adaptador opcional llama-server](RUNTIME.md) con tus propios archivos legítimos. Confirma la comunicación local:
 
-| Comando | Función |
+   ```sh
+   ./glimmer quickstart chat --workspace /path/owned/glimmer \
+     --endpoint http://127.0.0.1:18127 --model local --confirm-local-disclosure
+   ```
+
+No se descargan modelos, crean permisos ni contactan servicios automáticamente. Si tu servidor exige una clave, indica su variable de entorno con `--auth-env`; no la escribas en el comando, repositorio o conversación.
+
+## Qué puedes hacer
+
+| Función | Comandos y guía |
 |---|---|
-| `assistant` | [Conversación con plan inteligente](SMART-PLAN.md), individual o constante, y salidas explícitas. |
-| `chat`, `sessions` | [Conversación local](CHAT.md), [sesiones recuperables](SESSIONS.md) y [memoria lexical](MEMORY.md) y [recuerdos contextualizados](CONTEXT-MEMORY.md) con fuentes comprobables. |
-| `plan`, `route`, `check` | Planificación refutada, clasificación de esfuerzo y comprobación de restricciones finitas mediante solver Rust opcional. |
-| `permissions`, `tool-chat` | [Lectura de proyecto con permisos explícitos](CAPABILITIES.md) y [consulta del modelo mediante herramientas autorizadas](TOOL-CHAT.md). |
-| `languages`, `code` | [27 guías de lenguajes y herramientas](LANGUAGES.md) y [programación guiada](GUIDED-CODE.md) con comprobaciones autorizadas. |
-| `qa` | [Laboratorio aislado](QA.md) y [C, Rust enlazado y C++ compilado](COMPILED-LANGUAGES.md) con herramientas propias instaladas. |
-| `goals`, `goal-step`, `goal-run` | [Metas persistentes](GOALS.md), [paso recuperable](GOAL-WORKER.md) y [varios pasos de texto acotados](GOAL-RUN.md). |
-| `runtime`, `install` | [Motor local compatible](RUNTIME.md) e [instalación offline](INSTALL.md). |
-| `quickstart`, `doctor` | [Primer uso](QUICKSTART.md) y [diagnóstico](DOCTOR.md). |
-| `patch`, `bundle-patch`, `save-code` | [Cambios aprobados por lotes](BUNDLE-PATCH.md) y [guardado revisado](GUIDED-CODE.md). |
-| `cargo-qa`, `lsp-qa`, `script-qa`, `go-qa` | [Cargo](CARGO-QA.md), [Clangd](LSP-QA.md), [Node/TS](SCRIPT-QA.md), [Go](GO-QA.md). |
-| `goal-inspect`, `project-map` | [Recuperación](GOAL-INSPECT.md) y [mapa de fuentes](PROJECT-MAP.md). |
-| `web-evidence`, `research-evidence`, `local-search` | [Consulta web](WEB-EVIDENCE.md), [síntesis](RESEARCH.md) y [búsqueda opcional](LOCAL-SEARCH.md). |
+| Conversación y planificación | `assistant`, `chat`, `route`, `plan` — [plan inteligente](SMART-PLAN.md), [chat](CHAT.md) |
+| Plan con fuentes públicas | `evidence-plan`, `research-evidence`, `web-evidence`, `local-search` — [investigación](RESEARCH.md), [plan con fuentes](EVIDENCE-PLAN.md), [búsqueda opcional](LOCAL-SEARCH.md), [evidencia web](WEB-EVIDENCE.md) |
+| Historial y memoria | `sessions`, `memory-chat`, `session-transfer` — [sesiones](SESSIONS.md), [memoria](MEMORY.md), [contexto](CONTEXT-MEMORY.md), [transferencia privada](SESSION-TRANSFER.md) |
+| Metas recuperables | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [metas](GOALS.md), [paso](GOAL-WORKER.md), [ejecución](GOAL-RUN.md), [recuperación](GOAL-INSPECT.md) |
+| Herramientas de proyecto | `permissions`, `tool-chat`, `project-map`, `project-propose` — [permisos](CAPABILITIES.md), [herramientas del modelo](TOOL-CHAT.md), [mapa de fuentes](PROJECT-MAP.md), [propuesta de cambios](PROJECT-PROPOSE.md) |
+| Escrituras aprobadas | `patch`, `bundle-patch`, `save-code` — [archivo individual](PROJECT-PATCH.md), [lote](BUNDLE-PATCH.md), [guardar código](GUIDED-SAVE.md) |
+| Lenguajes y comprobaciones | `languages`, `code`, `qa`, `cargo-qa`, `script-qa`, `go-qa`, `check` — [27 guías](LANGUAGES.md), [programación guiada](GUIDED-CODE.md), [QA](QA.md), [C/C++ y Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md) |
+| Navegar código y grafos | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
+| Instalación y diagnóstico | `quickstart`, `install`, `doctor`, `runtime` — [primer uso](QUICKSTART.md), [instalar](INSTALL.md), [diagnóstico](DOCTOR.md), [motor local](RUNTIME.md) |
 
-Cada comando tiene `--help`. Un plan estable significa que dos revisiones del mismo modelo no encontraron objeciones materiales; no significa que se haya ejecutado. Las pruebas sólo certifican los casos comprobados. Los recibos de metas acreditan resultados de texto y presupuesto reservado, no trabajo externo.
+Ejecuta `./glimmer COMMAND --help` para conocer las opciones exactas. Los compiladores, Graphify, Rust Analyzer, SearXNG y el motor de inferencia son opcionales, se configuran expresamente y no se incluyen en este repositorio.
 
-### Conversar
+## Qué significa que una prueba pase
 
-```sh
-python3 -B -m glimmer_core sessions --store /ruta/privada/sesiones init
-python3 -B -m glimmer_core assistant --interactive \
-  --store /ruta/privada/sesiones \
-  --endpoint http://127.0.0.1:8080 --model TU_MODELO_LOCAL
-```
-
-No ejecuta planes automáticamente ni busca en Internet. El acceso a proyectos y las pruebas requieren autorización explícita. C++ enlazado con Zig sigue sin superar los límites; el enlace mediante g++ del sistema no se ha verificado aquí.
-
-### Comprobación formal finita opcional
-
-```sh
-rustc --edition=2024 -F unsafe-code -O rust/main.rs -o constraints-solver
-python3 -B -m glimmer_core check --solver ./constraints-solver --problem 'Dos cantidades suman 10. Una vale 4. ¿Cuánto vale la otra?' < examples/constraints.json
-```
-Resultado esperado: 6. El solver puede responder desconocido. Usa sólo ejecutables de confianza.
-
-## Pruebas y límites
+Las pruebas normales utilizan datos sintéticos, paquetes de modelo simulados y archivos temporales. Las comprobaciones reales opcionales necesitan herramientas compatibles y aislamiento Linux con namespaces y cgroups. No se desactiva el aislamiento para forzar una prueba.
 
 ```sh
 python3 -B -m unittest discover -s tests -v
 rustc --edition=2024 -F unsafe-code --test rust/main.rs -o constraints-tests
 ./constraints-tests
 ```
-La batería normal utiliza datos ficticios y respuestas simuladas; QA real requiere el aislamiento Linux y compiladores indicados en [QA.md](QA.md). Los ensayos reales DFlash2 y la instalación independiente en Debian están documentados en [RELEASE.md](RELEASE.md). No se garantiza el mismo resultado con cualquier modelo o equipo.
 
-Aún no incluye el índice semántico/grafo completo, escritura y compilación general de proyectos, servicios web o de assets externos, interfaz gráfica completa, arbitraje de recursos entre aplicaciones ni toda la automatización multi-herramienta. Excluye expresamente información y configuración privada, modelos y binarios de terceros.
+Un plan revisado no es una implementación terminada; una fuente citada no garantiza su verdad; un grafo no prueba llamadas reales. Graphify y Rust Analyzer pueden complementarse cuando el modelo detecta datos incompletos. No se garantiza acierto universal, investigación exhaustiva, construcción de proyectos arbitrarios ni autonomía sin supervisión. Consulta el [inventario verificable](ECOSYSTEM-PORTABILITY.md).
 
-Licencia MIT para el código y material original adaptado ([LICENSE](LICENSE)). Herramientas y documentación externas conservan sus licencias propias. [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json) recoge procedencia y huellas.
+## Licencia y aportaciones
 
-## Cambios de archivo controlados
-Consulta [PROJECT-PATCH.md](PROJECT-PATCH.md). Puedes revisar y aprobar la creación o modificación exacta de un archivo de texto. El modelo no obtiene permisos de escritura automática; la creación nunca sobrescribe.
-
-## Guardar código generado y revisado
-Consulta [GUIDED-SAVE.md](GUIDED-SAVE.md). Revisa el archivo exacto generado y aprueba su destino. Los borradores se distinguen de los resultados que declaran pruebas superadas; el guardado no vuelve a certificar QA.
-
-**Diagnóstico local:** ejecuta `glimmer doctor` (opcional `--json`). Consulta [DOCTOR.md](DOCTOR.md); no inicia modelos, compiladores ni instalaciones.
-
-**Rust de varios archivos:** glimmer cargo-qa comprueba una biblioteca pequeña sin dependencias y sin red. Consulta [CARGO-QA.md](CARGO-QA.md).
-
-**Cambios de varios archivos:** glimmer bundle-patch permite revisar y aprobar hasta ocho cambios ordenados. Consulta [BUNDLE-PATCH.md](BUNDLE-PATCH.md).
-
-**Recuperar una meta de texto:** glimmer goal-inspect explica los intentos observados sin modificar el estado. [GOAL-INSPECT.md](GOAL-INSPECT.md).
-
-**Análisis semántico C/C++:** glimmer lsp-qa localiza definiciones y consulta tipos con Clangd explícito. Consulta [LSP-QA.md](LSP-QA.md).
-
-**JavaScript y TypeScript:** glimmer script-qa verifica sintaxis, tipos estrictos y casos de prueba de un archivo. [SCRIPT-QA.md](SCRIPT-QA.md).
-
-Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generación, verificación con casos independientes y guardado aprobado. Consulta [GUIDED-CODE.md](GUIDED-CODE.md).
-
-**Mapa de proyecto:** glimmer project-map recoge huellas y declaraciones Python de archivos autorizados explícitamente. [PROJECT-MAP.md](PROJECT-MAP.md).
-
-**Consulta web pública:** glimmer web-evidence obtiene texto de una URL HTTPS confirmada explícitamente, sin sesiones ni redirecciones. [WEB-EVIDENCE.md](WEB-EVIDENCE.md).
-
-**Investigación local:** glimmer research-evidence sintetiza fuentes públicas explícitas con identificadores y citas literales comprobadas. [RESEARCH.md](RESEARCH.md).
-
-**Buscador opcional:** glimmer local-search consulta un SearXNG local indicado explícitamente por el operador. [LOCAL-SEARCH.md](LOCAL-SEARCH.md).
-
-**Go:** glimmer go-qa compila un archivo explícito y verifica casos exactos sin red. [GO-QA.md](GO-QA.md).
-
-La guía Go se conecta al flujo de generación, verificación independiente y guardado aprobado. Consulta [GUIDED-CODE.md](GUIDED-CODE.md).
-
-**Primer uso:** glimmer quickstart init prepara una carpeta nueva privada y glimmer quickstart chat abre la conversación local explícita. [QUICKSTART.md](QUICKSTART.md).
-
-**Migración privada:** glimmer session-transfer permite exportar una conversación revisada e importarla en otro espacio de trabajo con nuevo ID. [SESSION-TRANSFER.md](SESSION-TRANSFER.md).
-
-**Propuesta de cambios:** glimmer project-propose lee archivos autorizados y propone sustituciones con una vista previa independiente. [PROJECT-PROPOSE.md](PROJECT-PROPOSE.md).
+MIT cubre nuestro código y las guías originales adaptadas. Los programas y modelos externos conservan sus licencias. No publiques credenciales, fuentes privadas, grafos reales o historias de conversación. Las incidencias reproducibles en [Issues](https://github.com/Valdi320/glimmer-ecosystem/issues) son bienvenidas.
