@@ -5,7 +5,7 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 | Area | Available and verified in the portable toolkit | Not certified or not included |
 |---|---|---|
 | Local model and runtime | Loopback API, resource validation, explicitly configured llama-server and CUDA DFlash2 32K verified on one Bazzite GPU | Other engine/hardware combinations and full native launcher equivalence |
-| Conversations and effort | Adaptive plan mode, explicit individual/constant/off, transcript stores, bounded planning and same-model reviews | Universal reasoning accuracy; full private terminal/GUI workflow |
+| Conversations and effort | Adaptive plan mode, explicit individual/constant/off, transcript stores, bounded planning, same-model reviews and lightweight colored terminal | Universal reasoning accuracy; full private terminal/GUI workflow |
 | Memory and history | Durable local sessions, lexical search, explicit approved context and dialogue transfer; optional CPU E5 semantic retrieval from bounded selected sessions and private vector-only cache; explicit multi-session hybrid search | Full native incremental/global semantic index, private history and knowledge stores |
 | Research | Explicit selected-source HTTPS evidence, quoted-source verification, critical planning with claim-reference audit; loopback SearXNG locale/page/time requests verified on real temporary provider | Automatic comprehensive discovery, truth/semantic verification, every-engine coverage |
 | Projects | Narrow read grants, hashed observations, Python AST source map, eight-language structural search and model proposals; guarded manual single/multi-file changes | General autonomous write authority, atomic multi-file transactions, arbitrary project-wide build |

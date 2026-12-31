@@ -2,7 +2,8 @@
 import argparse
 import json
 import sys
-from . import planner,smart_router
+import time
+from . import planner,smart_router,terminal_view
 from .chat import chat
 from .cli import LocalModel,bounded_input,design_plan
 from .session_store import Store,session_id
@@ -65,6 +66,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prompt",nargs="?")
     parser.add_argument("--interactive",action="store_true")
+    parser.add_argument("--json",action="store_true",help="Keep machine-readable JSON even in an interactive terminal.")
     parser.add_argument("--store");parser.add_argument("--session")
     parser.add_argument("--endpoint",required=True);parser.add_argument("--model",required=True)
     parser.add_argument("--context",type=int,default=32768);parser.add_argument("--max-tokens",type=int,default=4096)
@@ -76,25 +78,37 @@ def main():
         if not 1<=args.seconds<=1800:raise ValueError("Invalid per-turn time limit.")
         if args.interactive and args.prompt is not None:raise ValueError("Interactive mode reads one prompt per line.")
         store=Store(args.store) if args.store else None;sid=args.session
+        human=args.interactive and terminal_view.is_human(sys.stdin,sys.stdout,args.json)
+        ui=terminal_view.Terminal() if human else None
         def factory(calls):
             args.calls=calls
-            return LocalModel(args)
+            model=LocalModel(args)
+            if ui is not None:model.progress=ui.event
+            return model
         if not args.interactive:
             result,rc=turn(factory,modes,args.prompt if args.prompt is not None else bounded_input(16000),store,sid)
             print(json.dumps(result,ensure_ascii=False));return rc
-        for line in sys.stdin:
+        if ui is not None:ui.banner(args.model,args.context)
+        lines=iter(sys.stdin)
+        while True:
+            try:line=input(ui.prompt()) if ui is not None else next(lines)
+            except (EOFError,StopIteration):return 0
+            except KeyboardInterrupt:return 130
             line=line.rstrip("\r\n")
             if line.casefold().strip()=="/salir":return 0
             if line.casefold().strip()=="/ayuda":
-                print("Plan inteligente por defecto (smart). /planinteligente on/off; /plan activa solo el próximo prompt; /plan salir cancela; /modoplan on/off plan constante; /estado; /salir.",flush=True)
+                if ui is not None:ui.help()
+                else:print("Plan inteligente por defecto (smart). /planinteligente on/off; /plan activa solo el próximo prompt; /plan salir cancela; /modoplan on/off plan constante; /estado; /salir.",flush=True)
                 continue
             if not line.strip():continue
             try:
-                result,rc=turn(factory,modes,line,store,sid)
+                started=time.monotonic();result,rc=turn(factory,modes,line,store,sid)
                 if result.get("session"):sid=result["session"]
-                print(json.dumps(result,ensure_ascii=False),flush=True)
+                if ui is not None:ui.result(result,time.monotonic()-started)
+                else:print(json.dumps(result,ensure_ascii=False),flush=True)
             except (ValueError,OSError,RuntimeError,TimeoutError,TypeError,UnicodeError,KeyError):
-                print(json.dumps({"status":"refused","mode":modes.mode,"session":sid}),flush=True)
+                if ui is not None:ui.line("Solicitud rechazada o incompleta; no se afirma ninguna acción.","error")
+                else:print(json.dumps({"status":"refused","mode":modes.mode,"session":sid}),flush=True)
         return 0
     except (ValueError,OSError,RuntimeError,TimeoutError,TypeError,UnicodeError,KeyError):
         print("Assistant request refused; no action executed.",file=sys.stderr);return 2

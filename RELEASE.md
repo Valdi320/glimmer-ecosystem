@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc73
+# Portable edition scope — 0.1.0rc74
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -330,3 +330,15 @@ citations refused.
 The real local DFlash model subsequently answered the two-session synthetic
 motorcycle question with both grounded values (45 km and 120 euros) and both
 permitted references while the conflicting third-session value was excluded.
+
+
+## RC74 — lightweight local terminal
+
+Interactive terminals now show a colored (optional) presentation of the existing
+assistant modes, actual elapsed wall-clock time, and backend-declared completion
+tokens when present and valid. Text is sanitized, a plan is explicitly labeled
+as design-only, and piped or explicitly requested JSON retains the previous
+machine interface. Six new tests cover real pseudo-terminal interaction with a
+local mock API, JSON pipes, no-color, metrics and hostile output refusal.
+No streaming, live reasoning display or new autonomous actions are added.
+See TERMINAL.md.

@@ -21,7 +21,7 @@ class LocalModel:
             key=os.environ.get(args.auth_env)
             if not key:raise ValueError("Authentication environment variable is unset.")
             self.headers["Authorization"]="Bearer "+key
-        self.deadline=time.monotonic()+args.seconds;self.calls=0;self.call_limit=args.calls
+        self.deadline=time.monotonic()+args.seconds;self.calls=0;self.call_limit=args.calls;self.progress=None
     def ask(self,messages,effort="high"):
         if self.calls>=self.call_limit or time.monotonic()>=self.deadline:raise RuntimeError("Local model call/time budget exhausted.")
         self.calls+=1
@@ -33,6 +33,8 @@ class LocalModel:
             "stream":False,"max_tokens":tokens,"temperature":0.2,"reasoning_effort":effort})
         raw=json.dumps(payload,ensure_ascii=False).encode("utf-8")
         if len(raw)>1024*1024:raise ValueError("Request too large.")
+        started=time.monotonic()
+        if self.progress is not None:self.progress({"phase":"start","call":self.calls,"effort":effort})
         conn=http.client.HTTPConnection(self.host,self.port,timeout=max(0.1,min(300,self.deadline-time.monotonic())))
         try:
             conn.request("POST","/v1/chat/completions",body=raw,headers=self.headers)
@@ -41,11 +43,18 @@ class LocalModel:
             body=response.read(1024*1024+1)
             if len(body)>1024*1024:raise ValueError("Response too large.")
         finally:conn.close()
-        choice,message,calls=model_profiles.completion_message(json.loads(body))
+        decoded=json.loads(body)
+        choice,message,calls=model_profiles.completion_message(decoded)
         if calls or message.get("tool_calls"):raise ValueError("Unexpected tool proposal; no action executed.")
         if choice.get("finish_reason")=="length":raise RuntimeError("Respuesta incompleta: length")
         if choice.get("finish_reason")!="stop" or not isinstance(message.get("content"),str):
             raise ValueError("Incomplete or missing text response.")
+        if self.progress is not None:
+            event={"phase":"complete","call":self.calls,"seconds":time.monotonic()-started}
+            usage=decoded.get("usage")
+            c=usage.get("completion_tokens") if isinstance(usage,dict) else None
+            if type(c) is int and 0<=c<=tokens:event["completion_tokens"]=c
+            self.progress(event)
         return message["content"]
 
 def do_route(args):
