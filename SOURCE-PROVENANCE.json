@@ -478,5 +478,11 @@
     "source_name": "code_intel.py",
     "source_sha256": "58f1ff508d666323a5432f56f0df19e7fd2ec91037bd26a1c9b88887880e5fba",
     "adaptation": "Port structural_search using explicit project read grants, selected snapshots, pinned ast-grep and verified actual ranges; no private paths or native global catalog."
+  },
+  {
+    "file": "glimmer_core/code_benchmark.py",
+    "source_name": "code_intel.py",
+    "source_sha256": "58f1ff508d666323a5432f56f0df19e7fd2ec91037bd26a1c9b88887880e5fba",
+    "adaptation": "Port benchmark_code using existing compiler isolation and explicit independent output, pinned Hyperfine 2.0.0, one read-only program per timing sandbox, ABBA schedule and checked output before/after."
   }
 ]

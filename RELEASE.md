@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc58
+# Portable edition scope — 0.1.0rc59
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -208,3 +208,10 @@ approval; only the reviewed fixed operation and exact source can execute.
 Optional pinned ast-grep runtime, explicitly authorized source snapshot, isolated
 read-only execution and exact text/byte/Unicode-coordinate checks. Eight language
 parsers exercised in real tests; limits and C pattern syntax documented.
+
+## Equivalent-output code benchmark
+
+Pinned Hyperfine 2.0, independently supplied exact output, compiled artifacts
+mounted read-only, two pre-timing checks per variant and post-timing recheck.
+ABBA blocks, six samples each, conservative observed verdict or inconclusive.
+Actual C and Rust fixtures; incorrect output prevents timing.

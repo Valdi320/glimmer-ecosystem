@@ -35,3 +35,7 @@ separate reviewed execution and no model access to source bytes or local paths.
 
 RC58 ports the native structural code search with explicitly scoped project
 sources, pinned ast-grep, and independently checked source coordinates.
+
+RC59 ports native code benchmarking through pinned Hyperfine with independent
+expected output, repeated checks and alternating bounded timing blocks. C and
+Rust exercised; C++ requires a working system compiler and linker.
