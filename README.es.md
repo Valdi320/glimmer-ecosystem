@@ -102,3 +102,5 @@ La guía Go se conecta al flujo de generación, verificación independiente y gu
 **Primer uso:** glimmer quickstart init prepara una carpeta nueva privada y glimmer quickstart chat abre la conversación local explícita. [QUICKSTART.md](QUICKSTART.md).
 
 **Migración privada:** glimmer session-transfer permite exportar una conversación revisada e importarla en otro espacio de trabajo con nuevo ID. [SESSION-TRANSFER.md](SESSION-TRANSFER.md).
+
+**Propuesta de cambios:** glimmer project-propose lee archivos autorizados y propone sustituciones con una vista previa independiente. [PROJECT-PROPOSE.md](PROJECT-PROPOSE.md).

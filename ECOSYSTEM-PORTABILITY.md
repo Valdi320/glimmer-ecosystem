@@ -56,3 +56,5 @@ Guide-backed Go generation, approved offline QA and guarded save now available.
 Fresh workspace quickstart initializes all stores privately without grants; existing assistant chat shortcut and explicit reopening.
 
 Private dialogue-only migration via exact approval and digest-checked import into a new session available. Permissions and configuration not migrated.
+
+Explicit selected-source read-to-replacement proposal with checked preview now available, no model write or execution authority.

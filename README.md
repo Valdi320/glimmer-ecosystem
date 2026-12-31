@@ -102,3 +102,5 @@ Guide-backed Go generation now includes explicit approved offline QA and guarded
 **First use:** glimmer quickstart init creates a fresh private workspace and glimmer quickstart chat starts an explicit local conversation. See [QUICKSTART.md](QUICKSTART.md).
 
 **Private dialogue transfer:** glimmer session-transfer previews an explicit private export and imports a checked dialogue into a new ID. [SESSION-TRANSFER.md](SESSION-TRANSFER.md).
+
+**Project change proposal:** glimmer project-propose reads explicitly granted files and produces an independently reviewed replacement bundle. See [PROJECT-PROPOSE.md](PROJECT-PROPOSE.md).

@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc33
+# Portable edition scope — 0.1.0rc34
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -132,3 +132,5 @@ RC31 adds Go to guide-backed generation and independent QA/save; real DFlash2 ge
 RC32 adds a fresh private no-clobber workspace initializer and explicit existing-assistant chat shortcut.
 
 RC33 adds private reviewed dialogue transfer with digest-checked new session and duplicate-safe matching import.
+
+RC34 adds read-scoped local model replacement proposals with verified source digest and separate bundle preview/approval.
