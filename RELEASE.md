@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc19
+# Portable edition scope — 0.1.0rc20
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -104,3 +104,5 @@ Exact complete guided-code JSON and candidate hash validation, independent previ
 Independent integrated verification: 286/286 Python tests. Separate end-to-end run used the previously verified real Glimmer C result, rejected an altered JSON approval, saved exact source to a fictional project, then separately recompiled and reexecuted the saved source against the original four independent cases, all passed. Save itself verifies content/approval, not QA authenticity.
 
 RC19 adds a bounded read-only doctor with explicit optional resource and loopback checks. It does not certify tool or sandbox compatibility.
+
+RC20 adds bounded offline multi-file Rust library QA using explicit sources only; arbitrary project, dependencies and independent test attestation remain outside scope.

@@ -69,3 +69,5 @@ See [PROJECT-PATCH.md](PROJECT-PATCH.md). An operator may separately preview and
 See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact generated source JSON result for a single authorized file. No model write authority or new QA claim.
 
 **Local diagnosis:** run `glimmer doctor` (optional `--json`). See [DOCTOR.md](DOCTOR.md); no model, compiler or installation is started.
+
+**Multi-file Rust QA:** glimmer cargo-qa checks an explicitly supplied dependency-free library offline. See [CARGO-QA.md](CARGO-QA.md).

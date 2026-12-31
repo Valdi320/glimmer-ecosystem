@@ -28,3 +28,5 @@
 This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.
 
 Local read-only diagnosis is available, with explicit optional host resource and loopback checks. Presence does not certify compatibility. See [DOCTOR.md](DOCTOR.md).
+
+Bounded dependency-free Rust multi-file Cargo laboratory is now available. Existing arbitrary projects, external dependencies and full LSP integration are not supported.

@@ -37,3 +37,5 @@ Laboratorio local para comprobar código explícitamente suministrado: Python, R
 
 ## Optional compiled-language frontend
 See [COMPILED-LANGUAGES.md](COMPILED-LANGUAGES.md) for the explicit Zig selection, evidence and restrictions.
+
+For bounded explicitly supplied dependency-free Rust libraries of multiple files, see [CARGO-QA.md](CARGO-QA.md).
