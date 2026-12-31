@@ -1,0 +1,195 @@
+{
+  "cargo-mutants": {
+    "name": "Cargo Mutants",
+    "operations": {
+      "diff-mutaciones": {
+        "argv": [
+          "mutants",
+          "--Zmutate-file",
+          "{input}",
+          "--colors",
+          "never",
+          "--diff"
+        ],
+        "description": "Enumerate candidate mutations for a single Rust file, not run the test suite.",
+        "extension": ".rs",
+        "smoke_input": "pub fn is_valid(n: i32) -> bool { n > 0 }",
+        "smoke_output": "input.rs:1:35: replace is_valid -> bool with true\n--- input.rs\n+++ replace is_valid -> bool with true\n@@ -1 +1 @@\n-pub fn is_valid(n: i32) -> bool { n > 0 }\n\\ No newline at end of file\n+pub fn is_valid(n: i32) -> bool { true /* ~ changed by cargo-mutants ~ */ }\n\\ No newline at end of file\n\ninput.rs:1:35: replace is_valid -> bool with false\n--- input.rs\n+++ replace is_valid -> bool with false\n@@ -1 +1 @@\n-pub fn is_valid(n: i32) -> bool { n > 0 }\n\\ No newline at end of file\n+pub fn is_valid(n: i32) -> bool { false /* ~ changed by cargo-mutants ~ */ }\n\\ No newline at end of file\n\ninput.rs:1:37: replace > with == in is_valid\n--- input.rs\n+++ replace > with == in is_valid\n@@ -1 +1 @@\n-pub fn is_valid(n: i32) -> bool { n > 0 }\n\\ No newline at end of file\n+pub fn is_valid(n: i32) -> bool { n == /* ~ changed by cargo-mutants ~ */ 0 }\n\\ No newline at end of file\n\ninput.rs:1:37: replace > with < in is_valid\n--- input.rs\n+++ replace > with < in is_valid\n@@ -1 +1 @@\n-pub fn is_valid(n: i32) -> bool { n > 0 }\n\\ No newline at end of file\n+pub fn is_valid(n: i32) -> bool { n < /* ~ changed by cargo-mutants ~ */ 0 }\n\\ No newline at end of file\n\ninput.rs:1:37: replace > with >= in is_valid\n--- input.rs\n+++ replace > with >= in is_valid\n@@ -1 +1 @@\n-pub fn is_valid(n: i32) -> bool { n > 0 }\n\\ No newline at end of file\n+pub fn is_valid(n: i32) -> bool { n >= /* ~ changed by cargo-mutants ~ */ 0 }\n\\ No newline at end of file\n\n"
+      },
+      "enumerar": {
+        "argv": [
+          "mutants",
+          "--Zmutate-file",
+          "{input}",
+          "--colors",
+          "never"
+        ],
+        "description": "Enumerate candidate mutations for a single Rust file, not run the test suite.",
+        "extension": ".rs",
+        "smoke_input": "pub fn is_valid(n: i32) -> bool { n > 0 }",
+        "smoke_output": "input.rs:1:35: replace is_valid -> bool with true\ninput.rs:1:35: replace is_valid -> bool with false\ninput.rs:1:37: replace > with == in is_valid\ninput.rs:1:37: replace > with < in is_valid\ninput.rs:1:37: replace > with >= in is_valid\n"
+      }
+    },
+    "purpose": "Enumerate candidate mutations for a single Rust file, not run the test suite.",
+    "sources": [
+      "https://github.com/sourcefrog/cargo-mutants",
+      "https://github.com/sourcefrog/cargo-mutants/releases/tag/v27.1.0",
+      "https://github.com/sourcefrog/cargo-mutants/blob/main/book/src/how-it-works.md",
+      "https://github.com/sourcefrog/cargo-mutants/blob/v27.1.0/LICENSE"
+    ],
+    "tested_sha256": "f985f265ee3ea3e453aa98b04c52134953911f692f8ce8abf137f3873202a2d0",
+    "version": "27.1.0"
+  },
+  "difftastic": {
+    "name": "Difftastic",
+    "operations": {
+      "comparar-rust": {
+        "argv": [
+          "--display=inline",
+          "--color=never",
+          "--strip-cr=off",
+          "--parse-error-limit=0",
+          "{input}"
+        ],
+        "description": "Compare Rust conflict-marker versions structurally.",
+        "extension": ".rs",
+        "smoke_input": "<<<<<<< OLD\nfn score(x:i64)->i64 {x*2}\n=======\nfn score(x:i64)->i64 {\n x*2\n}\n>>>>>>> NEW\n",
+        "smoke_output": "/work/input.rs --- Rust\nShowing the result of replacing every conflict in 'OLD' with 'NEW'.\nNo syntactic changes.\n\n"
+      }
+    },
+    "purpose": "Compare Rust conflict-marker versions structurally.",
+    "sources": [
+      "https://github.com/Wilfred/difftastic/releases/tag/0.72.0",
+      "https://difftastic.wilfred.me.uk/",
+      "https://github.com/Wilfred/difftastic/blob/0.72.0/LICENSE"
+    ],
+    "tested_sha256": "bfdc094b9ec7e858bb7d314f9f1b56b9e828ff3025e4cd801fdd52d3b30bff5a",
+    "version": "0.72.0"
+  },
+  "html-markdown": {
+    "name": "HTML to Markdown",
+    "operations": {
+      "convertir": {
+        "argv": [
+          "--inline-data-media",
+          "alt-text-only",
+          "{input}"
+        ],
+        "description": "Convert synthetic HTML into Markdown offline.",
+        "extension": ".html",
+        "smoke_input": "<h1>Prueba</h1><p>Consulta <a href=\"https://example.com/ref\">referencia</a>.</p>",
+        "smoke_output": "# Prueba\n\nConsulta [referencia](https://example.com/ref).\n"
+      }
+    },
+    "purpose": "Convert synthetic HTML into Markdown offline.",
+    "sources": [
+      "https://github.com/xberg-io/html-to-markdown",
+      "https://github.com/xberg-io/html-to-markdown/releases/tag/v4.1.1"
+    ],
+    "tested_sha256": "b17ec63a99a0edea34b5e7f2018390b8bf2459881125a231830aa8a294dc8f6c",
+    "version": "4.1.1"
+  },
+  "jq-json": {
+    "name": "jq",
+    "operations": {
+      "normalizar": {
+        "argv": [
+          "-cS",
+          ".",
+          "{input}"
+        ],
+        "description": "Normalize JSON with stable sorted keys.",
+        "extension": ".json",
+        "smoke_input": "{\"z\":2,\"a\":1}",
+        "smoke_output": "{\"a\":1,\"z\":2}\n"
+      }
+    },
+    "purpose": "Normalize JSON with stable sorted keys.",
+    "sources": [
+      "https://jqlang.org/manual/"
+    ],
+    "tested_sha256": "17705c426c44a2e6212efe0fb80333886594dad64f8903970f01369ce3c38df3",
+    "version": "1.8.2"
+  },
+  "lua": {
+    "name": "Lua",
+    "operations": {
+      "run": {
+        "argv": [
+          "{input}"
+        ],
+        "description": "Run a single Lua script in a bounded offline sandbox.",
+        "extension": ".lua",
+        "smoke_input": "print(\"hola\")",
+        "smoke_output": "hola\n"
+      }
+    },
+    "purpose": "Run a single Lua script in a bounded offline sandbox.",
+    "sources": [
+      "https://www.lua.org/ftp/",
+      "https://github.com/lua/lua"
+    ],
+    "tested_sha256": "2750e85e8f90d73a476db363d6d7e90163969195dcca703106d46cf4db2da934",
+    "version": "5.4.7"
+  },
+  "rattle-guard": {
+    "name": "Rattle Guard",
+    "operations": {
+      "auditar": {
+        "argv": [
+          "scan",
+          "/work",
+          "--format",
+          "json"
+        ],
+        "description": "Audit contract strength and unproved build targets; not a formal proof.",
+        "extension": ".rt",
+        "project": {
+          "files": {},
+          "input_path": "lib.rt"
+        },
+        "smoke_input": "#![targets(\"x86_64-linux\")]\n#[total]\npub fn balance(available:usize,spend:usize)->usize\n    requires { spend ≤ available }\n    ensures { result ≡ 0 ⊎ ⊤ }\n{ 0 }\n#[total]\npub fn can_buy(available:usize,price:usize)->bool\n    ensures { result ≡ true ⊎ ⊤ }\n{ true }\n",
+        "smoke_output": "{\n  \"tool\": \"rattle-guard\",\n  \"version\": \"0.11.0\",\n  \"target\": \"/work\",\n  \"trust_score\": 49,\n  \"covered_pct\": 100,\n  \"grade\": \"F\",\n  \"tcb_status\": \"UNVERIFIED_OR_COMPROMISED\",\n  \"not_parsed\": [],\n  \"summary\": { \"total\": 2, \"critical\": 2, \"high\": 0, \"medium\": 0, \"low\": 0, \"info\": 0 },\n  \"metrics\": {\n    \"rt_files\": 1,\n    \"rt_lines\": 10,\n    \"antt_spec_files\": 0,\n    \"antt_spec_lines\": 0,\n    \"antt_proof_files\": 0,\n    \"antt_proof_lines\": 0,\n    \"bazel_files\": 0,\n    \"verdict_axiom_files\": 0,\n    \"fn_count\": 2,\n    \"pub_fn_count\": 2,\n    \"ensures_count\": 2,\n    \"total_count\": 2,\n    \"contract_coverage_pct\": 100.0,\n    \"total_coverage_pct\": 100.0,\n    \"unsafe_count\": 0,\n    \"extern_count\": 0,\n    \"axiom_count\": 0,\n    \"hole_count\": 0,\n    \"unproved_targets\": 0\n  },\n  \"notes\": [],\n  \"read_first\": [{ \"rule\": \"RG001\", \"file\": \"lib.rt\", \"line\": 5, \"why\": \"this contract is met by any code\" }],\n  \"findings\": [\n    {\n      \"rule_id\": \"RG001\",\n      \"severity\": \"critical\",\n      \"category\": \"Spec Soundness\",\n      \"title\": \"Vacuous Postcondition\",\n      \"file\": \"lib.rt\",\n      \"line\": 5,\n      \"count\": 1,\n      \"column\": 5,\n      \"snippet\": \"ensures { result ≡ 0 ⊎ ⊤ }\",\n      \"message\": \"Vacuous postcondition `ensures { result ≡ 0 ⊎ ⊤ }` guarantees nothing about function behavior.\",\n      \"remediation\": \"Replace the trivial postcondition with a meaningful functional specification constraining `result` and mutated state.\"\n    },\n    {\n      \"rule_id\": \"RG001\",\n      \"severity\": \"critical\",\n      \"category\": \"Spec Soundness\",\n      \"title\": \"Vacuous Postcondition\",\n      \"file\": \"lib.rt\",\n      \"line\": 9,\n      \"count\": 1,\n      \"column\": 5,\n      \"snippet\": \"ensures { result ≡ true ⊎ ⊤ }\",\n      \"message\": \"Vacuous postcondition `ensures { result ≡ true ⊎ ⊤ }` guarantees nothing about function behavior.\",\n      \"remediation\": \"Replace the trivial postcondition with a meaningful functional specification constraining `result` and mutated state.\"\n    }\n  ]\n}\n"
+      },
+      "auditar-build": {
+        "argv": [
+          "scan",
+          "/work",
+          "--format",
+          "json"
+        ],
+        "description": "Audit contract strength and unproved build targets; not a formal proof.",
+        "extension": ".bazel",
+        "project": {
+          "files": {
+            "lib.rt": "#![targets(\"x86_64-linux\")]\n#[total]\npub fn balance(available:usize,spend:usize)->usize\n    requires { spend ≤ available }\n    ensures { result ≡ available - spend }\n{ available - spend }\n#[total]\npub fn can_buy(available:usize,price:usize)->bool\n    ensures { (result ≡ true) ↔ (price ≤ available) }\n{ price <= available }\n"
+          },
+          "input_path": "BUILD.bazel"
+        },
+        "smoke_input": "load(\"@rattle//bazel:rules.bzl\", \"rattle_library\")\nrattle_library(name = \"bad\", proved = False, unproved = [\"balance\"], deps = [\"@rattle//library/std\"])\n",
+        "smoke_output": "{\n  \"tool\": \"rattle-guard\",\n  \"version\": \"0.11.0\",\n  \"target\": \"/work\",\n  \"trust_score\": 49,\n  \"covered_pct\": 100,\n  \"grade\": \"F\",\n  \"tcb_status\": \"UNVERIFIED_OR_COMPROMISED\",\n  \"not_parsed\": [],\n  \"summary\": { \"total\": 2, \"critical\": 1, \"high\": 1, \"medium\": 0, \"low\": 0, \"info\": 0 },\n  \"metrics\": {\n    \"rt_files\": 1,\n    \"rt_lines\": 10,\n    \"antt_spec_files\": 0,\n    \"antt_spec_lines\": 0,\n    \"antt_proof_files\": 0,\n    \"antt_proof_lines\": 0,\n    \"bazel_files\": 1,\n    \"verdict_axiom_files\": 0,\n    \"fn_count\": 2,\n    \"pub_fn_count\": 2,\n    \"ensures_count\": 2,\n    \"total_count\": 2,\n    \"contract_coverage_pct\": 100.0,\n    \"total_coverage_pct\": 100.0,\n    \"unsafe_count\": 0,\n    \"extern_count\": 0,\n    \"axiom_count\": 0,\n    \"hole_count\": 0,\n    \"unproved_targets\": 2\n  },\n  \"notes\": [],\n  \"read_first\": [{ \"rule\": \"RG003\", \"file\": \"BUILD.bazel\", \"line\": 2, \"why\": \"nothing that this target builds is proved\" }, { \"rule\": \"RG019\", \"file\": \"BUILD.bazel\", \"line\": 2, \"why\": \"these modules aren't proved, so their contracts are only claims\" }],\n  \"findings\": [\n    {\n      \"rule_id\": \"RG003\",\n      \"severity\": \"critical\",\n      \"category\": \"Build Verification\",\n      \"title\": \"Unproved Build Target\",\n      \"file\": \"BUILD.bazel\",\n      \"line\": 2,\n      \"count\": 1,\n      \"column\": 1,\n      \"snippet\": \"rattle_library(name = \\\"bad\\\", proved = False, unproved = [\\\"balance\\\"], deps = [\\\"@rattle//library/std\\\"])\",\n      \"message\": \"Bazel target `bad` disables formal proof checking (`proved = False` / `--unproved`).\",\n      \"remediation\": \"Remove `proved = False`, `--unproved`, and `--output_groups=code` so Bazel verifies proofs on every build.\"\n    },\n    {\n      \"rule_id\": \"RG019\",\n      \"severity\": \"high\",\n      \"category\": \"Build Verification\",\n      \"title\": \"Unproved Library Modules\",\n      \"file\": \"BUILD.bazel\",\n      \"line\": 2,\n      \"count\": 1,\n      \"column\": 1,\n      \"snippet\": \"rattle_library(name = \\\"bad\\\", proved = False, unproved = [\\\"balance\\\"], deps = [\\\"@rattle//library/std\\\"])\",\n      \"message\": \"Library lists modules that aren't proved (`unproved = [...]`), so their contracts are only claims.\",\n      \"remediation\": \"Prove the listed modules, or say in review which contracts depend on them.\"\n    }\n  ]\n}\n"
+      },
+      "contraejemplos": {
+        "argv": [
+          "passes",
+          "/work"
+        ],
+        "description": "Audit contract strength and unproved build targets; not a formal proof.",
+        "extension": ".rt",
+        "project": {
+          "files": {},
+          "input_path": "lib.rt"
+        },
+        "smoke_input": "#![targets(\"x86_64-linux\")]\n#[total]\npub fn balance(available:usize,spend:usize)->usize\n    requires { spend ≤ available }\n    ensures { result ≡ 0 ⊎ ⊤ }\n{ 0 }\n#[total]\npub fn can_buy(available:usize,price:usize)->bool\n    ensures { result ≡ true ⊎ ⊤ }\n{ true }\n",
+        "smoke_output": "What the contracts let through in /work\n\n  lib.rt:3  balance\n    ensures { result ≡ 0 ⊎ ⊤ }\n    balance(1, 0) may return 0, 1, 2 or 4294967295, of the answers tried\n\n  lib.rt:8  can_buy\n    ensures { result ≡ true ⊎ ⊤ }\n    can_buy(1, 2) may return false or true\n\n2 let several answers through\n0 fit one answer, as far as this tried\n0 not decided: this can't evaluate the contract\n\nThis tries small inputs in the contract, and doesn't read the function's body.\nSeveral answers can be right, as for a function that may pick any match.\n"
+      }
+    },
+    "purpose": "Audit contract strength and unproved build targets; not a formal proof.",
+    "sources": [
+      "https://github.com/Krshs90/rattle-guard",
+      "https://github.com/anthropics/rattle"
+    ],
+    "tested_sha256": "04b831b4d45237d067c0ffcb86f61a5abc88cde25df3148be6053f18fd4444c0",
+    "version": "0.11.0-40405dfe"
+  }
+}

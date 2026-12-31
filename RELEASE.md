@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc69
+# Portable edition scope — 0.1.0rc70
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -292,3 +292,11 @@ in the existing writable temporary sandbox, then a verified ELF in a
 separate read-only sandbox. Correct result 42, incorrect result and invalid
 source distinguished on the actual local nightly. No package fetching or
 fallback to host execution. No external binaries bundled.
+
+## RC70 — ready-to-review tool recipes
+
+Six separately installed tools, nine fixed operations, complete exact smoke
+outputs and independent semantic negative controls. The recipe command only
+generates a manifest, never downloads/adopts/runs a tool. Existing owner
+preview and adoption are unchanged. No external binaries, private paths or
+project data.

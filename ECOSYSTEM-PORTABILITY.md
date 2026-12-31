@@ -21,7 +21,7 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 
 ## Verification baseline
 
-- RC69 on the development Bazzite machine: 719 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking; RC68 verified headless FangEngine scenes; RC69 verified Odin with a dedicated Clang bundle.
+- RC70 on the development Bazzite machine: 723 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking; RC68 verified headless FangEngine scenes; RC69 verified Odin with a dedicated Clang bundle; RC70 verifies nine tool recipes.
 - Independent RC60 clean Debian 13 installation: 218 manifest files verified, 597 tests passed and 72 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
 - Real SearXNG RC37 test used a temporary loopback provider on a separate host, returned distinct candidate sets for English and Japanese DFlash public queries, and was stopped afterward. Candidate lists aren't proof of truth or exhaustiveness.
 - The private production environment is not modified simply because a public release passes.
@@ -79,3 +79,8 @@ multiplayer or visual-quality certification.
 RC69 adds isolated Odin compilation with a dedicated pinned compiler and
 minimal separately pinned Clang linker bundle. Correct, wrong-result and
 invalid-code cases were checked. No arbitrary dependencies or host fallback.
+
+RC70 adds six ready-to-review adopted-tool recipes with nine exact smoke
+operations: Cargo Mutants, Difftastic, jq, HTML conversion, Lua and Rattle Guard.
+No automatic activation or downloads; owner supplies a pinned executable and
+explicitly adopts each manifest. A scan is not a formal proof.
