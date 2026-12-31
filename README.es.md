@@ -100,3 +100,5 @@ Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generaci
 La guía Go se conecta al flujo de generación, verificación independiente y guardado aprobado. Consulta [GUIDED-CODE.md](GUIDED-CODE.md).
 
 **Primer uso:** glimmer quickstart init prepara una carpeta nueva privada y glimmer quickstart chat abre la conversación local explícita. [QUICKSTART.md](QUICKSTART.md).
+
+**Migración privada:** glimmer session-transfer permite exportar una conversación revisada e importarla en otro espacio de trabajo con nuevo ID. [SESSION-TRANSFER.md](SESSION-TRANSFER.md).

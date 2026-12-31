@@ -54,3 +54,5 @@ Explicit one-file Go offline build and test now available; guided Go integration
 Guide-backed Go generation, approved offline QA and guarded save now available.
 
 Fresh workspace quickstart initializes all stores privately without grants; existing assistant chat shortcut and explicit reopening.
+
+Private dialogue-only migration via exact approval and digest-checked import into a new session available. Permissions and configuration not migrated.

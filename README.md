@@ -100,3 +100,5 @@ Guide-backed JavaScript and native TypeScript generation now supports the same e
 Guide-backed Go generation now includes explicit approved offline QA and guarded save. See [GUIDED-CODE.md](GUIDED-CODE.md).
 
 **First use:** glimmer quickstart init creates a fresh private workspace and glimmer quickstart chat starts an explicit local conversation. See [QUICKSTART.md](QUICKSTART.md).
+
+**Private dialogue transfer:** glimmer session-transfer previews an explicit private export and imports a checked dialogue into a new ID. [SESSION-TRANSFER.md](SESSION-TRANSFER.md).
