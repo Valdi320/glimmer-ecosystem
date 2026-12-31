@@ -496,5 +496,17 @@
     "source_name": "z_image.py",
     "source_sha256": "006ad4b3aa172958237d1dc932ab22c8012ff851b2c70655abeaa8a5221000da",
     "adaptation": "Port native text-image backend choice and separate exact lettering; no actual visual quality or lettering claim."
+  },
+  {
+    "file": "glimmer_core/image_engine.py",
+    "source_name": "photo_image.py",
+    "source_sha256": "1e87280543285a0b67b1b53ebae3297a4f0d42722f98000cbf9155233e8da1cc",
+    "adaptation": "Port fixed local SD CLI command, whole engine/weights verification, exact approved request, single-candidate exclusive save, separate GPU namespace and cooperative runtime lock. No private paths or bundled models."
+  },
+  {
+    "file": "glimmer_core/image_engine.py",
+    "source_name": "z_image.py",
+    "source_sha256": "006ad4b3aa172958237d1dc932ab22c8012ff851b2c70655abeaa8a5221000da",
+    "adaptation": "Reuse Z-Image weight roles, cfg and step recipe through same isolated single-image execution."
   }
 ]

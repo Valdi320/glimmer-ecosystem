@@ -43,3 +43,8 @@ Rust exercised; C++ requires a working system compiler and linker.
 RC60 ports native image planning and structural PNG receipt checks; generation
 still requires the user's independently installed and manually started local
 engine. Full native GPU execution/visual evaluation remains outstanding.
+
+RC61 adds a direct, explicitly approved one-image GPU adapter using the
+native SD CLI recipes, with pinned caller-installed engine and weights,
+GPU resource checks and restricted local device mounts. Batch execution and
+additional hardware/backend validation remain outstanding.

@@ -6,7 +6,7 @@
 
 ## Get started in three steps
 
-1. **Install.** Linux, Python 3.11 or newer, no external Python dependencies for the core. Download a [reviewed preview RC55](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.55) (independently installed on Debian; not a stable release) or another [versioned preview](https://github.com/Valdi320/glimmer-ecosystem/releases), verify its manifest using [INSTALL.md](INSTALL.md), and use that version's launcher. No sudo or overwriting another version.
+1. **Install.** Linux, Python 3.11 or newer, no external Python dependencies for the core. Download a [reviewed preview RC60](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.60) (independently installed on Debian; not a stable release) or another [versioned preview](https://github.com/Valdi320/glimmer-ecosystem/releases), verify its manifest using [INSTALL.md](INSTALL.md), and use that version's launcher. No sudo or overwriting another version.
 2. **Create a private workspace.** From the installed directory, choose a new path you own:
 
    ```sh
@@ -75,3 +75,5 @@ MIT covers the original project code and adapted original guides. External tools
 [Equivalent-output performance comparison](CODE-BENCHMARK.md) using optional Hyperfine.
 
 [Local image planning and structural PNG verification](IMAGE-PLAN.md): `image-plan` (external local image engine required).
+
+`image-engine`: optional single-image local SD CLI execution, with reviewed plan, pinned engine/weights and cooperating GPU lease ([guide](IMAGE-PLAN.md)).

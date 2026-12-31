@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc60
+# Portable edition scope — 0.1.0rc61
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -223,3 +223,12 @@ lettering, seeded size/count, owner-reviewed reference/output identity,
 full PNG decode and empty/damaged/unchanged/duplicate controls. Does not launch
 the external image engine or certify visual/lettering quality. Direct link to
 the independently installed RC55 preview.
+
+## Direct local image engine
+
+Separate optional SD CLI adapter for one candidate, pinned complete engine tree
+and weight digests, cooperative GPU lock/resource monitoring, fixed isolated
+GPU argv, full PNG verification and no-overwrite publication. Does not
+redistribute dependencies or certify visual/lettering quality. Real 512x512
+FLUX and Z-Image outputs, plus an edited synthetic reference, all verified. Direct link to
+independently installed RC60 preview.
