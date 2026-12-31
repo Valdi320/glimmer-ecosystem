@@ -352,5 +352,10 @@
     "file": "glimmer_core/graphify_query.py",
     "source_name": "new original adapter to separately installed Graphify 0.9.58, Apache-2.0; no third-party source or binaries redistributed",
     "adaptation": "Explicit project_read grant and checked selected JSON graph, isolated fixed CLI query/path/explain/affected with read-only trusted runtime mounts, sandbox preflight, disposable writable copy, recheck grant and digest, untrusted output."
+  },
+  {
+    "file": "glimmer_core/local_search.py",
+    "source_name": "extension of original public loopback client using documented SearXNG public API parameters (https://docs.searxng.org/dev/search_api.html)",
+    "adaptation": "Explicit language, single page and supported time range selection; receipt records requested filters, returned and unexamined candidate counts, provider-reported failures; no completeness or filter compliance certification, no redirects or automatic source retrieval."
   }
 ]

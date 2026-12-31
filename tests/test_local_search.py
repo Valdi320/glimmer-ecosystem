@@ -55,6 +55,13 @@ class Loopback(unittest.TestCase):
         path,headers=self.calls[0];p=urlsplit(path)
         self.assertEqual(p.path,"/search");self.assertEqual(parse_qs(p.query)["q"],["rust & python"]);self.assertEqual(parse_qs(p.query)["format"],["json"])
         self.assertNotIn("Cookie",headers);self.assertNotIn("Authorization",headers)
+    def test_real_transport_selected_filters(self):
+        r=s.search("DFlash ベンチマーク",self.endpoint,confirm_public_query=True,language="ja",page=2,time_range="month")
+        self.assertEqual(len(self.calls),1)
+        p=urlsplit(self.calls[0][0]);qs=parse_qs(p.query)
+        self.assertEqual(qs["q"],["DFlash ベンチマーク"]);self.assertEqual(qs["language"],["ja"])
+        self.assertEqual(qs["pageno"],["2"]);self.assertEqual(qs["time_range"],["month"])
+        self.assertFalse(r["provider_filters_honored_verified"])
     def test_redirect_not_followed(self):
         import subprocess
         self.status=302

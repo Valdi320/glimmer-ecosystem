@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc36
+# Portable edition scope — 0.1.0rc37
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -138,3 +138,5 @@ RC34 adds read-scoped local model replacement proposals with verified source dig
 Selected-source planning: preserves source failure receipts, shares model budget, validates step references without certifying semantic truth, and never executes the plan. See [EVIDENCE-PLAN.md](EVIDENCE-PLAN.md).
 
 RC36 adds optional Graphify queries on explicit graph snapshots, with fixed commands, sandbox preflight, trusted read-only dependencies and no graph generation or production edits. See [GRAPHIFY.md](GRAPHIFY.md).
+
+RC37 adds explicit language, date and page filters to the existing loopback search adapter, plus visible candidate and failure counts. It does not certify locale/date coverage or install a provider.
