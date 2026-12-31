@@ -51,8 +51,15 @@ def pdf_create(value,runner=code_qa.run_isolated):
             if st.st_nlink!=1 or secure_files.read_at(fd,"formats.py",100000)!=trusted or secure_files.read_at(fd,"request.json",1_000_000)!=encoded:raise ValueError("PDF temporary data changed.")
         return raw
 
-def pdf_text(raw,runner=code_qa.run_isolated):
-    if not raw.startswith(b"%PDF-"):raise ValueError("Invalid PDF header.")
+def page_range(start,end):
+    if start is None and end is None:return None
+    if type(start) is not int or type(end) is not int or not 1<=start<=end<=100000 or end-start>=10:
+        raise ValueError("Select both PDF page bounds, one to ten pages.")
+    return [start,end]
+
+def pdf_extract(raw,runner=code_qa.run_isolated,*,page_start=None,page_end=None):
+    selected=page_range(page_start,page_end)
+    if not isinstance(raw,bytes) or len(raw)>MAX_INPUT or not raw.startswith(b"%PDF-"):raise ValueError("Invalid or oversized PDF.")
     if not (code_qa.SYSTEM/"pdftotext").is_file() or not (code_qa.SYSTEM/"pdfinfo").is_file():raise RuntimeError("Install trusted system Poppler separately.")
     code_qa.check_dependencies()
     with tempfile.TemporaryDirectory(prefix="glimmer-doc-pdf-") as directory:
@@ -64,19 +71,32 @@ def pdf_text(raw,runner=code_qa.run_isolated):
         match=re.search(r"^Pages:\s*(\d+)\s*$",info["output"],re.M)
         if not match or int(match.group(1))<1:raise ValueError("PDF page count unavailable.")
         pages=int(match.group(1))
-        r=runner(w,["/usr/bin/pdftotext","-f","1","-l","10","-layout","/work/document.pdf","-"],timeout=12,label="pdf-text")
+        bounds=selected if selected is not None else [1,min(10,pages)]
+        if bounds[1]>pages:raise ValueError("Requested range exceeds PDF page count.")
+        r=runner(w,["/usr/bin/pdftotext","-f",str(bounds[0]),"-l",str(bounds[1]),"-layout","/work/document.pdf","-"],timeout=12,label="pdf-text")
         if r["returncode"] or r["timeout"] or not r["output"].strip():raise ValueError("PDF text unavailable or incomplete.")
         with secure_files.directory_fd(w) as fd:
             if secure_files.read_at(fd,p.name,MAX_INPUT)!=raw:raise ValueError("PDF input changed.")
-        return r["output"],bool(r["output_incomplete"] or pages>10),pages
+        return r["output"],bool(r["output_incomplete"]),pages,bounds
 
-def inspect(value,*,confirm_read=False):
+def pdf_text(raw,runner=code_qa.run_isolated):
+    text,clipped,pages,bounds=pdf_extract(raw,runner)
+    return text,bool(clipped or bounds!=[1,pages]),pages
+
+def inspect(value,*,confirm_read=False,page_start=None,page_end=None):
     if confirm_read is not True:raise ValueError("Explicit local file read required.")
-    p=path_of(value);raw=raw_of(value);d=hashlib.sha256(raw).hexdigest();suffix=p.suffix.lower()
-    if suffix==".pdf":text,partial,pages=pdf_text(raw)
+    p=path_of(value);suffix=p.suffix.lower();selected=page_range(page_start,page_end)
+    if selected is not None and suffix!=".pdf":raise ValueError("Page selection is only valid for PDF reads.")
+    raw=raw_of(value);d=hashlib.sha256(raw).hexdigest();extra={}
+    if suffix==".pdf":
+        if selected is None:text,partial,pages=pdf_text(raw)
+        else:
+            text,clipped,pages,bounds=pdf_extract(raw,page_start=page_start,page_end=page_end)
+            partial=bool(clipped or bounds!=[1,pages])
+            extra={"pdf_range":bounds,"selected_range_complete":not clipped}
     else:text,partial=office_text(raw,suffix);pages=None
     if hashlib.sha256(raw_of(value)).hexdigest()!=d:raise ValueError("Document changed during extraction.")
-    return {"format":suffix[1:],"sha256":d,"text":text,"partial":partial,"pdf_pages":pages,"formulas_evaluated":False,"untrusted_content":True}
+    return {"format":suffix[1:],"sha256":d,"text":text,"partial":partial,"pdf_pages":pages,"formulas_evaluated":False,"untrusted_content":True,**extra}
 
 def generate(value,*,candidate,confirm_create=False):
     if confirm_create is not True:raise ValueError("Explicit new document creation required.")
@@ -107,13 +127,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action",choices=("create","read"));parser.add_argument("--path",required=True)
     parser.add_argument("--confirm-create",action="store_true");parser.add_argument("--confirm-read",action="store_true")
+    parser.add_argument("--page-start",type=int);parser.add_argument("--page-end",type=int)
     a=parser.parse_args()
     try:
         if a.action=="read":
             if a.confirm_create:raise ValueError("Read does not create.")
-            r=inspect(a.path,confirm_read=a.confirm_read)
+            r=inspect(a.path,confirm_read=a.confirm_read,page_start=a.page_start,page_end=a.page_end)
         else:
-            if a.confirm_read:raise ValueError("Create does not read other files.")
+            if a.confirm_read or a.page_start is not None or a.page_end is not None:raise ValueError("Create does not read other files or select pages.")
             raw=sys.stdin.buffer.read(1_000_001)
             if len(raw)>1_000_000:raise ValueError("Oversized request.")
             r=generate(model_profiles.parse_arguments(raw.decode("utf-8")),candidate=a.path,confirm_create=a.confirm_create)

@@ -16,7 +16,7 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 | Goals | Durable text goal state, queue, bounded steps, attempts and recovery guidance | External side effects or unrestricted scheduled autonomous actions |
 | Installation | Versioned verified source install, no overwrite, private workspace quickstart; Debian clean install independently tested | Automatic dependency/model installation, universal environment compatibility |
 | GPU/CPU scheduling | Portable runtime has cooperative resource guard and optional shared FIFO; private isolated CPU/GPU cohort experimental proof | Dynamic cross-application resource arbitration and native scheduler production parity |
-| Documents | Basic editable DOCX/XLSX creation and bounded text read; optional Cairo/Pango PDF creation and isolated Poppler extraction | Complex document layouts, formulas, OCR, full visual QA |
+| Documents | Basic editable DOCX/XLSX creation and bounded text read; optional Cairo/Pango PDF creation and isolated Poppler extraction with explicit bounded page ranges | Complex document layouts, formulas, OCR, full visual QA |
 | Assets, media and UI | Optional Bob 1.4 creation and structural inspection, Sculta 0.6.0 contact critique, Muslin 2.1.0 garment simulation and Ferracotta 0.2.0 creature exports; model-guided image and asset candidate parameters checked in real DFlash tests; direct FLUX2/Z-Image and atomic 1–4 image batches structurally tested | Full private graphical, music, asset-tool chains, aesthetic/lettering fidelity and proprietary/local user data redistribution |
 
 ## Verification baseline

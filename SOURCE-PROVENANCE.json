@@ -598,5 +598,11 @@
     "source_name": "memmap.py",
     "source_sha256": "e9d13ce5fb3b02d9075361f8125d5efda64bdd47aa6201e7238ae410bccabafd",
     "adaptation": "Port incremental append handling into explicitly authorized same-session vector cache extension; recompute partial quantized E5 batches for fresh-index equivalence, preserve previous cache and verify canonical metadata. No private global index or conversation data."
+  },
+  {
+    "file": "glimmer_core/documents_qa.py",
+    "source_name": "doc_tools.py",
+    "source_sha256": "830a679b94ab353950dedd75b479f1ace63828fb83375e01647d4b4d1a635b31",
+    "adaptation": "New explicitly selected PDF page-range adapter to the existing isolated reader, fixed Poppler invocation and receipt for range completeness; no source files or private data."
   }
 ]

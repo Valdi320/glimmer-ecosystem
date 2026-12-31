@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc77
+# Portable edition scope — 0.1.0rc78
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -397,3 +397,18 @@ partial-batch case was slower (1.256 vs 1.075 s), so these are not universal
 speed gains. Vectors and retrieval matched fresh builds within the specified
 test tolerance. No raw text, private histories or unselected sessions are
 persisted or sent. 13 new tests, including two real E5 trials.
+
+
+## RC78 — explicit PDF page selection
+
+The isolated Poppler reader now accepts a 1-based inclusive range of up to
+ten pages, within the verified page count. It separately reports whether the
+selected extraction completed and whether the full document was only partially
+read. Default first-ten behavior, size limits and fixed offline command
+arguments remain; no OCR or web-policy change. Eight new tests, including
+a real synthetic 12-page PDF. A separate public 25-page official PDF was
+read with the original first-ten scope and explicit pages 24–25. The first
+ten did not contain the target municipality rows, but pages 24–25 contained
+both target rows; page 1 contained the year heading. No official document
+bytes or extracted text are bundled. This validates document selection,
+not model reasoning or legal advice.
