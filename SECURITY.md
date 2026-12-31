@@ -25,3 +25,5 @@ RC12 text-step worker requires explicit disclosure to a trusted local API. A res
 RC13 bounded text chaining does not expand permissions. Each step uses the separately locked, durable RC12 worker and stops on state changes or uncertainty. New run ID and current revision require a deliberate operator decision.
 
 RC14 adds explicit trusted Zig directory in read-only sandbox mounts and a fixed Rust linker shim, not arbitrary commands. Optional longer compilation wall time does not raise CPU, memory, process or device permissions.
+
+RC15 routing selects planning effort only, never permissions. The interactive modes are transient and intelligent is restored on restart. The assistant does not execute plans or automatically research the Internet.

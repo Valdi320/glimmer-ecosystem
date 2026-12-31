@@ -196,5 +196,26 @@
     "file": "glimmer_core/qa_cli.py",
     "source_name": "public RC11 qa_cli.py",
     "adaptation": "Explicit trusted Zig toolchain and bounded compile time options; validation mode remains non-executing."
+  },
+  {
+    "file": "glimmer_core/smart_router.py",
+    "source_name": "glimmer-launcher.py",
+    "source_sha256": "e7962f6213e6a16b1d3151e4ef062bcebc73517e0d8e7c74a46eb4d2d070cb78",
+    "adaptation": "Pure original intelligent-action classifier only, removed coupled private capability lookup, added explicit portable English counterpart and no-web/ambiguity guard."
+  },
+  {
+    "file": "glimmer_core/assistant.py",
+    "source_name": "new original code",
+    "adaptation": "Session-local mode state, reuses published text chat and plan/refutation, exact session append and explicit limitations."
+  },
+  {
+    "file": "glimmer_core/cli.py",
+    "source_name": "public RC14 cli.py",
+    "adaptation": "Refactored reusable design_plan; existing CLI still uses same validation and bounded review loop."
+  },
+  {
+    "file": "glimmer_core/chat.py",
+    "source_name": "public RC14 chat.py",
+    "adaptation": "Optional effort argument preserving existing medium default."
   }
 ]

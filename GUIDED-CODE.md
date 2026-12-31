@@ -18,7 +18,7 @@ This returns an **unverified draft**, even if the model's explanation sounds con
 ## Separately authorize the sandbox and give an independent user oracle
 
 ```sh
-printf '%s\n' '{"objective":"Read an integer and print twice its value.","cases":[{"stdin":"3\\n","expected_stdout":"6\\n"},{"stdin":"5\\n","expected_stdout":"10\\n"}]}' |
+printf '%s\n' '{"objective":"Read an integer and print twice its value.","cases":[{"stdin":"3\n","expected_stdout":"6\n"},{"stdin":"5\n","expected_stdout":"10\n"}]}' |
  python3 -m glimmer_core.guided_code \
  --registry "$HOME/glimmer-language-guides" --guide python --guide-sha256 YOUR_REVIEWED_GUIDE_SHA \
  --endpoint http://127.0.0.1:8080 --model local \

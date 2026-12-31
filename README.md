@@ -1,94 +1,63 @@
-# Glimmer Core — portable preview
+# Glimmer Core
 
-**Independent, local-first assistant design and verification toolkit.** This is a deliberately reduced edition of our private Glimmer ecosystem, not a model or a copy of the complete personal installation. It includes actual reusable logic from the planner, routing and validators, with a new read-only CLI for use with a locally running model. It does not include Goose or Loop.
+**Local-first assistant toolkit, released under MIT.** This public preview adapts reusable parts of the existing Glimmer ecosystem into an installable Linux package. It does not redistribute a model, inference engine, compiler, personal data or the complete private deployment. Goose and Loop are not included.
 
-## What works in this edition
+[Español](README.es.md) · [Install](INSTALL.md) · [Release history](RELEASE.md) · [Portability inventory](ECOSYSTEM-PORTABILITY.md) · [Security](SECURITY.md)
 
-- `route`: pure effort classification, context recommendation (when you supply measured token counts), and detection of explicit local-only/no-tool requests.
-- `plan`: asks your local model for a structured design and refutes it iteratively using separate review calls to the same configured model (not an independent second model). It validates each revision, preserves the last valid candidate, detects repetition, requires two stable reviews, and stops on bounded review/call counts and a time budget checked between calls (socket timeout during calls). Stable design is **not** proof that a future implementation works. This port cannot execute plans and does not run tools/web searches.
-- `check`: validates explicitly supplied finite logical constraints against the original bounded Rust constraint solver and checks witness validity independently in Python. Its outcome is conditional on the formalization; it is not a guarantee of correct interpretation of natural language.
-- Library modules: low-level, directory-FD-anchored file operations; model packet and JSON argument validators; pure text helpers; tool-group selection. The selector only recommends schema names. This release intentionally does not implement the private tool registry or execute arbitrary shell commands.
+## Start here
 
-## Requirements
+Linux, Python 3.11+ (standard library only). Download a trusted release and verify its manifest digest; follow [INSTALL.md](INSTALL.md) for a version-specific offline install. No sudo, model download or dependency installation is performed. Choose explicit private directories for user data.
 
-Linux with Python 3.11+ (standard library only). For `check` and the solver tests, Rust stable with Rust 2024 edition and a system linker. No package download is required for offline route/validation tests.
+From an extracted trusted source tree:
+```sh
+python3 -B -m glimmer_core --help
+python3 -B -m glimmer_core route 'Analiza la concurrencia a fondo, sin internet' --tokens 800
+```
+For a local model, provide a trusted loopback OpenAI-compatible endpoint. You can start your own service or use [the optional compatible llama-server runtime](RUNTIME.md) with your own legally obtained engine and model. The adapter has resource guards and a tested DFlash2 CUDA profile; it does not redistribute engines, alter drivers or install weights. For authenticated endpoints supply your own environment-variable name via `--auth-env`; never commit keys.
 
-For `plan`, **start your own local OpenAI-compatible inference server first**, configured to listen only on loopback and with your own legally obtained model. This toolkit does not download model weights, manage GPU allocations, or launch DFlash/llama.cpp/NInfer. The server must implement `POST /v1/chat/completions`, non-streaming text responses. Model-specific reasoning settings are off unless explicitly enabled. Endpoint must be explicit HTTP loopback, with no redirects or proxy.
+## What you can do
 
-## Quick start (from the repository root)
+| Command | What it does |
+|---|---|
+| `assistant` | [Adaptive planning and conversation](SMART-PLAN.md): default intelligent mode, individual and constant planning, bounded review and explicit exit. |
+| `chat`, `sessions` | [Local text sessions](CHAT.md), [storage and recovery](SESSIONS.md), [lexical memory](MEMORY.md) with verifiable source references. |
+| `plan`, `route`, `check` | Read-only design, effort/routing inspection, finite formal constraints verified by the optional trusted Rust solver. |
+| `permissions`, `tool-chat` | [Scoped read-only project permissions](CAPABILITIES.md) and [explicit local-model tool conversation](TOOL-CHAT.md). |
+| `languages`, `code` | [27 language/companion guides](LANGUAGES.md) and [guided single-file programming](GUIDED-CODE.md) with separately approved QA. |
+| `qa` | [Isolated source QA](QA.md), including [C and linked Rust tests, C++ compile checks](COMPILED-LANGUAGES.md) using explicit trusted installed toolchains. |
+| `goals`, `goal-step`, `goal-run` | [Durable goal state](GOALS.md), [one-step recovery](GOAL-WORKER.md), [bounded multi-step text work](GOAL-RUN.md). |
+| `runtime`, `install` | [Explicit local runtime](RUNTIME.md) and [verified offline installation](INSTALL.md). |
+
+Run `COMMAND --help` for options. A chosen model must support the requested local API and compatible tool-call format. A stable plan is a design that passed two reviews from the same model, not proof or completed implementation. Passing independent QA cases establishes only those cases. A goal receipt records text and reservation, not external successful work.
+
+### Example conversation
 
 ```sh
-python3 -m glimmer_core.cli --help
-python3 -m glimmer_core.cli route 'Analiza la concurrencia a fondo, sin internet' --tokens 800
-python3 -m glimmer_core.cli plan --endpoint http://127.0.0.1:8080 --model YOUR_LOCAL_MODEL 'Diseña un plan verificable de inventario para una aplicación pequeña'
+python3 -B -m glimmer_core sessions --store /path/to/private-session-store init
+python3 -B -m glimmer_core assistant --interactive \
+  --store /path/to/private-session-store \
+  --endpoint http://127.0.0.1:8080 --model YOUR_LOCAL_MODEL
 ```
 
-For protected local servers pass an environment variable name via `--auth-env LOCAL_MODEL_KEY`; set that variable yourself. Never place keys in a repo. The endpoint remains local; no automatic discovery. A model may still have its own external connections: use a genuinely local server.
+The current public assistant does not execute plans automatically. It does not search the web. Separate commands require explicit project scopes and QA approval. For C++ linked execution, a system g++ is required; the tested Zig path remains compile-only.
 
-Optional `--output PLAN.json` creates a new file only (refuses existing files). Output `stable_design` means the model gave two successive stable reviews; output `incomplete_design` retains any valid latest candidate and returns exit code 3. The tool never executes the plan. To adjust bounded budgets see `plan --help`.
-
-### Verify a finite formalization locally
+### Optional finite solver
 
 ```sh
 rustc --edition=2024 -F unsafe-code -O rust/main.rs -o constraints-solver
-python3 -m glimmer_core.cli check --solver ./constraints-solver --problem 'Dos cantidades suman 10. Una vale 4. ¿Cuánto vale la otra?' < examples/constraints.json
+python3 -B -m glimmer_core check --solver ./constraints-solver --problem 'Dos cantidades suman 10. Una vale 4. ¿Cuánto vale la otra?' < examples/constraints.json
 ```
+Expected finite-model result: 6. The solver may report unknown; only pass trusted executables.
 
-Expected finite-model result: 6. The solver is bounded and may report unknown. Only pass trusted executables to `--solver`.
-
-## Tests
+## Verification and limits
 
 ```sh
-python3 -m unittest discover -s tests -v
+python3 -B -m unittest discover -s tests -v
 rustc --edition=2024 -F unsafe-code --test rust/main.rs -o constraints-tests
 ./constraints-tests
 ```
+The regular suite uses synthetic data and mocked model packets; optional real QA requires compatible Linux namespaces, cgroups and explicit toolchains (see [QA.md](QA.md)). Real local DFlash2 tests and independent Debian installation evidence are recorded in [RELEASE.md](RELEASE.md). This is not a guarantee of other models, hardware or general mastery.
 
-The Python suite uses only harmless synthetic fixtures, temporary directories and a local mock API. It does not use a commercial API or real model. No claim is made about model quality on other hardware.
+Not yet included: semantic graph indexing, full project writes/builds, external web/asset services, full GUI, cross-application resource arbitration and full autonomous multi-tool workflow. Original private data, model weights, engines, credentials and project-specific adapters are deliberately excluded.
 
-## Deliberately excluded
-
-Private deployment, personal conversations and memories, project catalogs and graphs, project-specific integrations, model files, engine binaries, adapters tied to one machine, secrets/configuration/history, other software, media, installer, GPU/resource supervisor, and sealed internal auditor. The full autonomous workflow, DFlash inference and the operator's complete tool ecosystem are **not included**. This candidate is not a replacement for the private assistant. Do not copy private installations into this repository.
-
-## License and name
-
-MIT for original project code, as selected by the owner; see LICENSE. No model or third-party dependency is redistributed. This independent toolkit does not claim affiliation with model vendors. See SOURCE-PROVENANCE.json for source fingerprints and exact portability adaptations; RELEASE.md explains the included and excluded functionality. [Resumen en español](README.es.md).
-
-## Local session storage
-See [SESSIONS.md](SESSIONS.md) and [ECOSYSTEM-PORTABILITY.md](ECOSYSTEM-PORTABILITY.md). This adds local private text storage and explicit recovery, not semantic memory.
-
-## Local lexical memory
-See [MEMORY.md](MEMORY.md) for private local search, verified source retrieval and topic grouping. No model or index is started.
-
-## Durable local goals
-See [GOALS.md](GOALS.md) for a manual durable goal state machine. No goal is executed automatically.
-
-## Local model runtime and normal chat
-See [RUNTIME.md](RUNTIME.md) to start your own explicitly configured local server under resource guards, and [CHAT.md](CHAT.md) to converse and continue a selected local session. No model or engine is included. This is not the full private automation/authorization supervisor.
-
-## Explicit project permissions
-See [CAPABILITIES.md](CAPABILITIES.md). RC6 adds an empty owner-managed registry with scoped read-only list, read and literal search. No model-driven tool dispatch or project writes.
-
-## Offline source quality laboratory
-See [QA.md](QA.md). RC7 adds explicit single-file compilation and test cases in an isolated, resource-limited Linux environment. Python and Rust metadata compilation verified; no free shell, no live project writes, no automatic model dispatch.
-
-## Local model conversation with scoped tools
-See [TOOL-CHAT.md](TOOL-CHAT.md). Explicit local disclosure, bounded read-only actions, verified observation receipts. No shell, writes or automatic session history.
-
-## Portable language learning guides
-See [LANGUAGES.md](LANGUAGES.md). 27 original adapted guides and references, explicit local registry, source provenance and synthetic exercises. No compilers included or automatic mastery claim.
-
-## Guided single-file programming
-See [GUIDED-CODE.md](GUIDED-CODE.md). Explicit enabled language guide, model-generated source draft and separately authorized isolated QA with independent user-provided cases. Limited corrections; no project writes.
-
-## Offline installation and unified launcher
-See [INSTALL.md](INSTALL.md). Verify a freshly extracted release with its independently obtained manifest digest, copy to a new version-specific directory, and use its direct launcher. No network, sudo, credentials, or automatic state creation.
-
-## Explicit durable goal step
-See [GOAL-WORKER.md](GOAL-WORKER.md), or `glimmer goal-step --help`. Reserve the bounded time before a single local model call. Recover explicitly without repeating a possibly executed call; no automatic queue or tools.
-
-## Bounded multi-step text goals
-See [GOAL-RUN.md](GOAL-RUN.md). Explicitly chain 1–8 local text steps, each conservatively budgeted and durable. No automatic retries, external actions or queue start.
-
-## Compiled language verification
-See [COMPILED-LANGUAGES.md](COMPILED-LANGUAGES.md). Explicit already installed trusted Zig/Rust toolchains enable C tests, C++ compile checks and Rust linked user-case tests. Default compilation cap 10s; optional up to 20s, unchanged resource limits.
+MIT applies to original project code and adapted original guides ([LICENSE](LICENSE)). External toolchains and references retain their own licenses. [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json) records source fingerprints and adaptations.

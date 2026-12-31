@@ -13,7 +13,7 @@ Python uses the system interpreter. Rust uses a system rustc if present, or an e
 The specification is a JSON object supplied through stdin, not a program argument:
 
 ```sh
-printf '%s\n' '{"language":"python","source":"print(int(input())*2)","mode":"test","cases":[{"stdin":"3\\n","expected_stdout":"6\\n"}]}' |
+printf '%s\n' '{"language":"python","source":"print(int(input())*2)","mode":"test","cases":[{"stdin":"3\n","expected_stdout":"6\n"}]}' |
  python3 -m glimmer_core.qa_cli run
 
 printf '%s\n' '{"language":"rust","source":"pub fn twice(x: i32) -> i32 { x*2 }","mode":"compile","standard":"2024"}' |

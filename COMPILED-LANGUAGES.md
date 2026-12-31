@@ -15,10 +15,10 @@ The system compiler interfaces are conditional on the installed compiler/linker 
 Example using explicit paths to already installed genuine toolchains:
 
 ```sh
-printf '%s\n' '{"language":"c","source":"#include <stdio.h>\\nint main(void){ puts(\\"fictional\\"); return 0; }","mode":"test","cases":[{"stdin":"","expected_stdout":"fictional\\n"}]}' |
+printf '%s\n' '{"language":"c","source":"#include <stdio.h>\nint main(void){ puts(\"fictional\"); return 0; }","mode":"test","cases":[{"stdin":"","expected_stdout":"fictional\n"}]}' |
  python3 -m glimmer_core.qa_cli run --zig-toolchain /exact/installed/zig-x86_64-linux-VERSION
 
-printf '%s\n' '{"language":"rust","source":"fn main(){println!(\\"fictional\\");}","mode":"test","cases":[{"stdin":"","expected_stdout":"fictional\\n"}]}' |
+printf '%s\n' '{"language":"rust","source":"fn main(){println!(\"fictional\");}","mode":"test","cases":[{"stdin":"","expected_stdout":"fictional\n"}]}' |
  python3 -m glimmer_core.qa_cli run --rust-toolchain /exact/installed/rust-toolchain --zig-toolchain /exact/installed/zig-x86_64-linux-VERSION --compile-seconds 20
 ```
 

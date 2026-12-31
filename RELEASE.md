@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc14
+# Portable edition scope — 0.1.0rc15
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -82,3 +82,8 @@ Independent integrated verification: 196/196 Python tests including real QA and 
 Optional explicit trusted Zig release supplies C compile/test, C++ object compile and Rust linked tests. Compilation cap defaults to 10 seconds, opt-in 20 seconds without changing CPU/memory/task caps. C++ Zig linked execution refused. Independent hidden user oracles remain unchanged.
 
 Independent integrated verification: 210/210 tests, including actual isolated compiled language fixtures. Real compatible CUDA DFlash2 session: C four hidden cases after one invalid model proposal was corrected; linked Rust three hidden cases on first proposal. C++ Zig compile validated; linked C++ Zig refused under limits. No compiler redistribution, no reduced safety limits.
+
+## Adaptive conversational planning
+Original pure intelligent-action router with session-local mode controls, depth-adjusted plan/refutation budgets and exact session append. Offline external-evidence blocker, ambiguous scope clarification, no plan execution.
+
+Independent integrated verification: 221/221 Python tests including real QA and two literal Markdown example regressions; the exact QA.md Python sample executed and printed the expected newline-terminated output. A real compatible CUDA DFlash2 conversation used direct text, brief and deep plans, one shared session and explicit external-evidence refusal/mode switches. First explicit high-reasoning run hit time limits and preserved valid incomplete designs. After adjusting brief effort and using the normal profile, both brief (5 steps) and deep (7 steps) reached stable design in four calls each; this is limited observed behavior, not proof of correct implementation. No plan execution. Bilingual README consolidated; independent RC14 Debian install evidence retained.

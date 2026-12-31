@@ -1,85 +1,63 @@
-# Glimmer Core — edición portable inicial
+# Glimmer Core
 
-Herramientas de diseño y verificación para asistentes locales. Esta primera versión contiene código reutilizable del ecosistema Glimmer, sin importar la instalación privada. No es un modelo de IA ni incluye la totalidad del asistente.
+**Herramientas de IA local bajo licencia MIT.** Edición pública instalable de parte del ecosistema Glimmer. No incluye modelos, motores de inferencia, compiladores, datos personales ni la instalación privada completa. No incluye Goose ni Loop.
 
-## Qué aporta
+[English](README.md) · [Instalación](INSTALL.md) · [Versiones](RELEASE.md) · [Inventario](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md)
 
-- route: clasifica el esfuerzo de razonamiento, el contexto y restricciones expresas como no utilizar Internet ni herramientas.
-- plan: prepara un plan y lo refuta mediante consultas separadas al mismo modelo local. Valida el formato, detecta revisiones repetidas y conserva el último borrador válido. Dos revisiones sin objeciones materiales generan un diseño estable, pero no garantizan la corrección. Nunca ejecuta el plan.
-- check: verifica una formalización finita explícita con el solver Rust y comprueba sus testigos en Python. El resultado depende de la formalización utilizada.
-- Como biblioteca: operaciones de archivo ancladas a descriptores, validadores de perfiles y argumentos JSON, normalización textual y selección de nombres de herramientas. No proporciona el sistema de autorización completo ni ejecuta herramientas arbitrarias.
+## Empezar
 
-## Cómo usarlo
+Linux y Python 3.11 o superior, sin dependencias Python externas. Descarga una versión de confianza y verifica su manifiesto. Sigue [INSTALL.md](INSTALL.md) para una instalación offline en directorios versionados. No necesita sudo ni descarga automáticamente modelos o compiladores. Guarda tus datos en carpetas privadas elegidas por ti.
 
-Linux, Python 3.11 o superior, sin dependencias Python externas. Para check también necesitas Rust estable con edición 2024 y un enlazador.
+Desde el código extraído y verificado:
+```sh
+python3 -B -m glimmer_core --help
+python3 -B -m glimmer_core route 'Analiza la concurrencia a fondo, sin internet' --tokens 800
+```
+Para usar un modelo, indica un servidor local compatible en loopback. Puede ser tu servidor o el [adaptador opcional llama-server](RUNTIME.md) con tus propios archivos legítimos. Incluye límites de recursos y un perfil CUDA DFlash2 probado, pero no instala modelos, motores ni controladores. Si requiere clave, proporciona el nombre de una variable de entorno mediante `--auth-env`; no subas la clave al repositorio.
 
-Desde la carpeta del repositorio:
+## Qué permite
 
-    python3 -m glimmer_core.cli --help
-    python3 -m glimmer_core.cli route 'Analiza la concurrencia a fondo, sin internet' --tokens 800
+| Comando | Función |
+|---|---|
+| `assistant` | [Conversación con plan inteligente](SMART-PLAN.md), individual o constante, y salidas explícitas. |
+| `chat`, `sessions` | [Conversación local](CHAT.md), [sesiones recuperables](SESSIONS.md) y [memoria lexical](MEMORY.md) con fuentes comprobables. |
+| `plan`, `route`, `check` | Planificación refutada, clasificación de esfuerzo y comprobación de restricciones finitas mediante solver Rust opcional. |
+| `permissions`, `tool-chat` | [Lectura de proyecto con permisos explícitos](CAPABILITIES.md) y [consulta del modelo mediante herramientas autorizadas](TOOL-CHAT.md). |
+| `languages`, `code` | [27 guías de lenguajes y herramientas](LANGUAGES.md) y [programación guiada](GUIDED-CODE.md) con comprobaciones autorizadas. |
+| `qa` | [Laboratorio aislado](QA.md) y [C, Rust enlazado y C++ compilado](COMPILED-LANGUAGES.md) con herramientas propias instaladas. |
+| `goals`, `goal-step`, `goal-run` | [Metas persistentes](GOALS.md), [paso recuperable](GOAL-WORKER.md) y [varios pasos de texto acotados](GOAL-RUN.md). |
+| `runtime`, `install` | [Motor local compatible](RUNTIME.md) e [instalación offline](INSTALL.md). |
 
-Para plan debes arrancar tú un servidor de inferencia compatible con OpenAI en loopback, con un modelo que tengas derecho a utilizar:
+Cada comando tiene `--help`. Un plan estable significa que dos revisiones del mismo modelo no encontraron objeciones materiales; no significa que se haya ejecutado. Las pruebas sólo certifican los casos comprobados. Los recibos de metas acreditan resultados de texto y presupuesto reservado, no trabajo externo.
 
-    python3 -m glimmer_core.cli plan --endpoint http://127.0.0.1:8080 --model MI_MODELO 'Diseña un inventario verificable para una aplicación pequeña'
+### Conversar
 
-El cliente no sale a Internet ni descarga modelos. Puedes guardar un resultado en un archivo nuevo con --output PLAN.json; no lo sobrescribe. Consulta plan --help para límites y, si tu servidor requiere autenticación, --auth-env con el nombre explícito de una variable de entorno. Nunca subas claves al repositorio.
+```sh
+python3 -B -m glimmer_core sessions --store /ruta/privada/sesiones init
+python3 -B -m glimmer_core assistant --interactive \
+  --store /ruta/privada/sesiones \
+  --endpoint http://127.0.0.1:8080 --model TU_MODELO_LOCAL
+```
 
-Ejemplo de verificación matemática:
+No ejecuta planes automáticamente ni busca en Internet. El acceso a proyectos y las pruebas requieren autorización explícita. C++ enlazado con Zig sigue sin superar los límites; el enlace mediante g++ del sistema no se ha verificado aquí.
 
-    rustc --edition=2024 -F unsafe-code -O rust/main.rs -o constraints-solver
-    python3 -m glimmer_core.cli check --solver ./constraints-solver --problem 'Dos cantidades suman 10. Una vale 4. ¿Cuánto vale la otra?' < examples/constraints.json
+### Comprobación formal finita opcional
 
-Resultado esperado: 6 condicionado a la formalización y a sus dominios. Usa únicamente ejecutables del solver de confianza.
+```sh
+rustc --edition=2024 -F unsafe-code -O rust/main.rs -o constraints-solver
+python3 -B -m glimmer_core check --solver ./constraints-solver --problem 'Dos cantidades suman 10. Una vale 4. ¿Cuánto vale la otra?' < examples/constraints.json
+```
+Resultado esperado: 6. El solver puede responder desconocido. Usa sólo ejecutables de confianza.
 
-Pruebas:
+## Pruebas y límites
 
-    python3 -m unittest discover -s tests -v
-    rustc --edition=2024 -F unsafe-code --test rust/main.rs -o constraints-tests
-    ./constraints-tests
+```sh
+python3 -B -m unittest discover -s tests -v
+rustc --edition=2024 -F unsafe-code --test rust/main.rs -o constraints-tests
+./constraints-tests
+```
+La batería normal utiliza datos ficticios y respuestas simuladas; QA real requiere el aislamiento Linux y compiladores indicados en [QA.md](QA.md). Los ensayos reales DFlash2 y la instalación independiente en Debian están documentados en [RELEASE.md](RELEASE.md). No se garantiza el mismo resultado con cualquier modelo o equipo.
 
-Consulta README.md para los detalles técnicos y SECURITY.md para límites de seguridad.
+Aún no incluye el índice semántico/grafo completo, escritura y compilación general de proyectos, servicios web o de assets externos, interfaz gráfica completa, arbitraje de recursos entre aplicaciones ni toda la automatización multi-herramienta. Excluye expresamente información y configuración privada, modelos y binarios de terceros.
 
-## Qué no trae
-
-No contiene modelos, DFlash ni motores de inferencia, datos personales, memoria real, sesiones guardadas, Graphify, proyectos privados ni supervisión de recursos GPU. No integra Goose o Loop. Las ampliaciones futuras deben portarse y verificarse antes de publicarse; no se copiará una instalación activa.
-
-Licencia MIT para el código propio. SOURCE-PROVENANCE.json documenta los componentes y adaptaciones.
-
-## Candidatura de sesiones locales
-Consulta [SESSIONS.md](SESSIONS.md) y el [inventario de portabilidad](ECOSYSTEM-PORTABILITY.md). Añade almacenamiento privado de texto y recuperación explícita, no memoria semántica.
-
-## Candidatura de memoria léxica
-Consulta [MEMORY.md](MEMORY.md) para búsqueda local, recuperación verificable de citas y temas. No inicia ningún modelo ni índice.
-
-## Candidatura de metas
-Consulta [GOALS.md](GOALS.md): cola duradera y transiciones explícitas, sin ejecución automática.
-
-## Arranque del modelo y conversación normal
-[RUNTIME.md](RUNTIME.md) explica cómo arrancar un motor local compatible con límites de recursos, y [CHAT.md](CHAT.md) cómo conversar y continuar tu propia sesión. No incluye modelos ni motores, sigue siendo una edición portable en desarrollo.
-
-## Permisos de proyectos
-Consulta [CAPABILITIES.md](CAPABILITIES.md). RC6 incorpora permisos explícitos para listar, leer y buscar texto dentro de una carpeta elegida. Sin concesiones automáticas, ejecución de órdenes del modelo ni cambios en el proyecto.
-
-## Laboratorio de calidad de código
-Consulta [QA.md](QA.md). RC7 comprueba archivos de código explícitos en un entorno aislado con límites de recursos. Python y compilación de metadatos de Rust probados. C/C++ pendientes de verificación; no modifica proyectos.
-
-## Conversación local con herramientas de lectura
-Consulta [TOOL-CHAT.md](TOOL-CHAT.md). El usuario autoriza el proyecto y operaciones, y el modelo puede consultar texto con límites y recibos verificables. No obtiene permisos de escritura ni de administración.
-
-## Guías de lenguajes y herramientas
-Consulta [LANGUAGES.md](LANGUAGES.md). 27 guías propias adaptadas, con referencias, ejercicios sintéticos y registro explícito. No instala compiladores ni supone que el modelo domine el lenguaje.
-
-## Programación guiada y comprobada
-Consulta [GUIDED-CODE.md](GUIDED-CODE.md). Una guía habilitada orienta al modelo; la ejecución aislada requiere aprobación y las pruebas las aporta el usuario. Correcciones acotadas sin modificar proyectos.
-
-## Instalación offline y acceso único
-Consulta [INSTALL.md](INSTALL.md). Comprueba la huella y copia la versión nueva a una carpeta elegida, sin sobrescribir las anteriores. Ejecuta los comandos desde cualquier directorio mediante su acceso directo.
-
-## Paso duradero de una meta
-Consulta [GOAL-WORKER.md](GOAL-WORKER.md). Reserva antes de llamar al modelo, conserva recibos y recupera interrupciones sin repetir una llamada incierta. No ejecuta herramientas ni inicia metas automáticamente.
-
-## Metas de varios pasos
-Consulta [GOAL-RUN.md](GOAL-RUN.md). Encadena 1–8 pasos de texto expresamente autorizados. Cada paso deja recibo y descuenta tiempo; cualquier pausa, error o revisión nueva detiene la secuencia.
-
-## Verificación de lenguajes compilados
-Consulta [COMPILED-LANGUAGES.md](COMPILED-LANGUAGES.md). C ejecutado, C++ compilado y Rust enlazado verificados con toolchains explícitas. C++ enlazado con Zig rechazado por tiempo; no se instala nada ni se retiran límites.
+Licencia MIT para el código y material original adaptado ([LICENSE](LICENSE)). Herramientas y documentación externas conservan sus licencias propias. [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json) recoge procedencia y huellas.

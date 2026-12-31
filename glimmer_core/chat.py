@@ -12,7 +12,7 @@ SYSTEM = ("You are a local text assistant. Answer clearly in the user's language
           "No execution or model tool calls are available. Do not claim that external actions happened. "
           "Distinguish verified information from assumptions. Ask a specific question only when essential.")
 
-def chat(model, prompt, store=None, sid=None):
+def chat(model, prompt, store=None, sid=None, *, effort="medium"):
     prompt=plan_text(prompt,12000,"prompt")
     if sid is not None and store is None:raise ValueError("A session needs an explicit store.")
     prior=[]
@@ -22,7 +22,7 @@ def chat(model, prompt, store=None, sid=None):
     messages=[{"role":"system","content":SYSTEM},*prior,{"role":"user","content":prompt}]
     # The existing local API adapter bounds context, rejects remote endpoints
     # and refuses model-proposed tools; no automatic memory retrieval.
-    answer=plan_text(model.ask(messages, effort="medium"),120000,"answer")
+    answer=plan_text(model.ask(messages, effort=effort),120000,"answer")
     new=[{"role":"user","content":prompt},{"role":"assistant","content":answer}]
     if store is None:
         return {"status":"ephemeral","text":answer},0
