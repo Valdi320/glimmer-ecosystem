@@ -29,3 +29,16 @@ printf '%s' 'What is the range of the electric motorcycle?' | ./glimmer memory-c
 Review the returned evidence and repeat the same command with `ask` and `--approve EXACT_PREVIEW_SHA`. The current session and exact excerpts are revalidated and the preview digest must still match. Any cited references must belong to that preview. The model's statement is not certified true simply because its citations are valid. No session is appended or saved. The optional scope can be narrowed with `--semantic-start`, `--semantic-end` and `--semantic-min-score`.
 
 En español: se puede hacer una pregunta y utilizar recuerdos por significado, pero se mantiene la vista previa y la aprobación. Antes de responder se verifica de nuevo que el mensaje original no cambió y que las referencias citadas existen en esa selección.
+
+## Optional private vector cache
+
+The default live retrieval remains ephemeral. The optional `semantic-index` command creates a new private derived cache for a single explicitly selected message range. It stores embeddings and canonical references/hashes, not raw conversation text. Embeddings can themselves reveal semantic information; do not share the index. The index's parent directory must be private/user-owned and the file is private. No automatic background index or global scope is added.
+
+```sh
+./glimmer semantic-index build --store /absolute/private/sessions --session SESSION_ID --index /absolute/private/lab/index.json --python-root /absolute/cpython-3.13.15-linux-x86_64-gnu --packages /absolute/site-packages --model /absolute/model_quantized.onnx --tokenizer /absolute/tokenizer.json --confirm-local-embedding --confirm-create
+printf '%s' 'motorcycle range' | ./glimmer semantic-index search --store /absolute/private/sessions --session SESSION_ID --index /absolute/private/lab/index.json --expected-index-sha REVIEWED_INDEX_SHA --python-root /absolute/cpython-3.13.15-linux-x86_64-gnu --packages /absolute/site-packages --model /absolute/model_quantized.onnx --tokenizer /absolute/tokenizer.json --confirm-local-embedding
+```
+
+Search reconstructs each indexed excerpt from the current canonical session and checks its SHA and metadata before ranking. A changed source requires an explicit new cache. Appends outside the selected range can reuse that fixed range, but the result reports that the entire current session was not searched. For approved memory conversations, add `--semantic-index /absolute/private/lab/index.json --semantic-index-sha REVIEWED_INDEX_SHA` to both preview and ask. The index range is fixed; the preview/approval is still invalidated by a changed session. No existing index is overwritten.
+
+The E5 process now loads the model and tokenizer once per retrieval and keeps query embeddings independent of passage-batch padding. A 128-chunk synthetic test returned the same canonical source and score with live retrieval and the cached query; the cache does not certify the underlying statement.

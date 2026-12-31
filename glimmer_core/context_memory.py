@@ -8,7 +8,7 @@ import re
 import sys
 
 from . import memory_search as memory
-from . import model_profiles, semantic_memory
+from . import model_profiles, semantic_memory, semantic_index
 from .cli import LocalModel, bounded_input
 from .memory_view import history_view
 from .planner import plan_text
@@ -54,10 +54,16 @@ def validated_profile(args):
 
 def semantic_snapshot(store, query, ids, role, max_hits, max_bytes, options):
     required={"python_root","packages","model","tokenizer","confirm_local_embedding"}
-    if len(ids)!=1 or not isinstance(options,dict) or not required<=set(options)<=required|{"start","end","min_score"} or options["confirm_local_embedding"] is not True:
+    if len(ids)!=1 or not isinstance(options,dict) or not required<=set(options)<=required|{"start","end","min_score","index","expected_index_sha"} or options["confirm_local_embedding"] is not True:
         raise ValueError("Semantic mode requires one explicitly authorized session and local embedding approval.")
     sid=ids[0]
-    found=semantic_memory.search(store,query,session=sid,role=role,limit=min(max_hits,10),**options)
+    if "index" in options or "expected_index_sha" in options:
+        if not {"index","expected_index_sha"}<=set(options) or options.get("start",0)!=0 or options.get("end") is not None:raise ValueError("Index query uses its fixed scope.")
+        index_opts={k:v for k,v in options.items() if k not in ("start","end")}
+        found=semantic_index.search(store,query,session=sid,limit=min(max_hits,10),**index_opts)
+        if role is not None and role!=found["role"]:raise ValueError("Index role does not match request.")
+    else:
+        found=semantic_memory.search(store,query,session=sid,role=role,limit=min(max_hits,10),**options)
     selected=[]
     with store.lock() as parent:
         st=os.fstat(parent);identity=[st.st_dev,st.st_ino]
@@ -228,6 +234,7 @@ def main(argv=None):
         parser.add_argument("--semantic-"+k)
     parser.add_argument("--semantic-start",type=int,default=0);parser.add_argument("--semantic-end",type=int);parser.add_argument("--semantic-min-score",type=float,default=.78)
     parser.add_argument("--confirm-local-embedding",action="store_true")
+    parser.add_argument("--semantic-index");parser.add_argument("--semantic-index-sha")
     parser.add_argument("--approve", help="Exact token from a separately reviewed preview.")
     args = parser.parse_args(argv)
     args.calls = 1
@@ -240,10 +247,13 @@ def main(argv=None):
         scope = {"current": args.session, "allowed": args.allow_session, "exact": args.exact,
                  "role": args.role, "max_hits": args.max_hits, "max_bytes": args.max_memory_bytes}
         sem=[args.semantic_python_root,args.semantic_packages,args.semantic_model,args.semantic_tokenizer]
-        if any(x is not None for x in sem) or args.confirm_local_embedding or args.semantic_start!=0 or args.semantic_end is not None or args.semantic_min_score!=.78:
+        if any(x is not None for x in sem) or args.confirm_local_embedding or args.semantic_start!=0 or args.semantic_end is not None or args.semantic_min_score!=.78 or args.semantic_index is not None or args.semantic_index_sha is not None:
             if not all(sem) or not args.confirm_local_embedding:raise ValueError("All semantic paths and approval are required.")
             scope["semantic_options"]={"python_root":sem[0],"packages":sem[1],"model":sem[2],"tokenizer":sem[3],
                 "confirm_local_embedding":True,"start":args.semantic_start,"end":args.semantic_end,"min_score":args.semantic_min_score}
+            if args.semantic_index is not None or args.semantic_index_sha is not None:
+                if not args.semantic_index or not args.semantic_index_sha:raise ValueError("Index path and verified SHA required.")
+                scope["semantic_options"].update(index=args.semantic_index,expected_index_sha=args.semantic_index_sha)
         if args.action == "preview":
             result = preview(store, question, args.memory_query, profile, **scope)
         else:

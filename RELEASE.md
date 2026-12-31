@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc54
+# Portable edition scope — 0.1.0rc55
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -188,3 +188,7 @@ Optional native E5 CPU worker, pinned separate ONNX/tokenizer, scoped canonical 
 ## Approved semantic memory conversations
 
 Optional single-session E5 retrieval in the existing memory-chat preview/approval flow; exact canonical source recheck and approved citation subset. No cross-session semantic disclosure by default, no history append, no factual certification.
+
+## Bounded semantic vector cache and single-load retrieval
+
+Optional private vector-only cache and exact canonical source recheck. Original E5 worker loads once per retrieval and uses a separate query batch to avoid quantization/padding inconsistency. 128-chunk synthetic source recovery, stale approval and outside-scope controls. No production installation or automatic global index.

@@ -59,27 +59,39 @@ def chunks(record,start,end,role):
             rows.append({"ref":f"{record['id']}:{i}","sha256":sha,"role":msg["role"],"excerpt":part,"excerpt_start":offset})
     return rows,(start,end)
 
-def inference(query,rows,emb,runner=code_qa.run_isolated):
+def vector_batches(groups,emb,runner=code_qa.run_isolated):
     code_qa.check_dependencies()
     worker=pathlib.Path(__file__).with_name("e5_worker.py").read_bytes()
-    if len(worker)>16384:raise ValueError("Worker source exceeded bound.")
-    scores=[]
+    if len(worker)>16384 or not 1<=len(groups)<=14 or sum(len(q)+len(p) for q,p in groups)>129:raise ValueError("Invalid embedding job.")
+    if any(not 1<=len(q)+len(p)<=12 for q,p in groups):raise ValueError("Invalid embedding batch.")
+    encoded=json.dumps({"groups":[{"queries":q,"passages":p} for q,p in groups]},ensure_ascii=False,separators=(",",":")).encode()
+    if len(encoded)>200000:raise ValueError("Embedding request exceeds byte cap.")
     with tempfile.TemporaryDirectory(prefix="glimmer-e5-") as directory:
-        w=pathlib.Path(directory);p=w/"worker.py";p.write_bytes(worker);p.chmod(0o600)
+        w=pathlib.Path(directory)
+        for name,value in (("worker.py",worker),("request.json",encoded)):
+            p=w/name;p.write_bytes(value);p.chmod(0o600)
         pre=runner(w,["/usr/bin/python3","-I","-B","-c",code_qa.PREFLIGHT,os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],timeout=5,embedding=emb,label="embedding-preflight")
         if pre["returncode"] or pre["timeout"] or pre["output_incomplete"] or pre["output"].strip()!="GLIMMER_SANDBOX_OK":raise ValueError("Embedding sandbox unavailable.")
-        first=None
-        for start in range(0,len(rows),BATCH):
-            group=rows[start:start+BATCH]
-            r=runner(w,["/opt/e5-python/bin/python3.13","-I","-B","/work/worker.py"],stdin=json.dumps({"queries":[query],"passages":[x["excerpt"] for x in group]},ensure_ascii=False),timeout=15,embedding=emb,label="embedding-batch")
-            if r["returncode"] or r["timeout"] or r["output_incomplete"]:raise ValueError("Embedding inference unavailable.")
-            v=normalize(r["output"],len(group)+1);q=v[0]
-            if first is None:first=q
-            elif sum(a*b for a,b in zip(first,q))<.999:raise ValueError("Inconsistent query vector.")
-            scores.extend(sum(a*b for a,b in zip(q,other)) for other in v[1:])
+        r=runner(w,["/opt/e5-python/bin/python3.13","-I","-B","/work/worker.py"],timeout=20,writable=True,embedding=emb,label="embedding-job")
+        if r["returncode"] or r["timeout"] or r["output_incomplete"]:raise ValueError("Embedding inference unavailable.")
         with secure_files.directory_fd(w) as fd:
-            if secure_files.read_at(fd,"worker.py",16384)!=worker:raise ValueError("Embedding worker changed.")
-    return scores
+            raw,st=secure_files.read_at(fd,"result.json",300000,with_stat=True)
+            if st.st_nlink!=1 or secure_files.read_at(fd,"worker.py",16384)!=worker or secure_files.read_at(fd,"request.json",200000)!=encoded:raise ValueError("Embedding data changed.")
+    d=model_profiles.parse_arguments(raw.decode("utf-8"))
+    if set(d)!={"groups","dims","provider","elapsed_s"} or not isinstance(d["groups"],list) or len(d["groups"])!=len(groups):raise ValueError("Invalid grouped embedding response.")
+    output=[]
+    for group,request in zip(d["groups"],groups):
+        output.append(normalize(json.dumps({"vectors":group,"dims":d["dims"],"provider":d["provider"],"elapsed_s":d["elapsed_s"]},separators=(",",":")),len(request[0])+len(request[1])))
+    return output
+
+
+def inference(query,rows,emb,runner=code_qa.run_isolated):
+    # Quantized embeddings can depend on batch padding. Embed the query alone
+    # once; batch passages separately exactly as the persistent index does.
+    groups=[([query],[])]+[([],[x["excerpt"] for x in rows[start:start+BATCH]]) for start in range(0,len(rows),BATCH)]
+    output=vector_batches(groups,emb,runner);q=output[0][0]
+    return [sum(a*b for a,b in zip(q,other)) for group in output[1:] for other in group]
+
 
 def search(store,query,*,session,python_root,packages,model,tokenizer,confirm_local_embedding=False,start=0,end=None,role=None,limit=5,min_score=.78,embed=inference):
     if confirm_local_embedding is not True:raise ValueError("Explicit local embedding disclosure required.")
