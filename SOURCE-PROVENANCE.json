@@ -538,5 +538,11 @@
     "source_name": "skill_registry.py",
     "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
     "adaptation": "Port fixed Gleam-JavaScript operation from original adopted recipe; separate pinned compiler and Node, bounded generated module copy, exact result, no generic interpreter post-script."
+  },
+  {
+    "file": "glimmer_core/adopted_skills.py",
+    "source_name": "skill_registry.py",
+    "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
+    "adaptation": "Port fixed FangEngine/Rattlib headless run operation; direct ELF with reviewed textual input only, no Python post shim. Synthetic coin-scene smoke derived from local original QA example; no upstream code bundled."
   }
 ]

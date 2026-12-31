@@ -109,3 +109,26 @@ deliberate arithmetic mutant failed. These were explicit experimental
 artifact. A smoke/output test is **not** formal proof or universal correctness.
 The engine, libraries and any compiler-specific toolchain remain separately
 installed by the owner.
+
+## Fixed headless run script (RC68)
+
+For an ELF-producing project operation the owner can explicitly set
+`"artifact":{"kind":"elf","path":"program","run_script":"play.txt"}`.
+The named file must already be a fixed .txt entry in the reviewed project
+template, not the input source or an arbitrary host path. The artifact is
+then invoked directly as `/opt/benchmark-program --run /work/play.txt`.
+The run phase receives a read-only copy of that exact script, not the source
+or compiler bundle. No shell, generic postprocessor or caller-selected run
+arguments are supported. Output is still subject to the complete smoke
+oracle and the same resource/time limits.
+
+A real [FangEngine/Rattlib](https://github.com/Amir-BK/FangEngine/tree/1475510e41b26208e5d5d535b9d9da5300956a1b)
+scene was compiled with the separately installed Rattle toolchain and tested
+with 120 quiet frames and 156 movement frames. See the optional
+[real test](tests/test_skill_run_script_real.py) for the manifest, toolchain
+paths relative to its pinned bundle and exact checked output. Correct movement
+collected one coin at x=210; the mutant without the single-collection guard
+collected 41, reported an invariant failure and exited 1. This was an
+explicitly unproved compilation and is not formal verification, visual
+quality certification, or proof of a whole game. No third-party code or
+binary is bundled here.

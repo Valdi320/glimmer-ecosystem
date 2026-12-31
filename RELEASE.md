@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc67
+# Portable edition scope — 0.1.0rc68
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -274,3 +274,13 @@ weak contract rejected (exit 3, zero mutant mismatches), expanded contract
 admitted (exit 0, one mutant mismatch). No model, GPU or code changes to the
 gate. Both READMEs link the demo. Independent Debian cloud sandbox execution
 was not available; the previous clean installation test is separate.
+
+## RC68 — fixed scripted headless ELF checks
+
+An approved text template may be passed to a compiled ELF via its fixed
+`--run` operation, preserving the separate read-only execution sandbox and
+complete exact smoke checks. Real FangEngine/Rattlib quiet (120 frames) and
+movement (156 frames) smoke outputs matched; the double-collection mutant
+failed an invariant, score 41 instead of 1, exit 1. The Rattle build was
+explicitly unproved. No generic post scripts, graphics engine or external
+binary redistribution.

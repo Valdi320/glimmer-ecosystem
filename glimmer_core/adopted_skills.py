@@ -67,12 +67,16 @@ def observed_bundle(r):
 def artifact_path(operation,project):
     artifact=operation.get("artifact")
     if artifact is None:return None
-    if project is None or not isinstance(artifact,dict) or set(artifact)!={"kind","path"} or artifact["kind"]!="elf":
+    if project is None or not isinstance(artifact,dict) or not {"kind","path"}<=set(artifact)<={"kind","path","run_script"} or artifact["kind"]!="elf":
         raise ValueError("Only a declared ELF artifact in a project is supported.")
     p=work_path(artifact["path"])
     all_paths=[project,*[work_path(k) for k in operation["project"]["files"]]]
     if any(p==q or p in q.parents or q in p.parents for q in all_paths):
         raise ValueError("Artifact and source collide.")
+    if "run_script" in artifact:
+        run=work_path(artifact["run_script"])
+        if run.suffix!=".txt" or run.as_posix() not in operation["project"]["files"]:
+            raise ValueError("Fixed run script must be an explicit text template, not source.")
     return p
 
 def structured_arg(arg,filename,artifact,bundle):
@@ -179,9 +183,20 @@ def invoke(m,op,source,runner=code_qa.run_isolated):
             program,artifact_sha=read_artifact(w,artifact)
             with tempfile.TemporaryDirectory(prefix="glimmer-skill-elf-") as execution:
                 isolated=pathlib.Path(execution)
+                run_args=["/opt/benchmark-program"]
+                if "run_script" in o["artifact"]:
+                    rel=work_path(o["artifact"]["run_script"])
+                    script=isolated/rel
+                    script.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                    script.write_bytes(contents[rel]);script.chmod(0o600)
+                    run_args+=["--run","/work/"+rel.as_posix()]
                 pre=runner(isolated,["/usr/bin/python3","-I","-B","-c",code_qa.PREFLIGHT,os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],timeout=5,benchmark_program=program,label="skill-elf-preflight")
                 if not proof_qa.clean(pre) or pre["output"].strip()!="GLIMMER_SANDBOX_OK":raise ValueError("ELF sandbox unavailable.")
-                r=runner(isolated,["/opt/benchmark-program"],timeout=5,benchmark_program=program,label="skill-elf-run")
+                r=runner(isolated,run_args,timeout=5,benchmark_program=program,label="skill-elf-run")
+                if "run_script" in o["artifact"]:
+                    with secure_files.directory_fd(script.parent) as fd:
+                        if secure_files.read_at(fd,script.name,16000)!=contents[rel]:
+                            raise ValueError("Run script changed.")
             if read_artifact(w,artifact)[1]!=artifact_sha:raise ValueError("Compiled artifact changed.")
             for rel,raw in contents.items():
                 dest=w/rel
