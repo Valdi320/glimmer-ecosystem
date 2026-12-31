@@ -77,3 +77,6 @@ Consulta [INSTALL.md](INSTALL.md). Comprueba la huella y copia la versión nueva
 
 ## Paso duradero de una meta
 Consulta [GOAL-WORKER.md](GOAL-WORKER.md). Reserva antes de llamar al modelo, conserva recibos y recupera interrupciones sin repetir una llamada incierta. No ejecuta herramientas ni inicia metas automáticamente.
+
+## Metas de varios pasos
+Consulta [GOAL-RUN.md](GOAL-RUN.md). Encadena 1–8 pasos de texto expresamente autorizados. Cada paso deja recibo y descuenta tiempo; cualquier pausa, error o revisión nueva detiene la secuencia.

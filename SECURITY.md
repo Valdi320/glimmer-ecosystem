@@ -21,3 +21,5 @@ RC10 generated source is untrusted. QA is explicitly operator-approved for scope
 RC11 installer verifies exact manifest bytes against the digest independently supplied by the operator. A digest does not authenticate authorship. Choose a trusted extracted source, an existing explicit version parent, and direct launcher paths; no auto-upgrade, sudo or state migration.
 
 RC12 text-step worker requires explicit disclosure to a trusted local API. A reservation is charged before the model request, including uncertain failure; recovery never automatically repeats a model request. Do not roll back a stale goal ledger.
+
+RC13 bounded text chaining does not expand permissions. Each step uses the separately locked, durable RC12 worker and stops on state changes or uncertainty. New run ID and current revision require a deliberate operator decision.

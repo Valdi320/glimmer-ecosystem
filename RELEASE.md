@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc12
+# Portable edition scope — 0.1.0rc13
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -72,3 +72,8 @@ Independent integrated verification: 164/164 Python tests including real sandbox
 Explicit one-step local text model worker with conservative time reservation, single state authority, life lock, atomic receipts and explicit crash recovery. Format 2 upgrade is one-way for old readers; no retry or autonomous queue start.
 
 Independent integrated verification: 185/185 Python tests including QA and process interruption/concurrency. Real local CUDA DFlash2: one authorized text result finalized, conservative time reservation 45/180 seconds, remaining135, duplicate replay refused and byte-identical state preserved, successful pause, local key and endpoint closed. No autonomous queue or externally effective actions.
+
+## Bounded multi-step text goals
+Explicit 1–8 local text steps, exact revisions, deterministic per-run operation IDs and conservative time reservation. A used run ID cannot be replayed automatically; no external actions, automatic completion or queue transfer.
+
+Independent integrated verification: 196/196 Python tests including real QA and durable process tests. A real compatible CUDA DFlash2 session executed two consecutive authorized text steps, correctly preserved the fictional code from the first in the second, finalized two receipts, reserved 90 of 180 seconds, and rejected replay without changing state. No external actions or automatic queue start.

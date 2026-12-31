@@ -176,5 +176,10 @@
     "file": "glimmer_core/goal_worker.py",
     "source_name": "new original candidate code",
     "adaptation": "Explicit one-step local text worker with lifetime lock, reserve-before-call, no automatic retry, explicit recovery/finalization without model. Reuses public goal state and validated local text adapter."
+  },
+  {
+    "file": "glimmer_core/goal_run.py",
+    "source_name": "new original code",
+    "adaptation": "Explicit bounded chain using published goal_worker one-step reservation and receipts. No new durable state, retry, scheduler or external actions."
   }
 ]

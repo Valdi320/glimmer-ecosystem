@@ -23,6 +23,6 @@
 
 | Offline install and unified CLI | Explicit verified clean-source installation, version-specific launcher and fixed command dispatcher | Test another Linux host; graphical UI and full environment setup remain pending |
 
-| Durable local text step | Explicit one-step worker with conservative reservation and recovery | Bounded multi-step worker and independently authorized actions remain pending |
+| Durable local text step | Explicit one-step worker with conservative reservation and recovery | Explicit 1–8 text steps; independently authorized actions and automatic schedule remain pending |
 
 This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.

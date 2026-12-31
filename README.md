@@ -86,3 +86,6 @@ See [INSTALL.md](INSTALL.md). Verify a freshly extracted release with its indepe
 
 ## Explicit durable goal step
 See [GOAL-WORKER.md](GOAL-WORKER.md), or `glimmer goal-step --help`. Reserve the bounded time before a single local model call. Recover explicitly without repeating a possibly executed call; no automatic queue or tools.
+
+## Bounded multi-step text goals
+See [GOAL-RUN.md](GOAL-RUN.md). Explicitly chain 1–8 local text steps, each conservatively budgeted and durable. No automatic retries, external actions or queue start.
