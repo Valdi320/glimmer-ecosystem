@@ -460,5 +460,11 @@
     "file": "glimmer_core/semantic_index.py",
     "source_name": "Original portable bounded derived cache based on native memory_hybrid concepts (local vectors and canonical refs)",
     "adaptation": "Private explicit vector-only index, exact source metadata and store identity, expected index digest, append outside selected scope allowed but not claimed complete; no transcript text. E5 worker loads once and processes fixed independent query/passages batches, preserving canonical revalidation."
+  },
+  {
+    "file": "glimmer_core/adopted_skills.py",
+    "source_name": "Original portable subset based on native Glimmer skill_registry.py manifest/approval/smoke workflow",
+    "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
+    "adaptation": "Explicit private registry, guide-only or exact trusted binary fingerprint, fixed path-free operations, exact (not substring) smoke results, no overwrite or generic interpreter, optional isolated read-only runtime mount, no automatic downloads or project/post processing."
   }
 ]

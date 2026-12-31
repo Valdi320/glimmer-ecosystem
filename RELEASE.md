@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc55
+# Portable edition scope — 0.1.0rc56
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -192,3 +192,7 @@ Optional single-session E5 retrieval in the existing memory-chat preview/approva
 ## Bounded semantic vector cache and single-load retrieval
 
 Optional private vector-only cache and exact canonical source recheck. Original E5 worker loads once per retrieval and uses a separate query batch to avoid quantization/padding inconsistency. 128-chunk synthetic source recovery, stale approval and outside-scope controls. No production installation or automatic global index.
+
+## Custom skill registry
+
+Explicit private guide or fixed trusted executable manifest, exact owner-reviewed binding and exact smoke result, isolated read-only CPU operation and changed-binary refusal. No automatic download, arbitrary command execution or private adoption data bundled.
