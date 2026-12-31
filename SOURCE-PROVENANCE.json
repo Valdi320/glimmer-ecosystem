@@ -347,5 +347,10 @@
     "file": "glimmer_core/evidence_plan.py",
     "source_name": "new original candidate reusing public research_evidence and cli.design_plan",
     "adaptation": "Explicit selected-source design workflow, shared model call/time budget, evidence isolated from instruction authority, two stable reviews before completion, checked claim identifiers per step; no semantic truth certification or actions."
+  },
+  {
+    "file": "glimmer_core/graphify_query.py",
+    "source_name": "new original adapter to separately installed Graphify 0.9.58, Apache-2.0; no third-party source or binaries redistributed",
+    "adaptation": "Explicit project_read grant and checked selected JSON graph, isolated fixed CLI query/path/explain/affected with read-only trusted runtime mounts, sandbox preflight, disposable writable copy, recheck grant and digest, untrusted output."
   }
 ]

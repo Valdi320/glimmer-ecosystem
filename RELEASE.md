@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc35
+# Portable edition scope — 0.1.0rc36
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -136,3 +136,5 @@ RC33 adds private reviewed dialogue transfer with digest-checked new session and
 RC34 adds read-scoped local model replacement proposals with verified source digest and separate bundle preview/approval.
 
 Selected-source planning: preserves source failure receipts, shares model budget, validates step references without certifying semantic truth, and never executes the plan. See [EVIDENCE-PLAN.md](EVIDENCE-PLAN.md).
+
+RC36 adds optional Graphify queries on explicit graph snapshots, with fixed commands, sandbox preflight, trusted read-only dependencies and no graph generation or production edits. See [GRAPHIFY.md](GRAPHIFY.md).

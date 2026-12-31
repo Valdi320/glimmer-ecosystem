@@ -106,3 +106,5 @@ Guide-backed Go generation now includes explicit approved offline QA and guarded
 **Project change proposal:** glimmer project-propose reads explicitly granted files and produces an independently reviewed replacement bundle. See [PROJECT-PROPOSE.md](PROJECT-PROPOSE.md).
 
 **Evidence-backed design:** glimmer evidence-plan combines explicitly selected public sources, the existing successive critical reviews and checked claim references per step. See [EVIDENCE-PLAN.md](EVIDENCE-PLAN.md).
+
+**Optional Graphify:** glimmer graphify-query queries a selected, explicitly granted graph through an existing trusted Graphify installation in an offline sandbox. See [GRAPHIFY.md](GRAPHIFY.md).

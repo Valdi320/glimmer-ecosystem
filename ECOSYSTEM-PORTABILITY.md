@@ -58,3 +58,7 @@ Fresh workspace quickstart initializes all stores privately without grants; exis
 Private dialogue-only migration via exact approval and digest-checked import into a new session available. Permissions and configuration not migrated.
 
 Explicit selected-source read-to-replacement proposal with checked preview now available, no model write or execution authority.
+
+Selected-source planning with bounded research and audited claim references is available; automatic exhaustive search remains pending.
+
+Optional Graphify read-only query on selected existing graphs with explicitly trusted runtime and no network is available; graph construction and automatic contextual graph selection remain pending.
