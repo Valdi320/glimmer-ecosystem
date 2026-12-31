@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc28
+# Portable edition scope — 0.1.0rc29
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -122,3 +122,5 @@ RC26 adds a bounded explicit project source map: hashes, Python AST observations
 RC27 adds bounded explicit public HTTPS evidence retrieval without redirects or authorized instructions from the content, and documents the tested native TypeScript recipe.
 
 RC28 adds selected-source local research synthesis with exact citation checks, deduplication and partial-source receipts. No autonomous search or semantic truth guarantee.
+
+RC29 adds explicit optional local SearXNG search candidate retrieval, no automatic page fetching or external provider certification.

@@ -87,3 +87,5 @@ Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generaci
 **Consulta web pública:** glimmer web-evidence obtiene texto de una URL HTTPS confirmada explícitamente, sin sesiones ni redirecciones. [WEB-EVIDENCE.md](WEB-EVIDENCE.md).
 
 **Investigación local:** glimmer research-evidence sintetiza fuentes públicas explícitas con identificadores y citas literales comprobadas. [RESEARCH.md](RESEARCH.md).
+
+**Buscador opcional:** glimmer local-search consulta un SearXNG local indicado explícitamente por el operador. [LOCAL-SEARCH.md](LOCAL-SEARCH.md).

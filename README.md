@@ -87,3 +87,5 @@ Guide-backed JavaScript and native TypeScript generation now supports the same e
 **Public URL evidence:** glimmer web-evidence explicitly retrieves a bounded public HTTPS text page, no proxy, login or redirects. See [WEB-EVIDENCE.md](WEB-EVIDENCE.md).
 
 **Local evidence research:** glimmer research-evidence reads explicitly selected public sources and synthesizes one local report with checked IDs and exact excerpts. See [RESEARCH.md](RESEARCH.md).
+
+**Optional search:** glimmer local-search queries an explicitly configured local SearXNG service, returning untrusted candidates. See [LOCAL-SEARCH.md](LOCAL-SEARCH.md).

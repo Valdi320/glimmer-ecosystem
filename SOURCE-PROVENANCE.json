@@ -307,5 +307,10 @@
     "file": "glimmer_core/research_evidence.py",
     "source_name": "new original candidate reusing public web_evidence and LocalModel",
     "adaptation": "Explicit source list and local disclosure, bounded public source fetches, dedup and partial receipts, single text-only local synthesis, exact source IDs and short quoted excerpts checked. No semantic/truth guarantee or model actions."
+  },
+  {
+    "file": "glimmer_core/local_search.py",
+    "source_name": "new original candidate using documented SearXNG search API",
+    "adaptation": "Explicit numeric loopback endpoint and acknowledged public query, bounded single GET, no redirects/cookies/proxy, untrusted candidate URLs only, no automatic fetch. Synthetic HTTP contract checks."
   }
 ]

@@ -46,3 +46,5 @@ Explicit source-map snapshot now available with Python AST facts and hashed inve
 Explicit one-URL public HTTPS evidence retrieval is available; search, research orchestration, external services and automatic tool dispatch remain pending.
 
 Selected-source public HTTPS retrieval plus explicit local synthesis available; automatic search and broad research orchestration remain pending.
+
+Operator-configured optional loopback SearXNG search adapter available; synthetic HTTP contract verified, external provider not certified.
