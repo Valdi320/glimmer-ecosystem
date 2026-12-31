@@ -372,5 +372,10 @@
     "file": "glimmer_core/project_rust_lsp.py",
     "source_name": "new original adapter reusing public project capabilities and rust_lsp",
     "adaptation": "Explicit granted Rust source snapshot and selected position, minimum read bounds, exact hash receipts, pre/post grant and source recheck, no project mutations or model/tool authority."
+  },
+  {
+    "file": "glimmer_core/tool_chat.py",
+    "source_name": "extension of original bounded read-only tool conversation and public project_rust_lsp",
+    "adaptation": "Explicit per-turn optional Rust Analyzer tool, existing project_read grant required, trust/disclosure confirmation and explicit toolchain paths, strict schema, same receipt digest and repetition cap, pre-read and post-read grant checks and fixed time budget."
   }
 ]

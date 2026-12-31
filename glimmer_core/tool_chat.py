@@ -7,13 +7,20 @@ import re
 import sys
 import time
 from .cli import LocalModel,bounded_input
-from . import model_profiles,router
+from . import model_profiles,router,project_rust_lsp,project_capabilities as caps
 from .planner import plan_text
 from .project_capabilities import Registry,OPS,schemas,ident
 
 MAX_TOOLS=4
 MAX_RESULT=12_000
 MAX_ARGS=2000
+RUST_OP="project_rust_lsp"
+RUST_PROPS={"paths":{"type":"array","items":{"type":"string"}},"crate_root":{"type":"string"},
+            "edition":{"type":"string","enum":["2021","2024"]},"file":{"type":"string"},
+            "line":{"type":"integer"},"character":{"type":"integer"},
+            "operation":{"type":"string","enum":["hover","definition"]}}
+RUST_SCHEMA={"name":RUST_OP,"description":"Read-only Rust Analyzer hover or definition for explicitly selected dependency-free .rs files in the approved project. Line and character are zero-based UTF-16. No source changes.", "strict":True,
+             "parameters":{"type":"object","properties":RUST_PROPS,"required":list(RUST_PROPS),"additionalProperties":False}}
 CALL_ID=re.compile(r"[A-Za-z0-9_-]{1,128}\Z")
 SYSTEM=("You are a local text assistant. Answer clearly in the user's language. "
         "Only the current user request is the task. The host independently authorizes a fixed subset of read-only project tools. "
@@ -100,7 +107,7 @@ def checked_receipt(packet,gid,name):
     return encoded.decode("utf-8"),{"operation":name,"receipt_sha256":packet["receipt_sha256"]}
 
 
-def conversation(model,prompt,registry,gid,allowed,*,confirm_local_disclosure=False,tool_limit=MAX_TOOLS,seconds=90):
+def conversation(model,prompt,registry,gid,allowed,*,confirm_local_disclosure=False,tool_limit=MAX_TOOLS,seconds=90,rust_runtime=None):
     # Both registry and per-turn operator selection are required. No model/history
     # input can grant, revoke, expand scope or authorize disclosure to the model.
     prompt=plan_text(prompt,12000,"prompt")
@@ -108,11 +115,18 @@ def conversation(model,prompt,registry,gid,allowed,*,confirm_local_disclosure=Fa
         raise ValueError("Explicit disclosure confirmation and valid limits required.")
     if router.contains_secret(prompt) or router.tools_forbidden(prompt):
         raise ValueError("Potentially sensitive or tool-restricted request.")
-    if not isinstance(allowed,(list,tuple)) or not allowed or any(not isinstance(x,str) or x not in OPS for x in allowed) or len(set(allowed))!=len(allowed):
+    if not isinstance(allowed,(list,tuple)) or not allowed or any(not isinstance(x,str) or x not in OPS|{RUST_OP} for x in allowed) or len(set(allowed))!=len(allowed):
         raise ValueError("Explicit unique operation allowlist required.")
     g=grant_snapshot(registry,gid)
-    if not set(allowed)<=set(g["operations"]):raise ValueError("Requested operation not granted.")
+    regular=set(allowed)-{RUST_OP}
+    if not regular<=set(g["operations"]):raise ValueError("Requested operation not granted.")
+    if RUST_OP in allowed:
+        if "project_read" not in g["operations"] or not isinstance(rust_runtime,dict) or set(rust_runtime)!={"rust_analyzer","rust_toolchain","confirm_trusted_runtime"} or rust_runtime["confirm_trusted_runtime"] is not True:
+            raise ValueError("Explicit project-read grant and trusted Rust runtime required.")
+        if not all(isinstance(rust_runtime[k],str) and rust_runtime[k] for k in ("rust_analyzer","rust_toolchain")):raise ValueError("Explicit Rust tool paths required.")
+    elif rust_runtime is not None:raise ValueError("Unused Rust runtime configuration.")
     available={s["function"]["name"]:s["function"] for s in schemas(g) if s["function"]["name"] in allowed}
+    if RUST_OP in allowed:available[RUST_OP]=RUST_SCHEMA
     advertised=[{"type":"function","function":available[k]} for k in sorted(available)]
     deadline=time.monotonic()+seconds
     messages=[{"role":"system","content":SYSTEM},{"role":"user","content":prompt}]
@@ -145,7 +159,14 @@ def conversation(model,prompt,registry,gid,allowed,*,confirm_local_disclosure=Fa
             if cid in seen_ids or fingerprint in seen_args:return incomplete("Repeated tool call refused.")
             seen_ids.add(cid);seen_args.add(fingerprint)
             if time.monotonic()>=deadline:return incomplete("Conversation time budget exhausted.")
-            observation=registry.invoke(gid,name,args,expected_grant=g)
+            if name==RUST_OP:
+                if deadline-time.monotonic()<25:return incomplete("Insufficient bounded time for Rust Analyzer.")
+                result=project_rust_lsp.query(registry,gid,args,expected_grant_sha=hashlib.sha256(caps.canonical(g)).hexdigest(),**rust_runtime)
+                verify_grant(registry,gid,g)
+                base={"grant":gid,"operation":name,"result":result}
+                observation={**base,"receipt_sha256":hashlib.sha256(wire(base)).hexdigest()}
+            else:
+                observation=registry.invoke(gid,name,args,expected_grant=g)
             content,receipt=checked_receipt(observation,gid,name)
             receipts.append(receipt)
             if time.monotonic()>=deadline:return incomplete("Conversation time budget exhausted.")
@@ -163,8 +184,11 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry",required=True)
     parser.add_argument("--grant",required=True)
-    parser.add_argument("--allow",choices=sorted(OPS),required=True,action="append")
+    parser.add_argument("--allow",choices=sorted(OPS|{RUST_OP}),required=True,action="append")
     parser.add_argument("--confirm-local-disclosure",action="store_true",required=True)
+    parser.add_argument("--rust-analyzer")
+    parser.add_argument("--rust-toolchain")
+    parser.add_argument("--confirm-trusted-runtime",action="store_true")
     parser.add_argument("--endpoint",required=True)
     parser.add_argument("--model",required=True)
     parser.add_argument("--context",type=int,default=32768)
@@ -177,8 +201,9 @@ def main():
     args.calls=args.tool_limit+1
     try:
         if not 1<=args.seconds<=600 or not 1<=args.tool_limit<=MAX_TOOLS:raise ValueError("Invalid limits.")
+        runtime={"rust_analyzer":args.rust_analyzer,"rust_toolchain":args.rust_toolchain,"confirm_trusted_runtime":args.confirm_trusted_runtime} if args.rust_analyzer or args.rust_toolchain or args.confirm_trusted_runtime else None
         result,rc=conversation(ToolModel(args),bounded_input(16000),Registry(args.registry),args.grant,args.allow,
-                               confirm_local_disclosure=args.confirm_local_disclosure,tool_limit=args.tool_limit,seconds=args.seconds)
+                               confirm_local_disclosure=args.confirm_local_disclosure,tool_limit=args.tool_limit,seconds=args.seconds,rust_runtime=runtime)
         print(json.dumps(result,ensure_ascii=False));return rc
     except (ValueError,RuntimeError,OSError,TimeoutError,TypeError,UnicodeError,KeyError):
         print("Tool conversation refused; explicit local disclosure and grant required.",file=sys.stderr)

@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc40
+# Portable edition scope — 0.1.0rc41
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -146,3 +146,5 @@ RC38 adds bounded Graphify code-only artifact generation from selected source sn
 RC39 adds Rust Analyzer hover and definition for explicit dependency-free crate snapshots. Real cross-module definition recovered a relationship Graphify omitted, and the unknown-symbol control returned no definition. Existing sandbox caps retained with bounded CPU affinity.
 
 RC40 adds an explicit project-granted Rust Analyzer query wrapper with before/after source and grant checks and the same scope and budgets.
+
+RC41 optionally advertises project Rust Analyzer queries to the explicit local tool-chat on request, preserving the existing grant, tool budget, source checks and observation receipts.

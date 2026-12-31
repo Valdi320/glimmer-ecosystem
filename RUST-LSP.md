@@ -34,3 +34,19 @@ printf '%s\n' '{"paths":["src/lib.rs","src/util.rs"],"crate_root":"src/lib.rs","
 ```
 
 The same eight-file and 80,000-byte caps apply before disclosing source to the isolated local analyzer. The grant identity and source digests are rechecked after the query, and a response is accepted only when its input digest map matches the observed source snapshot. Concurrent changes or revocation cause refusal, not an outdated result presented as current. This is not an atomic filesystem snapshot or proof of behavior. The result remains read-only and no production actions or automatic model calls occur.
+
+## Let the local model use the tool (RC41)
+
+The bounded read-only tool conversation can also advertise Rust Analyzer to the local model. It is not enabled by default, does not create an additional persistent capability and requires the existing `project_read` grant, explicit per-turn allowlist, trusted tool paths and separate local disclosure confirmation. For example:
+
+```sh
+printf '%s' 'Find the definition of twice in the selected Rust crate.' |
+  glimmer tool-chat --registry YOUR_REGISTRY --grant YOUR_READ_GRANT --allow project_rust_lsp \
+    --confirm-local-disclosure --confirm-trusted-runtime \
+    --rust-analyzer YOUR_TRUSTED_RUST_ANALYZER --rust-toolchain YOUR_RUST_TOOLCHAIN \
+    --endpoint http://127.0.0.1:8080 --model YOUR_LOCAL_MODEL --seconds 120
+```
+
+The model can propose a bounded read-only operation with the selected relative Rust paths, root crate, edition, queried file, zero-based LSP position and hover/definition choice. The host checks the original grant identity inside the read lock, checks the source hashes again afterward, and sends a bounded, hashed observation to the model. A revoked or replaced grant, unknown operation, repeated request, malformed arguments or insufficient remaining time prevents the call or disclosure. This does not authorize file changes, command execution or external service calls. The model's eventual answer is not a guarantee of Rust program correctness.
+
+Real local DFlash test: the model invoked the Rust Analyzer tool once on a synthetic permitted two-file crate, correctly gave src/util.rs, line 0, characters 7–12 and identified that no runtime execution was verified. The tool result carried a checked SHA-256 receipt.

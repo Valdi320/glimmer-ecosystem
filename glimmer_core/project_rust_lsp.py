@@ -24,15 +24,15 @@ def validate(data):
         raise ValueError("Invalid position.")
     return sorted(paths)
 
-def query(registry,grant,request,*,rust_analyzer,rust_toolchain,confirm_trusted_runtime=False,runner=rust_lsp.run):
+def query(registry,grant,request,*,rust_analyzer,rust_toolchain,confirm_trusted_runtime=False,runner=rust_lsp.run,expected_grant_sha=None):
     if confirm_trusted_runtime is not True:raise ValueError("Explicit trusted runtime approval required.")
     paths=validate(request)
-    gsha,rows=graphify_build.read_batch(registry,grant,paths,max_bytes=lsp_qa.MAX_TOTAL)
+    gsha,rows=graphify_build.read_batch(registry,grant,paths,max_bytes=lsp_qa.MAX_TOTAL,expected_grant_sha=expected_grant_sha)
     spec={k:request[k] for k in ("crate_root","edition","file","line","character","operation")}
     spec["files"]={r["path"]:r["text"] for r in rows}
     spec=rust_lsp.validate(spec)
     result=runner(spec,rust_analyzer=rust_analyzer,rust_toolchain=rust_toolchain)
-    current,again=graphify_build.read_batch(registry,grant,paths,max_bytes=lsp_qa.MAX_TOTAL)
+    current,again=graphify_build.read_batch(registry,grant,paths,max_bytes=lsp_qa.MAX_TOTAL,expected_grant_sha=gsha)
     if current!=gsha or graphify_build.refs(rows)!=graphify_build.refs(again):
         raise ValueError("Source or grant changed during LSP query.")
     expected={r["path"]:r["sha256"] for r in rows}
