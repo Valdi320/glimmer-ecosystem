@@ -92,7 +92,7 @@ def search(store,query,*,session,python_root,packages,model,tokenizer,confirm_lo
         scores=embed(query,rows,emb)
     else:scores=[]
     if len(scores)!=len(rows) or any(type(s) not in (int,float) or not math.isfinite(s) or abs(s)>1.01 for s in scores):raise ValueError("Invalid similarity scores.")
-    hits=[];seen=set()
+    hits=[];seen=set();matching=len({rows[i]["ref"] for i,x in enumerate(scores) if x>=min_score})
     for i,s in sorted(enumerate(scores),key=lambda x:(-x[1],x[0])):
         row=rows[i]
         if s<min_score or row["ref"] in seen:continue
@@ -103,7 +103,7 @@ def search(store,query,*,session,python_root,packages,model,tokenizer,confirm_lo
         if hashlib.sha256(current).hexdigest()!=snapshot:raise ValueError("Session changed during retrieval; retry.")
     if trusted_paths(*opts)!=emb:raise ValueError("Embedding runtime changed.")
     # Similarity is a retrieval signal, not truth. Canonical source remains the authority.
-    return {"session":sid,"range":list(span),"chunks_considered":len(rows),"hits":hits,"model":"multilingual-e5-small-int8","model_sha256":MODEL_SHA,"tokenizer_sha256":TOKENIZER_SHA,"provider":"CPUExecutionProvider" if rows else None,"embedding_performed":bool(rows),"derived_index_persisted":False,"semantic_scores_are_evidence":False,"complete_session_scan":span== (0,len(rec["messages"]))}
+    return {"session":sid,"range":list(span),"chunks_considered":len(rows),"matching_messages":matching,"session_revision_sha256":snapshot,"hits":hits,"model":"multilingual-e5-small-int8","model_sha256":MODEL_SHA,"tokenizer_sha256":TOKENIZER_SHA,"provider":"CPUExecutionProvider" if rows else None,"embedding_performed":bool(rows),"derived_index_persisted":False,"semantic_scores_are_evidence":False,"complete_session_scan":span== (0,len(rec["messages"]))}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

@@ -17,3 +17,15 @@ printf '%s' 'Where did we discuss electric motorcycle range?' | ./glimmer semant
 At most 96 selected messages and 128 chunks per run. For long sessions specify `--start` and `--end` (exclusive) and smaller ranges; it refuses a larger range rather than silently leaving out messages. Use `--role user` to retrieve only user messages; `--min-score` changes the relevance cutoff (default 0.78). It does not summarize automatically, retrieve across other sessions, or infer that a hit is true.
 
 En español: busca por significado, no solo por palabras exactas, sobre una sesión escogida. Usa un modelo multilingüe y devuelve la referencia al texto original. Se ocultan las notas excluidas, no se guarda un índice persistente y no se envía el historial por internet.
+
+## Ask a model with approved semantic evidence
+
+The existing `memory-chat` command now also accepts semantic retrieval. Select exactly one explicit session, all four local E5 paths, and `--confirm-local-embedding`. Do not use `--exact` or `--allow-session` with this mode. The normal preview/approval mechanism remains mandatory before sending excerpts to the explicitly configured local language model.
+
+```sh
+printf '%s' 'What is the range of the electric motorcycle?' | ./glimmer memory-chat preview --store /absolute/private/sessions --session SESSION_ID --memory-query 'motorcycle range' --semantic-python-root /absolute/cpython-3.13.15-linux-x86_64-gnu --semantic-packages /absolute/site-packages --semantic-model /absolute/model_quantized.onnx --semantic-tokenizer /absolute/tokenizer.json --confirm-local-embedding --endpoint http://127.0.0.1:8080 --model local
+```
+
+Review the returned evidence and repeat the same command with `ask` and `--approve EXACT_PREVIEW_SHA`. The current session and exact excerpts are revalidated and the preview digest must still match. Any cited references must belong to that preview. The model's statement is not certified true simply because its citations are valid. No session is appended or saved. The optional scope can be narrowed with `--semantic-start`, `--semantic-end` and `--semantic-min-score`.
+
+En español: se puede hacer una pregunta y utilizar recuerdos por significado, pero se mantiene la vista previa y la aprobación. Antes de responder se verifica de nuevo que el mensaje original no cambió y que las referencias citadas existen en esa selección.

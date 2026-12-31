@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc53
+# Portable edition scope — 0.1.0rc54
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -184,3 +184,7 @@ Native document-format generation ported: DOCX, literal-cell XLSX, optional Cair
 ## Ephemeral semantic memory
 
 Optional native E5 CPU worker, pinned separate ONNX/tokenizer, scoped canonical session/range, derived vectors only in memory. Bilingual retrieval verified on synthetic messages. Explicit privacy opt-outs and stale source checks; similarity is not evidence of truth.
+
+## Approved semantic memory conversations
+
+Optional single-session E5 retrieval in the existing memory-chat preview/approval flow; exact canonical source recheck and approved citation subset. No cross-session semantic disclosure by default, no history append, no factual certification.

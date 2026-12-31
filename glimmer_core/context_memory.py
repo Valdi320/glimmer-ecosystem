@@ -8,7 +8,7 @@ import re
 import sys
 
 from . import memory_search as memory
-from . import model_profiles
+from . import model_profiles, semantic_memory
 from .cli import LocalModel, bounded_input
 from .memory_view import history_view
 from .planner import plan_text
@@ -27,6 +27,8 @@ SYSTEM = (
     "claims drawn from memory; never invent citations. No evidence beyond this payload "
     "has been read or supplied. Answer text only."
 )
+
+SEMANTIC_SYSTEM = SYSTEM.replace("Answer text only.", 'Return only JSON {"status":"grounded","answer":"...","refs":["exact supplied ref"]}. Status must be grounded or insufficient. For grounded answers cite at least one source. Never claim similarity proves the answer; if evidence is inadequate use insufficient.')
 
 def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -50,8 +52,33 @@ def validated_profile(args):
         p["auth_env"] = args.auth_env
     return model_profiles.validate("local", p)
 
+def semantic_snapshot(store, query, ids, role, max_hits, max_bytes, options):
+    required={"python_root","packages","model","tokenizer","confirm_local_embedding"}
+    if len(ids)!=1 or not isinstance(options,dict) or not required<=set(options)<=required|{"start","end","min_score"} or options["confirm_local_embedding"] is not True:
+        raise ValueError("Semantic mode requires one explicitly authorized session and local embedding approval.")
+    sid=ids[0]
+    found=semantic_memory.search(store,query,session=sid,role=role,limit=min(max_hits,10),**options)
+    selected=[]
+    with store.lock() as parent:
+        st=os.fstat(parent);identity=[st.st_dev,st.st_ino]
+        record,raw=store.read_at(parent,sid);revision=hashlib.sha256(raw).hexdigest()
+        if revision!=found["session_revision_sha256"]:raise ValueError("Session changed after semantic retrieval.")
+        visible=history_view(record["messages"])
+        for hit in found["hits"]:
+            m=memory.REF.fullmatch(hit["ref"])
+            if not m or m[1]!=sid or int(m[2])>=len(visible):raise ValueError("Unexpected semantic source.")
+            msg=visible[int(m[2])];source=msg["content"];start=hit["excerpt_start"]
+            if source is None or msg["role"]!=hit["role"] or memory.digest(source)!=hit["sha256"] or source[start:start+len(hit["excerpt"])]!=hit["excerpt"]:
+                raise ValueError("Semantic source changed or filtered.")
+            hit=dict(hit,complete_message=start==0 and len(hit["excerpt"])==len(source))
+            if len(canonical(selected+[hit]))>max_bytes:break
+            selected.append(hit)
+    return {"scope":ids,"store_identity":identity,"revisions":{sid:revision},"hits":selected,"matches":found["matching_messages"],
+            "excluded_incomplete_excerpts":0,"omitted_by_limits":found["matching_messages"]-len(selected),"evidence_bytes":len(canonical(selected)),
+            "full_history_sent":False,"match":"semantic_similarity","ordering":"similarity descending","semantic_model_sha256":found["model_sha256"],"semantic_range":found["range"]}
+
 def evidence_snapshot(store, query, *, current=None, allowed=(), exact=False, role=None,
-                      max_hits=6, max_bytes=8000):
+                      max_hits=6, max_bytes=8000, semantic_options=None):
     """One bounded, locked snapshot; never enumerate unapproved session IDs."""
     ids = select_scope(current, allowed)
     if type(exact) is not bool or role not in (None, "user", "assistant"):
@@ -60,6 +87,9 @@ def evidence_snapshot(store, query, *, current=None, allowed=(), exact=False, ro
         raise ValueError("Invalid hit limit.")
     if type(max_bytes) is not int or not 512 <= max_bytes <= MAX_EVIDENCE_BYTES:
         raise ValueError("Invalid evidence byte limit.")
+    if semantic_options is not None:
+        if exact:raise ValueError("Lexical exact mode and semantic mode are exclusive.")
+        return semantic_snapshot(store,query,ids,role,max_hits,max_bytes,semantic_options)
     match = memory.query_matcher(query, exact)
     revisions, rows = {}, []
     matches = incomplete = 0
@@ -135,7 +165,8 @@ def preview(store, question, query, profile, **scope):
                "excluded_incomplete_excerpts": snapshot["excluded_incomplete_excerpts"],
                "omitted_by_limits": snapshot["omitted_by_limits"]}
     message = canonical(payload).decode("utf-8")
-    binding = {"version": 1, "system": SYSTEM, "message": message,
+    system=SEMANTIC_SYSTEM if scope.get("semantic_options") is not None else SYSTEM
+    binding = {"version": 1, "system": system, "message": message,
                "profile": profile, "query": query, "scope_options": scope,
                "snapshot": snapshot}
     return {"approval": digest(binding), "snapshot": snapshot, "payload": payload,
@@ -153,10 +184,19 @@ def answer(store, question, query, profile, approval, model, **scope):
         raise ValueError("No matching evidence fit; choose a different query or budget.")
     if model.profile != profile:
         raise ValueError("Model destination changed.")
+    semantic=scope.get("semantic_options") is not None
     response = plan_text(model.ask([
-        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": SEMANTIC_SYSTEM if semantic else SYSTEM},
         {"role": "user", "content": canonical(opened["payload"]).decode("utf-8")}
     ], effort="medium"), 120000, "answer")
+    checks={}
+    if semantic:
+        parsed=model_profiles.parse_arguments(response)
+        if not isinstance(parsed,dict) or set(parsed)!={"status","answer","refs"} or parsed["status"] not in ("grounded","insufficient"):raise ValueError("Invalid semantic response.")
+        refs=parsed["refs"];allowed={h["ref"] for h in opened["snapshot"]["hits"]}
+        if not isinstance(refs,list) or any(not isinstance(x,str) or x not in allowed for x in refs) or len(set(refs))!=len(refs) or (parsed["status"]=="grounded" and not refs):raise ValueError("Unapproved semantic citation.")
+        response=plan_text(parsed["answer"],120000,"answer")
+        checks={"semantic_status":parsed["status"],"cited_refs":refs,"references_validated":True}
     return {"status": "ephemeral", "answer": response,
             "answer_verified": False, "approval": approval,
             "sources": [{k: h[k] for k in ("ref", "sha256", "role", "excerpt_start", "complete_message")}
@@ -164,7 +204,7 @@ def answer(store, question, query, profile, approval, model, **scope):
             "matches": opened["snapshot"]["matches"],
             "excluded_incomplete_excerpts": opened["snapshot"]["excluded_incomplete_excerpts"],
             "omitted_by_limits": opened["snapshot"]["omitted_by_limits"],
-            "full_history_sent": False, "saved": False}
+            "full_history_sent": False, "saved": False, **checks}
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -184,6 +224,10 @@ def main(argv=None):
     parser.add_argument("--auth-env")
     parser.add_argument("--reasoning", action="store_true")
     parser.add_argument("--seconds", type=int, default=90)
+    for k in ("python-root","packages","model","tokenizer"):
+        parser.add_argument("--semantic-"+k)
+    parser.add_argument("--semantic-start",type=int,default=0);parser.add_argument("--semantic-end",type=int);parser.add_argument("--semantic-min-score",type=float,default=.78)
+    parser.add_argument("--confirm-local-embedding",action="store_true")
     parser.add_argument("--approve", help="Exact token from a separately reviewed preview.")
     args = parser.parse_args(argv)
     args.calls = 1
@@ -195,6 +239,11 @@ def main(argv=None):
         profile = validated_profile(args)
         scope = {"current": args.session, "allowed": args.allow_session, "exact": args.exact,
                  "role": args.role, "max_hits": args.max_hits, "max_bytes": args.max_memory_bytes}
+        sem=[args.semantic_python_root,args.semantic_packages,args.semantic_model,args.semantic_tokenizer]
+        if any(x is not None for x in sem) or args.confirm_local_embedding or args.semantic_start!=0 or args.semantic_end is not None or args.semantic_min_score!=.78:
+            if not all(sem) or not args.confirm_local_embedding:raise ValueError("All semantic paths and approval are required.")
+            scope["semantic_options"]={"python_root":sem[0],"packages":sem[1],"model":sem[2],"tokenizer":sem[3],
+                "confirm_local_embedding":True,"start":args.semantic_start,"end":args.semantic_end,"min_score":args.semantic_min_score}
         if args.action == "preview":
             result = preview(store, question, args.memory_query, profile, **scope)
         else:

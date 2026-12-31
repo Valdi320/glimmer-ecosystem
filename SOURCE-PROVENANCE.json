@@ -450,5 +450,10 @@
     "file": "glimmer_core/semantic_memory.py",
     "source_name": "Portable ephemeral retrieval using native E5 worker, native chunking and canonical portable memory source verification",
     "adaptation": "Explicit session/range and local disclosure, bounded CPU embeddings, SHA-pinned model/tokenizer, vector validation, ranking and original message source recheck. Similarity not factual evidence; no persistent derived index."
+  },
+  {
+    "file": "glimmer_core/context_memory.py",
+    "source_name": "Existing portable memory preview/approval flow and optional native E5 retrieval adapter",
+    "adaptation": "Optional single-session semantic evidence; bounded exact source and revision revalidation, approval binds query, model, selected runtime and excerpt, structured response citation subset holds. No model authority or persistent vectors."
   }
 ]
