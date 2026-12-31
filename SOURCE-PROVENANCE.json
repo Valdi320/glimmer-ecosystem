@@ -242,5 +242,10 @@
     "file": "glimmer_core/project_patch.py",
     "source_name": "original guarded patch candidate project_patch.py",
     "adaptation": "Explicit create mode using same scope, text limits, full diff preview and independent approval; binds directory ownership and modes, proposed UID/GID and fixed 0600. No automatic application of model output."
+  },
+  {
+    "file": "glimmer_core/guided_save.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Complete operator-supplied guided-code result schema, exact source/guide/receipt identity checks and limited reported QA scope; independent approval binds original result bytes to guarded single-file preview. Draft acknowledgement explicit, incomplete result refused. No model or QA invocation, no authenticated provenance assertion."
   }
 ]

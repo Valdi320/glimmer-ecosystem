@@ -64,3 +64,6 @@ Licencia MIT para el código y material original adaptado ([LICENSE](LICENSE)). 
 
 ## Cambios de archivo controlados
 Consulta [PROJECT-PATCH.md](PROJECT-PATCH.md). Puedes revisar y aprobar la creación o modificación exacta de un archivo de texto. El modelo no obtiene permisos de escritura automática; la creación nunca sobrescribe.
+
+## Guardar código generado y revisado
+Consulta [GUIDED-SAVE.md](GUIDED-SAVE.md). Revisa el archivo exacto generado y aprueba su destino. Los borradores se distinguen de los resultados que declaran pruebas superadas; el guardado no vuelve a certificar QA.

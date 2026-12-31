@@ -64,3 +64,6 @@ MIT applies to original project code and adapted original guides ([LICENSE](LICE
 
 ## Guarded project file changes
 See [PROJECT-PATCH.md](PROJECT-PATCH.md). An operator may separately preview and approve the exact creation or replacement of one text file. No model write permission, automatic deletion or overwrite during creation.
+
+## Save guided programming results
+See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact generated source JSON result for a single authorized file. No model write authority or new QA claim.

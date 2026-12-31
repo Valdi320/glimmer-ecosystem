@@ -23,4 +23,6 @@
 | Durable local text step | Explicit one-step worker with conservative reservation and recovery | Explicit 1–8 text steps; independently authorized actions and automatic schedule remain pending |
 | Adaptive plan mode | Default smart plus individual/constant/off session controls, existing planner and chat | External research and broader contextual classification remain pending |
 
+| Guided artifact save | Separate exact result/target preview with approval, only source bytes saved | Multi-file validated integration and project builds remain pending |
+
 This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.

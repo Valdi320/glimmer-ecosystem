@@ -47,3 +47,6 @@ Candidate tests verify scripted model proposals, wrong output, repair, hidden in
 
 ## Español
 Un proceso de programación de un solo archivo con una guía concreta previamente habilitada y revisada por su huella. Primero pide al modelo una propuesta JSON. Por defecto sólo entrega un borrador, sin ejecutar nada. Si el usuario autoriza explícitamente el laboratorio y aporta entradas/salidas esperadas, compara el resultado real con esos casos del usuario; el modelo no puede inventarlos, verlos ni cambiarlos. Permite hasta dos correcciones acotadas según errores observados, nunca fuera del aislamiento. Python, C y Rust admiten pruebas si está disponible la herramienta explícita adecuada; C++ admite compilación y sólo puede probarse enlazado con g++ de sistema (no verificado aquí). Los demás lenguajes ofrecen borradores sin ejecución. Una compilación correcta no demuestra el comportamiento y aprobar casos no equivale a dominar el lenguaje. No modifica proyectos, no instala dependencias ni guarda historial.
+
+## Save the exact result
+See [GUIDED-SAVE.md](GUIDED-SAVE.md). Review and approve the exact generated source as a separate guarded file operation. The save command does not independently certify the supplied QA receipt.

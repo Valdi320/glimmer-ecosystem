@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc17
+# Portable edition scope — 0.1.0rc18
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -97,3 +97,8 @@ Independent integrated verification: 236/236 Python tests. Real DFlash2 contextu
 Independent operator preview and approval for one existing text file replacement or one absent filename. Full bounded diff, exact source and target identity, atomic replacement/no-replace create, explicit reversal only, no automatic model writes.
 
 Independent integrated verification: 270/270 Python tests, including actual isolated QA and guarded filesystem tests. Separate real CLI run created one synthetic file, refused duplicate creation, replaced reviewed bytes, then explicitly reversed the replacement to exact original bytes; mode 0600 preserved. No real user project or model write authority.
+
+## Guided result save
+Exact complete guided-code JSON and candidate hash validation, independent preview/approval for guarded create or replace, only source bytes written. Reported QA status is not independently authenticated or verified by save.
+
+Independent integrated verification: 286/286 Python tests. Separate end-to-end run used the previously verified real Glimmer C result, rejected an altered JSON approval, saved exact source to a fictional project, then separately recompiled and reexecuted the saved source against the original four independent cases, all passed. Save itself verifies content/approval, not QA authenticity.

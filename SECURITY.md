@@ -31,3 +31,5 @@ RC15 routing selects planning effort only, never permissions. The interactive mo
 RC16 contextual memory sends only explicit selected, previewed evidence to a trusted local API. Changed sources, session scope or approval stop disclosure. Pinned hashes identify bytes, not truth; historical text is untrusted.
 
 RC17 project patch grants no model permissions. Human approval binds exact bytes, scope and target identity. Replacement cannot guarantee atomic CAS against non-cooperating same-UID writers; creation uses Linux no-replace rename with no fallback. Inspect uncertain outcomes; never retry automatically.
+
+RC18 save binds the exact supplied result bytes, preview and file identity; it never grants automatic model write access, certifies QA from JSON, or executes generated source.
