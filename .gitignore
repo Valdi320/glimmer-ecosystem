@@ -12,3 +12,5 @@ constraints-tests
 sessions/
 
 goals.json
+
+capabilities.json

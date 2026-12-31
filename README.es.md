@@ -56,3 +56,6 @@ Consulta [GOALS.md](GOALS.md): cola duradera y transiciones explícitas, sin eje
 
 ## Arranque del modelo y conversación normal
 [RUNTIME.md](RUNTIME.md) explica cómo arrancar un motor local compatible con límites de recursos, y [CHAT.md](CHAT.md) cómo conversar y continuar tu propia sesión. No incluye modelos ni motores, sigue siendo una edición portable en desarrollo.
+
+## Permisos de proyectos
+Consulta [CAPABILITIES.md](CAPABILITIES.md). RC6 incorpora permisos explícitos para listar, leer y buscar texto dentro de una carpeta elegida. Sin concesiones automáticas, ejecución de órdenes del modelo ni cambios en el proyecto.

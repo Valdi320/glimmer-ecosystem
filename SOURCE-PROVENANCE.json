@@ -90,5 +90,24 @@
     "file": "glimmer_core/chat.py",
     "source_name": "new original integration code",
     "adaptation": "Connects the published local-only model client and explicit session store, preserving atomic conversation pair and rejecting conflicts. No autonomous tools or retrieval."
+  },
+  {
+    "file": "glimmer_core/project_capabilities.py",
+    "source_names": [
+      "capabilities.py",
+      "agent_readonly.py",
+      "skill_registry.py"
+    ],
+    "source_sha256": [
+      "bb1bb41b7bdfe80fe1e52c48f276354729099c8ea0db6ae026493166e0528775",
+      "b01c3ba16be5c40cff8a2492566fc67708db65d995cdf2c755265205ba25b406",
+      "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0"
+    ],
+    "adaptation": "Standalone adaptation of original directory scope/allowed-file/sensitive-name and literal search guards, read-only schemas and strict dispatch concepts, declarative owner authorization and hashed receipts. Reuses published secure_files, Store lock, JSON/schema validators and secret filter. Empty explicit registry with pinned root/scope identity, no original catalog, model loop, executable registry or project data. No third-party code or index."
+  },
+  {
+    "file": "glimmer_core/capability_cli.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Manual operator CLI; grants, revocation, schema listing, bounded fixed read-only operations."
   }
 ]

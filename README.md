@@ -65,3 +65,6 @@ See [GOALS.md](GOALS.md) for a manual durable goal state machine. No goal is exe
 
 ## Local model runtime and normal chat
 See [RUNTIME.md](RUNTIME.md) to start your own explicitly configured local server under resource guards, and [CHAT.md](CHAT.md) to converse and continue a selected local session. No model or engine is included. This is not the full private automation/authorization supervisor.
+
+## Explicit project permissions
+See [CAPABILITIES.md](CAPABILITIES.md). RC6 adds an empty owner-managed registry with scoped read-only list, read and literal search. No model-driven tool dispatch or project writes.

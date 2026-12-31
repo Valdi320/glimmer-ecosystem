@@ -9,3 +9,5 @@ The file primitives anchor operations to directory descriptors and reject symlin
 The planner's stable status means the configured model supplied two consecutive stable reviews, not that the plan is correct or has been implemented. Finite constraint results certify the given formalization and bounded solver result; they do not prove all real-world facts or all possible interpretations.
 
 The public edition does not ship private project action handlers, arbitrary tools, cross-application GPU orchestration, credential storage, or the full private supervisor and audit pipeline. Do not mix it with private data by copying a live installation.
+
+RC6 adds explicit read-only scoped project capabilities. The operator must choose and grant the scope. It cannot grant permissions to the model automatically. Never expose registry management to a model; source data may contain unrecognized secrets. See CAPABILITIES.md.
