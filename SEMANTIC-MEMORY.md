@@ -42,3 +42,37 @@ printf '%s' 'motorcycle range' | ./glimmer semantic-index search --store /absolu
 Search reconstructs each indexed excerpt from the current canonical session and checks its SHA and metadata before ranking. A changed source requires an explicit new cache. Appends outside the selected range can reuse that fixed range, but the result reports that the entire current session was not searched. For approved memory conversations, add `--semantic-index /absolute/private/lab/index.json --semantic-index-sha REVIEWED_INDEX_SHA` to both preview and ask. The index range is fixed; the preview/approval is still invalidated by a changed session. No existing index is overwritten.
 
 The E5 process now loads the model and tokenizer once per retrieval and keeps query embeddings independent of passage-batch padding. A 128-chunk synthetic test returned the same canonical source and score with live retrieval and the cached query; the cache does not certify the underlying statement.
+
+
+## Incremental index extension (RC77)
+
+If a selected session has new messages, extend a previously verified private
+cache into a **new** private JSON file instead of rebuilding every embedding.
+Use the same explicit store/session, E5 runtime artifacts and original index
+hash as for the existing query, and specify a larger end position:
+
+```sh
+glimmer semantic-index extend --store /YOUR/PRIVATE/sessions --session SESSION_ID \
+  --index /YOUR/PRIVATE/cache/old.json --expected-index-sha OLD_SHA256 \
+  --destination /YOUR/PRIVATE/cache/new.json --end NEW_END \
+  --python-root /YOUR/E5/PYTHON --packages /YOUR/E5/site-packages \
+  --model /YOUR/E5/model.onnx --tokenizer /YOUR/E5/tokenizer.json \
+  --confirm-local-embedding --confirm-create
+```
+
+The previous start/role cannot change. The existing limit of 96 messages and
+128 chunks per selected index is retained. The receipt contains the new index
+hash, reused chunks, newly selected chunks, re-embedded tail chunks and total
+actual embedded chunks. E5 int8 embeddings can depend on batch padding:
+adding a message to the last incomplete batch requires re-embedding that batch
+with the new rows. Completed batches are reused exactly; if no newly selected
+chunk matches the fixed role, no embedding call is necessary. A canonical
+source change, replaced cache, wrong scope, existing destination, changed
+runtime or session revision during extension is refused. No raw excerpt is
+written. The new cache uses the same format as before and works with normal
+search and approved multi-session context; use its new manifest SHA.
+Old caches remain unchanged and can still be searched for their earlier scope.
+
+En español: el índice nuevo reaprovecha los lotes completos anteriores y
+recalcula como máximo el último lote incompleto más los fragmentos nuevos.
+No borra ni modifica el índice antiguo y no explora otras conversaciones.

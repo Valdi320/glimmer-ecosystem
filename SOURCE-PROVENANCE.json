@@ -592,5 +592,11 @@
     "source_name": "native FIFO scheduler",
     "source_sha256": "85edc4550b5be4b741b32c22f6ee6157fc66ece0553ad4c99d2ff5f86ab22128",
     "adaptation": "Portable bounded shared runtime ticket queue inspired by monotonic tickets, PID identity, atomic locked state and conservative orphan handling. No private paths, engine reservation scripts, game special cases, arbitrary command runner or production scheduler controls."
+  },
+  {
+    "file": "glimmer_core/semantic_index.py",
+    "source_name": "memmap.py",
+    "source_sha256": "e9d13ce5fb3b02d9075361f8125d5efda64bdd47aa6201e7238ae410bccabafd",
+    "adaptation": "Port incremental append handling into explicitly authorized same-session vector cache extension; recompute partial quantized E5 batches for fresh-index equivalence, preserve previous cache and verify canonical metadata. No private global index or conversation data."
   }
 ]

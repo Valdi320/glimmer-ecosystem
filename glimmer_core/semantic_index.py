@@ -71,6 +71,59 @@ def read_index(index,expected):
         s.vec(row["vector"])
     return d
 
+def extend(store,*,session,index,expected_index_sha,destination,end,python_root,packages,model,tokenizer,
+           confirm_local_embedding=False,confirm_create=False,embed=passages):
+    """Reuse complete verified batches; rebuild the old partial tail with new rows."""
+    if confirm_local_embedding is not True or confirm_create is not True:
+        raise ValueError("Explicit local disclosure and private index creation required.")
+    sid=session_id(session);src=path_of(index);dst=path_of(destination)
+    if src==dst:raise ValueError("Choose a new index destination.")
+    data=read_index(index,expected_index_sha)
+    if data["session"]!=sid:raise ValueError("Index scope mismatch.")
+    start,old_end=data["range"];role=data["role"]
+    if type(start) is not int or type(old_end) is not int or type(end) is not int or not start<old_end<end or end-start>s.MAX_MESSAGES:
+        raise ValueError("Choose a larger explicit end within the original range limit.")
+    opts=(python_root,packages,model,tokenizer);emb=s.trusted_paths(*opts)
+    with secure_files.directory_fd(dst.parent) as fd:
+        private_parent(fd);identity=session_transfer.destination_identity(fd);secure_files.patch_require_absent(fd,dst.name)
+        with store.lock() as parent:
+            st=os.fstat(parent);r,raw=store.read_at(parent,sid);revision=digest(raw);store_id=[st.st_dev,st.st_ino]
+            old_rows,_=s.chunks(r,start,old_end,role);rows,span=s.chunks(r,start,end,role)
+        count=len(old_rows)
+        old_meta=[metadata(x) for x in old_rows]
+        if store_id!=data["store_identity"] or count!=len(data["rows"]) or old_meta!=[{k:v for k,v in x.items() if k!="vector"} for x in data["rows"]] or old_meta!=[metadata(x) for x in rows[:count]]:
+            raise ValueError("Old indexed canonical sources changed; rebuild explicitly.")
+        added=rows[count:]
+        # Quantized E5 varies with batch padding. Preserve only complete old
+        # batches when extending; recompute the last incomplete batch together
+        # with new rows so the layout is identical to a fresh index.
+        reused=count-count%s.BATCH if added else count
+        changed=rows[reused:]
+        vectors=embed(changed,emb) if changed else []
+        if len(vectors)!=len(changed):raise ValueError("Incomplete new vectors.")
+        records=list(data["rows"][:reused])+[metadata(row)|{"vector":encode(v)} for row,v in zip(changed,vectors)]
+        out={**data,"range":list(span),"built_revision_sha256":revision,"rows":records}
+        result=canonical(out)
+        if len(result)>MAX_INDEX:raise ValueError("Extended index exceeds bound.")
+        # Keep the canonical store lock through publication; never mutate the old cache.
+        with store.lock() as parent:
+            def verify():
+                with secure_files.directory_fd(dst.parent) as cur:
+                    private_parent(cur)
+                    if session_transfer.destination_identity(cur)!=identity:raise ValueError("Index parent changed.")
+                st=os.fstat(parent);_,current=store.read_at(parent,sid)
+                if [st.st_dev,st.st_ino]!=store_id or digest(current)!=revision or read_index(index,expected_index_sha)!=data or s.trusted_paths(*opts)!=emb:
+                    raise ValueError("Source, old index or embedding runtime changed during extension.")
+            verify()
+            gid=os.fstat(fd).st_gid if os.fstat(fd).st_mode&0o2000 else os.getegid()
+            secure_files.patch_create_at(fd,dst.name,result,gid,MAX_INDEX,verify)
+            check,st=secure_files.read_at(fd,dst.name,MAX_INDEX,private=True,with_stat=True)
+            if check!=result or st.st_nlink!=1:raise ValueError("Index extension not verified.")
+            verify()
+    return {"status":"private_index_extended","index":str(dst),"index_sha256":digest(result),"session":sid,
+            "range":list(span),"chunks":len(rows),"reused_chunks":reused,"newly_embedded_chunks":len(added),"reembedded_tail_chunks":count-reused,"embedded_chunks":len(changed),
+            "bytes":len(result),"raw_text_persisted":False,"derived_vectors_private":True,"previous_index_sha256":expected_index_sha}
+
 def search(store,query,*,session,index,expected_index_sha,python_root,packages,model,tokenizer,confirm_local_embedding=False,limit=5,min_score=.78,embed=query_vector):
     if confirm_local_embedding is not True:raise ValueError("Explicit local embedding disclosure required.")
     query=s.query_ok(query);sid=session_id(session)
@@ -95,18 +148,23 @@ def search(store,query,*,session,index,expected_index_sha,python_root,packages,m
     return {"session":sid,"range":span,"index_sha256":expected_index_sha,"chunks_considered":len(rows),"matching_messages":matching,"session_revision_sha256":revision,"role":role,"model_sha256":s.MODEL_SHA,"hits":hits,"current_message_count":total,"complete_session_scan":span==[0,total],"session_changed_since_build":revision!=data["built_revision_sha256"],"semantic_scores_are_evidence":False,"derived_vectors_private":True}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("action",choices=("build","search"))
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("action",choices=("build","search","extend"))
     for k in ("store","session","index","python-root","packages","model","tokenizer"):parser.add_argument("--"+k,required=True)
     parser.add_argument("--start",type=int,default=0);parser.add_argument("--end",type=int);parser.add_argument("--role",choices=("user","assistant"))
     parser.add_argument("--limit",type=int,default=5);parser.add_argument("--min-score",type=float,default=.78)
-    parser.add_argument("--expected-index-sha");parser.add_argument("--confirm-create",action="store_true");parser.add_argument("--confirm-local-embedding",action="store_true",required=True)
+    parser.add_argument("--destination");parser.add_argument("--expected-index-sha");parser.add_argument("--confirm-create",action="store_true");parser.add_argument("--confirm-local-embedding",action="store_true",required=True)
     a=parser.parse_args();opts={"session":a.session,"index":a.index,"python_root":a.python_root,"packages":a.packages,"model":a.model,"tokenizer":a.tokenizer,"confirm_local_embedding":a.confirm_local_embedding}
     try:
         if a.action=="build":
-            if a.expected_index_sha or a.limit!=5 or a.min_score!=.78:raise ValueError("Invalid build options.")
+            if a.expected_index_sha or a.destination or a.limit!=5 or a.min_score!=.78:raise ValueError("Invalid build options.")
             r=build(Store(a.store),confirm_create=a.confirm_create,start=a.start,end=a.end,role=a.role,**opts)
+        elif a.action=="extend":
+            if a.start!=0 or a.role is not None or a.end is None or not a.destination or a.limit!=5 or a.min_score!=.78:
+                raise ValueError("Extension inherits the existing start and role, and requires a new end and destination.")
+            r=extend(Store(a.store),expected_index_sha=a.expected_index_sha,destination=a.destination,end=a.end,
+                     confirm_create=a.confirm_create,**opts)
         else:
-            if a.confirm_create or a.start!=0 or a.end is not None or a.role is not None:raise ValueError("Index query uses its fixed scope.")
+            if a.confirm_create or a.destination or a.start!=0 or a.end is not None or a.role is not None:raise ValueError("Index query uses its fixed scope.")
             r=search(Store(a.store),sys.stdin.buffer.read(2049).decode("utf-8"),expected_index_sha=a.expected_index_sha,limit=a.limit,min_score=a.min_score,**opts)
         print(json.dumps(r,ensure_ascii=True));return 0
     except (ValueError,OSError,RuntimeError,TypeError,UnicodeError,KeyError,OverflowError,RecursionError,struct.error):

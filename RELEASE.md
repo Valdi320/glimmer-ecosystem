@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc76
+# Portable edition scope — 0.1.0rc77
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -379,3 +379,21 @@ preflight, port checks, and monitor remain in force. 14 new tests cover real
 process contention, cancellation and orphan/invalid-state controls; two actual
 CPU runtime launches using an inert mock engine also obtained tickets in order
 and returned the queue empty. This is not a real inference benchmark.
+
+
+## RC77 — append-only private semantic-index extension
+
+The explicit `semantic-index extend` command creates a new, hash-verified
+cache for a larger end position within the same bounded session range and
+role. The original file is never overwritten. The canonical old prefix,
+store identity, selected model/tokenizer, source cache hash and current
+revision are checked before and after extension; only the new rows and the
+last incomplete old E5 batch are embedded. Complete batches are reused exactly.
+Real E5 tests found that adding a row to a partial quantized batch changes
+its embeddings, so recomputing that tail preserves equivalence to a fresh
+index. With 80 old chunks and one added chunk, 80 were reused, one embedded;
+measured extension 1.299 s vs fresh build 1.563 s in one local test. A small
+partial-batch case was slower (1.256 vs 1.075 s), so these are not universal
+speed gains. Vectors and retrieval matched fresh builds within the specified
+test tolerance. No raw text, private histories or unselected sessions are
+persisted or sent. 13 new tests, including two real E5 trials.
