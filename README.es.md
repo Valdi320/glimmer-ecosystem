@@ -65,3 +65,6 @@ Consulta [QA.md](QA.md). RC7 comprueba archivos de código explícitos en un ent
 
 ## Conversación local con herramientas de lectura
 Consulta [TOOL-CHAT.md](TOOL-CHAT.md). El usuario autoriza el proyecto y operaciones, y el modelo puede consultar texto con límites y recibos verificables. No obtiene permisos de escritura ni de administración.
+
+## Guías de lenguajes y herramientas
+Consulta [LANGUAGES.md](LANGUAGES.md). 27 guías propias adaptadas, con referencias, ejercicios sintéticos y registro explícito. No instala compiladores ni supone que el modelo domine el lenguaje.

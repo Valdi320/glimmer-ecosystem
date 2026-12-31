@@ -1,0 +1,535 @@
+{
+  "format": 1,
+  "guides": [
+    {
+      "id": "bend2",
+      "name": "Bend 2",
+      "kind": "experimental-guide",
+      "reference_version": "2.0.41 historical",
+      "guide": "Do not confuse Bend 2 with older Bend syntax or runtime. Pin exact version, inspect official type/effect and execution semantics and use small pure programs. Test CPU output and rejected invalid types; only claim GPU or proof behavior after a separately authorized actual test.",
+      "exercise": "Implement a bounded integer transform and test exact results under the documented CPU backend. Compare against an independent reference.",
+      "sources": [
+        "https://raw.githubusercontent.com/bendlang/bend/main/README.md",
+        "https://raw.githubusercontent.com/bendlang/bend/main/AGENTS.md",
+        "https://raw.githubusercontent.com/bendlang/bend/main/guide/GUIDE.md"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Bend 2"
+        }
+      ]
+    },
+    {
+      "id": "blood",
+      "name": "Blood",
+      "kind": "experimental-guide",
+      "reference_version": "0.0.28",
+      "guide": "Use this preview for small deterministic utilities, not production migrations. Pin release and consult its official skill/language references; verify the exact version, do not infer syntax from Rust. The source guide distinguishes borrowed parameters, mut/move, optional values and explicit effects. Use the version-specific map/guide to verify APIs before coding. Design integer bounds, one authority for state and unique operation IDs. Validate before mutating; test zero, maximum integers, invalid data and repeat requests. Run frozen checks and seeded trials only in a separately authorized genuine sandbox, never real data, FFI, network or secrets. Requires/ensures are not universal proof; a finite-model verdict applies only to its model; sampled, bounded and unknown are not proved. Capabilities are not themselves a sandbox. Keep Rust reference and compare across independent cases, correction count and total time. Never claim mastery from a copied example. Correction verified for 0.0.28: run blood --frozen test --trials 8 --timeout 20 --engine native or --engine vm as separate trials. For seed ranges use BLOOD_TEST_TIMEOUT_MS=20000 blood --frozen test --seeds 0:32 --engine vm. Do not combine seeds with trials or the global timeout flag. A separate local experiment reported 3/3 tests in each trial engine, 32 seed cases and rejection of the mutant; this validates that narrow example, not model mastery. Do not copy Rust #[test] attributes; consult the actual Blood test example from the pinned official reference.",
+      "exercise": "Implement a resource-delivery ledger preserving stock and unique request IDs; tests for demand 0, insufficient, maximum u64, retry without double charge and a small mutant that must fail. Then compare a synthetic service with a reference implementation.",
+      "sources": [
+        "https://github.com/anomalyco/blood/blob/v0.0.28/README.md",
+        "https://github.com/anomalyco/blood/blob/v0.0.28/skills/blood/SKILL.md",
+        "https://github.com/anomalyco/blood/blob/v0.0.28/skills/blood/references/language.md",
+        "https://github.com/anomalyco/blood/blob/v0.0.28/.github/SECURITY.md",
+        "https://github.com/anomalyco/blood/blob/v0.0.28/pkg/verify/README.md",
+        "https://github.com/anomalyco/blood/releases/tag/v0.0.28",
+        "https://github.com/anomalyco/blood"
+      ],
+      "provenance": [
+        {
+          "source": "blood-maestria-0028.json",
+          "sha256": "671e38a96e53abd8341be8e72a6784aab531f1b0c028cd6daf311594a9448b7d",
+          "section": "manifest.guide"
+        },
+        {
+          "source": "blood-0028.json",
+          "sha256": "52642b4fae018b4cc68ab0b84179e22ce205a8c67a9585d8c1e76f84b83cee88",
+          "section": "manifest.guide"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "kind": "installed-guide",
+      "reference_version": "GCC 16.2.1 historical",
+      "guide": "Use the appropriate standard and explicit ownership/lifetime rules; verify array bounds, allocation failures and integer conversion. Enable strict compiler warnings and where supported instrument tests for memory and undefined behavior. A warning-free compile is not proof of memory safety. Reproduce in a minimal isolated source file; compile and run tests only in the approved laboratory.",
+      "exercise": "Implement a bounded array sum with invalid length, empty input and overflow tests. Check negative cases before accepting the result.",
+      "sources": [
+        "https://gcc.gnu.org/onlinedocs/"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "C y C++"
+        }
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "kind": "installed-guide",
+      "reference_version": "GCC 16.2.1 historical",
+      "guide": "Keep ownership explicit; prefer RAII, standard containers and value semantics. Separate logic from rendering and external libraries. Validate indexing and conversions. Use compiler warnings, unit tests and sanitizer runs where available; no reliance on a successful build alone. Match the actual project standard and ABI before integrating.",
+      "exercise": "Implement a queue of owned values; test empty queue, move operations, repeated dequeue and full capacity. Test the same cases independently from the application.",
+      "sources": [
+        "https://gcc.gnu.org/onlinedocs/"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "C y C++"
+        }
+      ]
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "kind": "installed-guide",
+      "reference_version": ".NET 10/11 historical",
+      "guide": "Use explicit namespaces and types; distinguish nullable references, exceptions, cancellation and asynchronous completion. Pin the SDK and references to the actual project; isolated single-file compilation does not validate project NuGet dependencies or integration. Test actual outputs and failure paths before declaring success. Never install packages automatically.",
+      "exercise": "Implement a bounded command queue with cancellation and duplicate request IDs. Verify exact state after failure and after retry.",
+      "sources": [
+        "https://learn.microsoft.com/dotnet/csharp/"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "C#"
+        }
+      ]
+    },
+    {
+      "id": "exo2",
+      "name": "Exo 2",
+      "kind": "reference-only",
+      "reference_version": "version-specific",
+      "guide": "Treat Exo as a kernel scheduling and generation tool, not a general application replacement. Pin upstream version and compiler; first prove exact equivalence with a simple reference kernel. Measure end-to-end benefit against existing code rather than trusting generated code or microbenchmarks alone.",
+      "exercise": "Compare a small matrix or vector transform to an independent reference for boundary sizes; benchmark only after output equality.",
+      "sources": [
+        "https://raw.githubusercontent.com/exo-lang/exo/main/README.md"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Exo 2"
+        }
+      ]
+    },
+    {
+      "id": "flix",
+      "name": "Flix",
+      "kind": "experimental-guide",
+      "reference_version": "0.82.3 historical",
+      "guide": "Keep pure code distinct from IO and check type/effect annotations. Use the actual installed JVM/toolchain and official syntax reference. For self-contained examples, test both successful computation and rejected type errors. A compiled program is not a formal proof.",
+      "exercise": "Model a small relationship query using deterministic facts and test expected relations, no-result cases and effect boundaries.",
+      "sources": [
+        "https://flix.dev/get-started/",
+        "https://doc.flix.dev/for-llms.html",
+        "https://doc.flix.dev/introduction/",
+        "https://doc.flix.dev/build-and-packages.html"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Flix"
+        }
+      ]
+    },
+    {
+      "id": "gleam",
+      "name": "Gleam",
+      "kind": "experimental-guide",
+      "reference_version": "1.19.2 historical",
+      "guide": "Pin the installed Gleam release and intended target. A small self-contained module can exercise the JavaScript or BEAM target; each needs its matching runtime. Keep external Hex packages explicitly prepared and offline during verification. Test actual results and compiler diagnostics separately.",
+      "exercise": "Implement a pure Result-like transformation with positive and invalid input cases, checking outputs on the selected target.",
+      "sources": [
+        "https://gleam.run/install/linux/gleam/github/",
+        "https://gleam.run/documentation/compatibility-reference/",
+        "https://github.com/gleam-lang/gleam/releases/tag/v1.19.2"
+      ],
+      "provenance": [
+        {
+          "source": "gleam-js.json",
+          "sha256": "f49a23691909908670a933a66a2842b738828d04f1f1d80292d907cf8dfafa71",
+          "section": "manifest.guide"
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "kind": "installed-guide",
+      "reference_version": "1.27.5 historical",
+      "guide": "Use explicit errors and cancellation, bounded goroutines and channels with clear ownership. Prefer the standard library for small tools. Pin Go version and dependencies; disable network fetching in the isolated lab. Test concurrent behavior and failure paths, not just the successful run. Use race analysis when the actual toolchain supports it.",
+      "exercise": "Build a worker queue with deterministic test inputs; verify cancellation, duplicate IDs and bounded shutdown without leaking goroutines.",
+      "sources": [
+        "https://go.dev/doc/",
+        "https://go.dev/doc/tutorial/getting-started"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Go"
+        }
+      ]
+    },
+    {
+      "id": "idris2",
+      "name": "Idris 2",
+      "kind": "experimental-guide",
+      "reference_version": "0.8.0 historical",
+      "guide": "Use dependent types to represent invariants and require totality where appropriate. Avoid proof bypasses such as unchecked postulates or believe_me when claiming a proof. Pin the Idris and backend versions, check totality and evaluate relevant tests independently.",
+      "exercise": "Encode a bounded vector or finite index and demonstrate that invalid indices are rejected by the type checker. Explain the exact contract rather than claiming universal safety.",
+      "sources": [
+        "https://idris2.readthedocs.io/en/latest/tutorial/",
+        "https://idris2.readthedocs.io/en/latest/tutorial/starting.html",
+        "https://raw.githubusercontent.com/idris-lang/Idris2/main/README.md",
+        "https://raw.githubusercontent.com/idris-lang/Idris2/main/INSTALL.md"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Idris 2"
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "kind": "installed-guide",
+      "reference_version": "Node 20 historical",
+      "guide": "Use explicit module/runtime versions, bounded input validation, clear error paths and deterministic tests. Avoid implicit coercion at data boundaries and do not assume syntax validation establishes runtime correctness. Separate UI claims from actual interaction tests. No network or dependency installation without separate operator action.",
+      "exercise": "Build a pure state transition function that rejects invalid actions and duplicate IDs; compare the exact object before and after each test.",
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+        "https://nodejs.org/docs/latest/api/"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "TypeScript y JavaScript"
+        }
+      ]
+    },
+    {
+      "id": "jq",
+      "name": "jq (JSON query language)",
+      "kind": "installed-guide",
+      "reference_version": "1.8.2 historical",
+      "guide": "Use jq to inspect and transform bounded synthetic JSON, with explicit structure/field validation. Distinguish missing fields, null and wrong types. Never overwrite an original file merely to normalize output; verify semantic preservation and compare the result.",
+      "exercise": "Transform a tiny synthetic JSON structure, test missing fields and verify stable key ordering without modifying the input.",
+      "sources": [
+        "https://jqlang.org/manual/"
+      ],
+      "provenance": [
+        {
+          "source": "jq-json.json",
+          "sha256": "d17146175cd88376163a6b97b9cf50a812dc695e41aaad883031107eb396b3b5",
+          "section": "manifest.guide"
+        }
+      ]
+    },
+    {
+      "id": "koka",
+      "name": "Koka",
+      "kind": "experimental-guide",
+      "reference_version": "3.2.9 historical",
+      "guide": "Use algebraic effects to state and handle effects explicitly; consult matching syntax and backend guidance. Keep pure core independent of effects, test handler behavior and errors. A backend compile or sample execution is not mathematical verification.",
+      "exercise": "Model a pure decision plus an effect handler with a synthetic input; test normal, absent and invalid values, avoiding real environmental IO.",
+      "sources": [
+        "https://koka-lang.github.io/koka/doc/book.html",
+        "https://koka-lang.github.io/koka/doc/manual.html",
+        "https://github.com/koka-lang/koka"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Koka"
+        }
+      ]
+    },
+    {
+      "id": "lean4",
+      "name": "Lean 4",
+      "kind": "experimental-guide",
+      "reference_version": "4.37.1 historical",
+      "guide": "State the theorem and assumptions precisely, pin the Lean and Lake versions, and check the actual proof. Placeholders such as sorry and artificially added axioms must be reported; compilation alone cannot establish that the intended theorem is meaningful. Review independent counterexamples and exact theorem statement.",
+      "exercise": "Prove a small arithmetic identity using the official tutorial and then strengthen the claim; show why a false statement fails. No proof tool shipped.",
+      "sources": [
+        "https://lean-lang.org/theorem_proving_in_lean4/Introduction/",
+        "https://lean-lang.org/theorem_proving_in_lean4/Interacting-with-Lean/",
+        "https://lean-lang.org/doc/reference/latest/",
+        "https://raw.githubusercontent.com/leanprover/lean4/master/doc/contributions.md",
+        "https://raw.githubusercontent.com/leanprover/lean4/master/README.md"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Lean 4"
+        }
+      ]
+    },
+    {
+      "id": "lobster",
+      "name": "Lobster",
+      "kind": "reference-only",
+      "reference_version": "version-specific",
+      "guide": "Use official language/runtime instructions for a tiny isolated prototype. Check version-specific graphics/library requirements before adoption. Keep tests and data independent of runtime, and do not replace stable production language without measured benefit.",
+      "exercise": "Define a tiny deterministic simulation with two resources and test update order; evaluate rendering separately.",
+      "sources": [
+        "https://aardappel.github.io/lobster/README_FIRST.html"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Lobster"
+        }
+      ]
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "kind": "experimental-guide",
+      "reference_version": "5.4.7 historical",
+      "guide": "Use the matching Lua reference and keep embedded host APIs minimal. Validate untrusted input and use deterministic pure functions where possible. If embedding, independently restrict IO and execution resources; a language-level rule is not an OS sandbox.",
+      "exercise": "Implement and test a bounded table update with missing keys, repeated IDs and invalid values.",
+      "sources": [
+        "https://www.lua.org/ftp/",
+        "https://github.com/lua/lua"
+      ],
+      "provenance": [
+        {
+          "source": "lua.json",
+          "sha256": "5fdf23f50df198051de65226e7ce8b5777802e49a52bc65eae02d4cb3f3a0a72",
+          "section": "manifest.guide"
+        }
+      ]
+    },
+    {
+      "id": "odin",
+      "name": "Odin",
+      "kind": "experimental-guide",
+      "reference_version": "historical dev-2026-12",
+      "guide": "Use pinned compiler release and official module syntax. Keep examples self-contained and verify every external dependency separately. Explicitly decide allocation and lifetime policy; exercise errors and bounds, not just success.",
+      "exercise": "Implement a small finite resource update, then test invalid indices, allocation/error handling and conservation.",
+      "sources": [
+        "https://odin-lang.org/docs/install/",
+        "https://odin-lang.org/docs/overview/",
+        "https://github.com/odin-lang/Odin/releases/tag/dev-2026-12"
+      ],
+      "provenance": [
+        {
+          "source": "odin.json",
+          "sha256": "74054579f9badf9f60cc7342ab9dd63eca7ea2efa816e0ffa0ce8336760b4c60",
+          "section": "manifest.guide"
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "kind": "installed-guide",
+      "reference_version": "system interpreter historical",
+      "guide": "Prefer small pure functions, explicit data validation and bounded input. Use syntax compilation, unit tests and independent assertions. Run supplied code in the isolated laboratory; never grant real HOME, network or GPU just to make a test pass. Type hints aid clarity but are not runtime validation.",
+      "exercise": "Implement a text-to-number parser with empty, malformed, huge and valid input cases; verify deterministic output and failure without modifying external files.",
+      "sources": [
+        "https://docs.python.org/3/tutorial/"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Python"
+        }
+      ]
+    },
+    {
+      "id": "rattle",
+      "name": "Rattle",
+      "kind": "experimental-guide",
+      "reference_version": "upstream 3237c1496 historical",
+      "guide": "Treat the historical Rattle guide as experimental and version-specific. Preserve a mature reference implementation; use a small pure core for invariants, not a large migration. The installed guide distinguishes a Rust dialect and native contracts: consult its exact upstream guide before writing syntax. State preconditions and postconditions precisely, test invalid callers separately, compare outputs with the Rust reference across borders and random sequences. Compilation/execution under --unproved is not an AnTT proof. Never use axioms to erase unmet obligations or claim proof from exit code. For formal verification require the actual matching upstream prover and explicit verifiable result; record failures and unproved cases. If toolchain or sandbox fails, report blocked instead of weakening controls. No upstream compiler, standard library or unofficial binary is included.",
+      "exercise": "Specify a checked subtraction contract with explicit available/cost preconditions and exact conservation postcondition. Show a mutant that fails tests, and only claim proof if the matching formal toolchain actually validates it.",
+      "sources": [
+        "https://github.com/anthropics/rattle",
+        "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
+        "https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md",
+        "https://github.com/anthropics/rattle/issues/13"
+      ],
+      "provenance": [
+        {
+          "source": "rattle.json",
+          "sha256": "5551af1cc0f6eeba115f5714c5cdd2a281dc8be611aee3682594960668f2e3c0",
+          "section": "manifest.guide"
+        }
+      ]
+    },
+    {
+      "id": "rattle-guard",
+      "name": "Rattle Guard (contract audit companion)",
+      "kind": "experimental-guide",
+      "reference_version": "0.11.0 historical",
+      "guide": "A static contract auditor complements rather than replaces formal proof. A precisely verified program may still implement the wrong specification. First draft a human requirement and concrete positive/negative tests, then inspect contract findings, counterexamples and skipped/unparsed cases. Weak contracts accepting wrong answers must be strengthened without excluding valid inputs. Check build configuration for omitted proofs. A high score, zero findings, finite examples or successful exit is not formal verification. Re-run the actual proof independently and check the production implementation uses the proved body; report unverified clauses. Use only separately installed authorized tools, not automatic hooks or mutation.",
+      "exercise": "For a balance operation, compare a weak inequality postcondition against exact subtraction. Verify that an incorrect constant output can satisfy the weak contract but not the exact one; preserve proof/counterexample evidence.",
+      "sources": [
+        "https://github.com/Krshs90/rattle-guard",
+        "https://github.com/anthropics/rattle"
+      ],
+      "provenance": [
+        {
+          "source": "rattle-guard.json",
+          "sha256": "49f6b40680da102ad9e3ea7ac5e79e505b03f9e0340742b2ce2b12161c7b51cd",
+          "section": "manifest.guide"
+        }
+      ]
+    },
+    {
+      "id": "rhai",
+      "name": "Rhai",
+      "kind": "reference-only",
+      "reference_version": "version-specific",
+      "guide": "Use a minimal explicitly exposed host API and operation limits for embedded scripting. Do not expose shell, filesystem or secrets by default. Keep simple data rules in data formats if sufficient; only adopt scripting when it removes real maintenance burden.",
+      "exercise": "Design a pure rules evaluator whose host offers no IO. Test false predicates, malformed input and a bounded execution budget.",
+      "sources": [
+        "https://rhai.rs/book/"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Rhai"
+        }
+      ]
+    },
+    {
+      "id": "roc",
+      "name": "Roc",
+      "kind": "experimental-guide",
+      "reference_version": "historical nightly",
+      "guide": "Treat syntax, platform interfaces and compiler behavior as version-specific. Prefer pure functions and separate platform effects. Consult the matching reference before writing examples; compile and test a minimal module using the matching toolchain. Do not promise production stability from a preview.",
+      "exercise": "Implement a pure arithmetic transform with edge cases; compare exact outputs independently and record compiler version.",
+      "sources": [
+        "https://roc-lang.org/tutorial/",
+        "https://roc-lang.org/docs/main/langref/modules/",
+        "https://roc-lang.org/docs/stable/langref/statements/",
+        "https://raw.githubusercontent.com/roc-lang/roc/main/README.md"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Roc"
+        }
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "kind": "installed-guide",
+      "reference_version": "1.99.1",
+      "guide": "Define invariants and test them before implementation. Prefer explicit ownership, borrowing and Result for recoverable errors; use checked arithmetic for bounded counters, not panic as input validation. Consult the matching Rust reference when APIs or lifetimes are uncertain. Keep a minimal reproducer; run compilation and positive/negative tests in a disposable copy. Measure actual performance before introducing concurrency or unsafe code. For a single source file this public ecosystem offers QA compile mode; Cargo project integration is separate.",
+      "exercise": "Implement a finite stock ledger with checked add/subtract, insufficient stock and duplicate IDs. Test zero, maximum integers, overflow, and exact conservation. Compare against an independent simple reference.",
+      "sources": [
+        "https://doc.rust-lang.org/book/",
+        "https://doc.rust-lang.org/reference/"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Rust"
+        }
+      ]
+    },
+    {
+      "id": "sql-sqlite",
+      "name": "SQL / SQLite",
+      "kind": "installed-guide",
+      "reference_version": "SQLite historical",
+      "guide": "Use transactions and parameter binding, precise constraints and validated rows. Work with an in-memory synthetic database or explicit coherent snapshot; never assume a database main file alone is current when WAL exists. A SELECT result does not verify global integrity. No external database is distributed or accessed by this guide.",
+      "exercise": "Create a tiny synthetic ledger schema with unique operation IDs and constraints. Test rollback, repeated requests and conservation using transactions.",
+      "sources": [
+        "https://sqlite.org/lang.html",
+        "https://sqlite.org/wal.html"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "SQL SQLite"
+        }
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "kind": "installed-guide",
+      "reference_version": "7.1.2 historical",
+      "guide": "Prefer strict typing at API and data boundaries; validate untrusted JSON at runtime rather than assuming static types guarantee validity. Compile with no emit on errors where supported, then run explicit tests. Match runtime and module configuration. Verify actual interaction separately from compilation. Pin dependencies without automatic downloads.",
+      "exercise": "Parse a small JSON order object into a discriminated result; reject missing/extra fields, wrong types and numeric overflow; run positive and negative cases.",
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+        "https://nodejs.org/docs/latest/api/"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "TypeScript y JavaScript"
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "name": "Verse",
+      "kind": "reference-only",
+      "reference_version": "UEFN version-specific",
+      "guide": "Use official Epic UEFN references for the chosen version. Distinguish effects, failure contexts and structured concurrency; Verse is not a general Unreal C++ replacement. Validate within the actual authorized editor/session rather than claiming an offline compiler result.",
+      "exercise": "Design a small device-state transition and specify failure cases. Only claim runtime support after testing in the appropriate official environment.",
+      "sources": [
+        "https://dev.epicgames.com/documentation/fortnite/verse",
+        "https://dev.epicgames.com/documentation/en-us/fortnite/verse-language-get-started-in-unreal-editor-for-fortnite"
+      ],
+      "provenance": [
+        {
+          "source": "catalog.tsv",
+          "sha256": "605c46c4570c769b68da59222b190b05efc947878a1c91940cdfe3aa2b91dab4",
+          "section": "Verse"
+        }
+      ]
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "kind": "experimental-guide",
+      "reference_version": "0.17.1 historical",
+      "guide": "Use the language reference for the exact installed version; Zig changes across releases. Keep allocation/ownership explicit, validate bounds and error unions, and use self-contained source tests. Do not infer correct runtime behavior from compilation alone.",
+      "exercise": "Implement a bounded byte operation with empty, invalid and maximum-size cases. Compare output to an independent reference.",
+      "sources": [
+        "https://ziglang.org/download/",
+        "https://ziglang.org/documentation/0.17.1/"
+      ],
+      "provenance": [
+        {
+          "source": "zig.json",
+          "sha256": "dbe72d7cce8489566d4337003e493dc692fe0126bd17b2dce5dcddf34c92a582",
+          "section": "manifest.guide"
+        }
+      ]
+    }
+  ]
+}

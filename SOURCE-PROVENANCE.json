@@ -131,5 +131,20 @@
     "file": "glimmer_core/project_capabilities.py",
     "source_name": "public RC7 project_capabilities.py",
     "adaptation": "Backward-compatible optional expected_grant argument on Registry.invoke, checked under the existing lock before dispatch to prevent a revoke-and-regrant scope switch."
+  },
+  {
+    "file": "glimmer_core/language_guides.json",
+    "source_name": "original installed catalog.tsv and language guide manifests",
+    "adaptation": "27 original neutral summaries and exercise adaptations with individual source filenames, SHA-256 and source sections inside bundle. Verified installed adoption receipt hashes before extracting relevant guide concepts; historical source version labels retained, private projects/paths/runtime registrations/third-party documentation and binaries removed. Blood corrected recipe from separate local empirical experiment. External sources are links only; no upstream code or docs relicensed."
+  },
+  {
+    "file": "glimmer_core/languages.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Bounded fixed guide data validation, private explicit opt-in registry using published Store lock and secure file primitives, exact selection and digest change detection; no execution or model context injection."
+  },
+  {
+    "file": "glimmer_core/language_cli.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Public catalog and explicit enable/disable/show/status CLI."
   }
 ]

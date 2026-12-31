@@ -19,4 +19,6 @@
 | Normal conversational assistant | Local text conversation with explicit session store and selected context | Automatic context compaction, authorized tools and goal integration remain pending |
 | Web research, images, assets, external services | Installation-specific tools and external packages, not included | Document optional integrations only; no secrets, service state or third-party assets |
 
+| Language guidance | 27 original adapted language and companion tool guides, explicit opt-in registry | Integration into model prompts and verified runtime adapters remain pending |
+
 This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.

@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc8
+# Portable edition scope — 0.1.0rc9
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -52,3 +52,8 @@ Independent integrated verification: 105 Python tests passed with real namespace
 See TOOL-CHAT.md. Explicit grant, per-request operations and local disclosure confirmation, bounded one-at-a-time calls, verified observation receipts and no implicit storage.
 
 Independent integrated verification: 122/122 Python tests including real sandbox QA. In a separate actual local DFlash2 conversation the host executed exactly one authorized read, returned the exact fictional code and time, retained a verified observation receipt, rejected access after revocation, removed its temporary key and closed the endpoint. No broader tool calling compatibility is claimed.
+
+## Language guides
+See LANGUAGES.md. 27 original adapted guides and companion tool references, distinct historical labels, source provenance, explicit digest-pinned private registry and no automatic execution. Confirm model capability with real tasks; do not infer mastery from guide availability.
+
+Independent integrated verification: 134/134 Python tests including real sandbox QA. Catalog: 27 guides, 10 based on installed guides, 13 experimental and 4 reference-only. The Blood recipe correction was separately tested on a finite exercise. No claim that the model has mastered every language.

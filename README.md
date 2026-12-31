@@ -74,3 +74,6 @@ See [QA.md](QA.md). RC7 adds explicit single-file compilation and test cases in 
 
 ## Local model conversation with scoped tools
 See [TOOL-CHAT.md](TOOL-CHAT.md). Explicit local disclosure, bounded read-only actions, verified observation receipts. No shell, writes or automatic session history.
+
+## Portable language learning guides
+See [LANGUAGES.md](LANGUAGES.md). 27 original adapted guides and references, explicit local registry, source provenance and synthetic exercises. No compilers included or automatic mastery claim.
