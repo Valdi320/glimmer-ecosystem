@@ -1,0 +1,52 @@
+{
+  "models": [
+    {
+      "reading": "Cantidades",
+      "variables": [
+        {
+          "id": "x",
+          "min": 0,
+          "max": 10,
+          "label": "otra"
+        },
+        {
+          "id": "y",
+          "min": 0,
+          "max": 10,
+          "label": "conocida"
+        }
+      ],
+      "constraints": [
+        {
+          "expr": [
+            "eq",
+            [
+              "add",
+              "x",
+              "y"
+            ],
+            10
+          ],
+          "kind": "given",
+          "evidence": "Dos cantidades suman 10",
+          "why": "suma"
+        },
+        {
+          "expr": [
+            "eq",
+            "y",
+            4
+          ],
+          "kind": "given",
+          "evidence": "Una vale 4",
+          "why": "cantidad conocida"
+        }
+      ],
+      "targets": [
+        "x"
+      ],
+      "template": "La otra vale {x}."
+    }
+  ],
+  "unsupported": ""
+}

@@ -1,0 +1,55 @@
+# Glimmer Core — portable candidate
+
+**Independent, local-first assistant design and verification toolkit.** This is a deliberately reduced edition of our private Glimmer ecosystem, not a model or a copy of the complete personal installation. It includes actual reusable logic from the planner, routing and validators, with a new read-only CLI for use with a locally running model. It does not include Goose or Loop.
+
+## What works in this edition
+
+- `route`: pure effort classification, context recommendation (when you supply measured token counts), and detection of explicit local-only/no-tool requests.
+- `plan`: asks your local model for a structured design and refutes it iteratively using separate review calls to the same configured model (not an independent second model). It validates each revision, preserves the last valid candidate, detects repetition, requires two stable reviews, and stops on bounded review/call counts and a time budget checked between calls (socket timeout during calls). Stable design is **not** proof that a future implementation works. This port cannot execute plans and does not run tools/web searches.
+- `check`: validates explicitly supplied finite logical constraints against the original bounded Rust constraint solver and checks witness validity independently in Python. Its outcome is conditional on the formalization; it is not a guarantee of correct interpretation of natural language.
+- Library modules: low-level, directory-FD-anchored file operations; model packet and JSON argument validators; pure text helpers; tool-group selection. The selector only recommends schema names. This release intentionally does not implement the private tool registry or execute arbitrary shell commands.
+
+## Requirements
+
+Linux with Python 3.11+ (standard library only). For `check` and the solver tests, Rust stable with Rust 2024 edition and a system linker. No package download is required for offline route/validation tests.
+
+For `plan`, **start your own local OpenAI-compatible inference server first**, configured to listen only on loopback and with your own legally obtained model. This toolkit does not download model weights, manage GPU allocations, or launch DFlash/llama.cpp/NInfer. The server must implement `POST /v1/chat/completions`, non-streaming text responses. Model-specific reasoning settings are off unless explicitly enabled. Endpoint must be explicit HTTP loopback, with no redirects or proxy.
+
+## Quick start (from the repository root)
+
+```sh
+python3 -m glimmer_core.cli --help
+python3 -m glimmer_core.cli route 'Analiza la concurrencia a fondo, sin internet' --tokens 800
+python3 -m glimmer_core.cli plan --endpoint http://127.0.0.1:8080 --model YOUR_LOCAL_MODEL 'Diseña un plan verificable de inventario para una aplicación pequeña'
+```
+
+For protected local servers pass an environment variable name via `--auth-env LOCAL_MODEL_KEY`; set that variable yourself. Never place keys in a repo. The endpoint remains local; no automatic discovery. A model may still have its own external connections: use a genuinely local server.
+
+Optional `--output PLAN.json` creates a new file only (refuses existing files). Output `stable_design` means the model gave two successive stable reviews; output `incomplete_design` retains any valid latest candidate and returns exit code 3. The tool never executes the plan. To adjust bounded budgets see `plan --help`.
+
+### Verify a finite formalization locally
+
+```sh
+rustc --edition=2024 -F unsafe-code -O rust/main.rs -o constraints-solver
+python3 -m glimmer_core.cli check --solver ./constraints-solver --problem 'Dos cantidades suman 10. Una vale 4. ¿Cuánto vale la otra?' < examples/constraints.json
+```
+
+Expected finite-model result: 6. The solver is bounded and may report unknown. Only pass trusted executables to `--solver`.
+
+## Tests
+
+```sh
+python3 -m unittest discover -s tests -v
+rustc --edition=2024 -F unsafe-code --test rust/main.rs -o constraints-tests
+./constraints-tests
+```
+
+The Python suite uses only harmless synthetic fixtures, temporary directories and a local mock API. It does not use a commercial API or real model. No claim is made about model quality on other hardware.
+
+## Deliberately excluded
+
+Private deployment, personal conversations and memories, project catalogs and graphs, project-specific integrations, model files, engine binaries, adapters tied to one machine, secrets/configuration/history, other software, media, installer, GPU/resource supervisor, and sealed internal auditor. The full autonomous workflow, DFlash inference and the operator's complete tool ecosystem are **not included**. This candidate is not a replacement for the private assistant. Do not copy private installations into this repository.
+
+## License and name
+
+MIT for original project code, as selected by the owner; see LICENSE. No model or third-party dependency is redistributed. This independent toolkit does not claim affiliation with model vendors. See SOURCE-PROVENANCE.json for source fingerprints and exact portability adaptations; RELEASE.md explains the included and excluded functionality. [Resumen en español](README.es.md).

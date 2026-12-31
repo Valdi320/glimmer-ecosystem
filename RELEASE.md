@@ -1,0 +1,27 @@
+# Portable edition scope — 0.1.0rc1
+
+This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
+
+| Component | Available in this release | Original module |
+|---|---|---|
+| Adaptive effort and context routing | CLI route and Python library | router |
+| Request restriction classifiers | Library; CLI exposes no-tool/no-web flags | router |
+| Plan schema, refutation, revision, repetition detection | CLI plan with an explicitly configured local server; design only | planner excerpts |
+| Text normalization and per-question pure analysis cache | Python library; no persistent session data | session text excerpts |
+| Tool-name grouping/selection | Python library; no tool dispatch or private registry | skills router |
+| Local model validation and bounded JSON/tool argument validation | Python library and local API adapter | model profiles excerpt |
+| Directory descriptor anchored file primitives | Python library; explicit caller-authorized paths | secure files |
+| Finite constraint formalization and witness/consistency checks | CLI check and Python library | logic verify |
+| Exact bounded Rust solver | Standalone build, no external crates | constraints |
+
+The new CLI and tests are written for this port. In the source inventory, the selected installed source modules matched the corresponding source of the installed release byte for byte before portability edits. SOURCE-PROVENANCE.json lists source fingerprints and adaptations (without personal paths or repository history).
+
+## Withheld intentionally
+
+Model weights and binaries, private launcher and machine resource controls, personal catalogs, Graphify and session stores/history, action handlers for local projects, environment-specific or secret-bearing configuration, scripts that mutate live systems, other projects and third-party bundled data/tools. No Goose, Loop, third-party model files or vendored dependencies. Future additions require portability, provenance and safety review instead of copying a live installation.
+
+## Validation
+
+The documented commands exercise the extracted Python self-tests, synthetic negative/security tests, a loopback mock for plan refutation, the Rust solver's own tests, and an independent explicit finite-model CLI example. They require no real model or internet. The tests verify this portable interface, not the entire private ecosystem and not real-model performance or accuracy.
+
+Verified candidate results: 12 Python unittest cases passed (including the original routing and logical-verification self-tests), 11 Rust tests passed, the explicit constraint CLI returned 6, and the CLI help/version/route commands passed. The loopback mock specifically rejected redirects and unexpected tool requests. Source-only release; no test binaries or logs are included.

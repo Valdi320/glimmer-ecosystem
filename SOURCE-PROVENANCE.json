@@ -1,0 +1,50 @@
+[
+  {
+    "file": "glimmer_core/session_text.py",
+    "source_name": "sesiones.py",
+    "source_sha256": "962ae7ededa7c987cec520e7f61f9a17a3d1ffc42e65d1dc5e89f035338c3a2f",
+    "adaptation": "Extracted only pure active-question helpers; no transcript or disk state."
+  },
+  {
+    "file": "glimmer_core/router.py",
+    "source_name": "router.py",
+    "source_sha256": "82d1965d854d821808e0850043280721f3a357b6b325107ca4ef3873c903a558",
+    "adaptation": "Changed import to isolated pure text helpers; no behavior change."
+  },
+  {
+    "file": "glimmer_core/skills_router.py",
+    "source_name": "skills_router.py",
+    "source_sha256": "59a94ec49e8b8e5282ba31f7a3fefac1773018752e3389eb7eaa1d867d97041f",
+    "adaptation": "Only a routing/schema selector; does not execute tools. Private project-specific status identifier replaced with system_status (selector does not dispatch any tool)."
+  },
+  {
+    "file": "glimmer_core/secure_files.py",
+    "source_name": "secure_files.py",
+    "source_sha256": "23e92ca9440981b76e80453f041772b659a000f48a047e9665f1ea0994215fcf",
+    "adaptation": "No source changes; low-level FD anchored file primitives, explicit caller paths."
+  },
+  {
+    "file": "glimmer_core/model_profiles.py",
+    "source_name": "model_profiles.py",
+    "source_sha256": "0b21b73dc9821ac6924f368556d44568b9e11ff82d30aa636496ffb3a1f7ee5b",
+    "adaptation": "Removed site-specific default model registrations and disk registry/load/register/plug. Profile and packet validators preserved."
+  },
+  {
+    "file": "glimmer_core/logic_verify.py",
+    "source_name": "logic_verify.py",
+    "source_sha256": "f552aea36c2be5a05df2c5a00d75b43d22fbce21e5dc755a1e5ae96d9f63118f",
+    "adaptation": "Package-relative pure normalizer; explicit solver path required rather than installed private auditor."
+  },
+  {
+    "file": "rust/constraints.rs",
+    "source_name": "constraints.rs",
+    "source_sha256": "7343f88685f682f6d442ad87ee5099c0b21490b36a323cc36b442e58989f1cfc",
+    "adaptation": "Original finite constraint solver; no supervisor, gates, trusted source seals or environment state."
+  },
+  {
+    "file": "glimmer_core/planner.py",
+    "source_name": "glimmer-launcher.py",
+    "source_sha256": "e7962f6213e6a16b1d3151e4ef062bcebc73517e0d8e7c74a46eb4d2d070cb78",
+    "adaptation": "Extracted pure plan validators, refinement and depth helpers; anonymized user label; explicitly no tools. No launcher, autonomous execution, action approvals or project state. Plan JSON uses the existing duplicate-key/nesting/non-finite-number validator."
+  }
+]
