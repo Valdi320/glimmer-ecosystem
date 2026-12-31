@@ -1,5 +1,5 @@
-"""Owner-approved single-image local SD CLI adapter; independent GPU sandbox and lease."""
-import argparse,hashlib,json,os,pathlib,re,signal,stat,subprocess,sys,tempfile,time
+"""Owner-approved local SD CLI adapter; independent GPU sandbox and lease."""
+import argparse,hashlib,json,os,pathlib,re,signal,stat,subprocess,sys,tempfile,time,uuid
 from . import adopted_skills,code_qa,image_plan,model_profiles,runtime,secure_files,session_transfer
 from .cli import bounded_input
 
@@ -94,7 +94,6 @@ def devices():
 def command(plan,bundle,outdir,device_paths,reference=None):
     engine,_,weights,_=bundle
     params=plan["parameters"]
-    if params["count"]!=1:raise ValueError("This adapter creates one candidate per run.")
     binds=[("/diffusion.gguf",weights[0]),("/encoder.gguf",weights[1]),("/vae.safetensors",weights[2])]
     args=["/usr/bin/prlimit",code_qa.limit_arg("fsize",32*1024**2),code_qa.limit_arg("nofile",256),"--",
           "/usr/bin/bwrap","--unshare-all","--die-with-parent","--new-session",
@@ -111,7 +110,7 @@ def command(plan,bundle,outdir,device_paths,reference=None):
     if plan["backend"]=="flux2-klein":args+=["--sampling-method","euler","--scheduler","flux2"]
     if reference is not None:args+=["-r","/reference.png"]
     return args+["-p",plan["prompt"],"-o","/out/foto.png","-W",str(params["width"]),"-H",str(params["height"]),
-                 "--steps",str(params["steps"]),"--seed",str(params["seed"]),"--batch-count","1"]
+                 "--steps",str(params["steps"]),"--seed",str(params["seed"]),"--batch-count",str(params["count"])]
 
 def save(parent,p,identity_before,raw):
     def recheck():
@@ -123,16 +122,104 @@ def save(parent,p,identity_before,raw):
     if check!=raw or st.st_nlink!=1:raise ValueError("Candidate creation unconfirmed.")
     recheck()
 
+def verified_batch(out,plan,ref_bytes=None):
+    names=sorted(f.name for f in out.iterdir())
+    count=plan["parameters"]["count"]
+    if len(names)!=count or any(not re.fullmatch(r"foto(?:_[0-9]+)?\.png",name) for name in names):
+        raise ValueError("Unexpected or incomplete engine output.")
+    payloads=[];observations=[];seen=set()
+    reference_sha=hashlib.sha256(ref_bytes).hexdigest() if ref_bytes is not None else None
+    for name in names:
+        raw=image_plan.png_bytes(str(out/name))
+        obs=image_plan.decode_png(raw,size=plan["parameters"]["width"])
+        if obs["sha256"] in seen or obs["sha256"]==reference_sha:
+            raise ValueError("Duplicate output or unchanged reference.")
+        seen.add(obs["sha256"]);payloads.append(raw);observations.append(obs)
+    if sorted(f.name for f in out.iterdir())!=names:
+        raise ValueError("Engine output set changed.")
+    for name,obs in zip(names,observations):
+        if hashlib.sha256(image_plan.png_bytes(str(out/name))).hexdigest()!=obs["sha256"]:
+            raise ValueError("Engine output changed.")
+    return payloads,observations
+
+def fresh_names(fd):
+    # Some filesystems (including the tested Btrfs volume) expose a stale
+    # directory enumeration on a descriptor opened before file creation.
+    # Reopen the same directory through its existing FD, not a mutable path.
+    new=os.open(".",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
+    try:
+        a,b=os.fstat(fd),os.fstat(new)
+        if (a.st_dev,a.st_ino)!=(b.st_dev,b.st_ino):raise ValueError("Directory identity changed.")
+        return os.listdir(new)
+    finally:os.close(new)
+
+def save_batch(parent,p,identity_before,payloads):
+    # Publish one new directory atomically. No file is ever added to an
+    # existing output directory, and no partial batch is visible as success.
+    if not 2<=len(payloads)<=4 or any(not isinstance(raw,bytes) or not 1<=len(raw)<=image_plan.MAX_PNG for raw in payloads):
+        raise ValueError("Invalid complete batch.")
+    def recheck():
+        with secure_files.directory_fd(p.parent) as current:
+            if session_transfer.destination_identity(current)!=identity_before:
+                raise ValueError("Destination parent changed.")
+    secure_files.patch_require_absent(parent,p.name)
+    stage=".glimmer-image-batch-"+uuid.uuid4().hex
+    os.mkdir(stage,mode=0o700,dir_fd=parent)
+    fd=os.open(stage,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=parent)
+    owned=os.fstat(fd);published=False;created=[]
+    try:
+        if owned.st_uid!=os.getuid() or stat.S_IMODE(owned.st_mode)!=0o700:
+            raise ValueError("Private staging directory required.")
+        gid=owned.st_gid if owned.st_mode&0o2000 else os.getegid()
+        for i,raw in enumerate(payloads,1):
+            name=f"image-{i:02}.png"
+            secure_files.patch_create_at(fd,name,raw,gid,image_plan.MAX_PNG,recheck)
+            checked,st=secure_files.read_at(fd,name,image_plan.MAX_PNG,private=True,with_stat=True)
+            if checked!=raw or st.st_nlink!=1:raise ValueError("Staged image differs.")
+            created.append((name,(st.st_dev,st.st_ino),raw))
+        if set(fresh_names(fd))!={x[0] for x in created}:raise ValueError("Unexpected staging file.")
+        for name,ident,raw in created:
+            check,st=secure_files.read_at(fd,name,image_plan.MAX_PNG,private=True,with_stat=True)
+            if check!=raw or (st.st_dev,st.st_ino)!=ident:raise ValueError("Staged image changed before publish.")
+        os.fsync(fd);recheck();secure_files.patch_require_absent(parent,p.name)
+        st=os.stat(stage,dir_fd=parent,follow_symlinks=False)
+        if (st.st_dev,st.st_ino)!=(owned.st_dev,owned.st_ino):raise ValueError("Staging directory replaced.")
+        secure_files._patch_rename_noreplace(parent,stage,p.name);published=True
+        os.fsync(parent)
+        final=os.stat(p.name,dir_fd=parent,follow_symlinks=False)
+        if (final.st_dev,final.st_ino)!=(owned.st_dev,owned.st_ino) or set(fresh_names(fd))!={x[0] for x in created}:
+            raise ValueError("Batch publication outcome unconfirmed; inspect destination.")
+        for name,ident,raw in created:
+            check,st=secure_files.read_at(fd,name,image_plan.MAX_PNG,private=True,with_stat=True)
+            if check!=raw or (st.st_dev,st.st_ino)!=ident:raise ValueError("Published image differs.")
+        recheck()
+        return [str(p/name) for name,_,_ in created]
+    finally:
+        if not published:
+            # Remove only identifiable own files and own still-empty stage.
+            for name,ident,_ in reversed(created):
+                try:
+                    st=os.stat(name,dir_fd=fd,follow_symlinks=False)
+                    if (st.st_dev,st.st_ino)==ident:os.unlink(name,dir_fd=fd)
+                except FileNotFoundError:pass
+            try:
+                st=os.stat(stage,dir_fd=parent,follow_symlinks=False)
+                if (st.st_dev,st.st_ino)==(owned.st_dev,owned.st_ino) and not fresh_names(fd):
+                    os.rmdir(stage,dir_fd=parent)
+            except FileNotFoundError:pass
+        os.close(fd)
+
 def generate(spec,approval,config,*,state,candidate,reference=None,confirm=False,seconds=150,ram_mib=8192,block_process=()):
     if confirm is not True:raise ValueError("Explicit local GPU execution and creation required.")
     plan=image_plan.plan(spec)
-    if approval!=plan["plan_sha256"] or spec["count"]!=1:raise ValueError("Reviewed single-image plan required.")
+    if approval!=plan["plan_sha256"]:raise ValueError("Reviewed image plan required.")
     if type(seconds) is not int or not 15<=seconds<=150 or type(ram_mib) is not int or not 8192<=ram_mib<=65536:
         raise ValueError("Explicit bounded GPU time/RAM required.")
     if any(not isinstance(n,str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,15}",n) for n in block_process):
         raise ValueError("Invalid blocked process.")
     p=path_of(candidate)
-    if p.suffix.lower()!=".png":raise ValueError("Select new PNG candidate path.")
+    if spec["count"]==1 and p.suffix.lower()!=".png":raise ValueError("Select new PNG candidate path.")
+    if spec["count"]>1 and p.suffix.lower()==".png":raise ValueError("Batch requires a new directory path, not a PNG filename.")
     ref_bytes=None
     if spec["mode"]=="edit":
         if reference is None:raise ValueError("Explicit reference required.")
@@ -173,18 +260,21 @@ def generate(spec,approval,config,*,state,candidate,reference=None,confirm=False
                 finally:
                     for sig,handler in old.items():signal.signal(sig,handler)
                 unchanged(bundle)
-                if [f.name for f in out.iterdir()]!=["foto.png"]:raise ValueError("Unexpected or incomplete engine output.")
-                raw=image_plan.png_bytes(str(out/"foto.png"))
-                observation=image_plan.decode_png(raw,size=spec["size"])
-                if ref_bytes is not None and hashlib.sha256(ref_bytes).hexdigest()==observation["sha256"]:
-                    raise ValueError("Unchanged reference.")
+                payloads,observations=verified_batch(out,plan,ref_bytes)
                 if ref_bytes is not None and hashlib.sha256(image_plan.png_bytes(reference)).hexdigest()!=spec["reference_sha256"]:
                     raise ValueError("Original reference changed.")
-                save(parent,p,identity_before,raw)
-    return {"status":"observed_local_image_candidate_created","plan_sha256":approval,"backend":plan["backend"],
-            "artifact":observation,"engine_sha256":config["engine_sha256"],"weight_sha256":[w["sha256"] for w in config["weights"]],
-            "candidate":str(p),"visual_quality_certified":False,"exact_lettering_certified":False,
+                if spec["count"]==1:
+                    save(parent,p,identity_before,payloads[0]);candidates=[str(p)]
+                else:
+                    candidates=save_batch(parent,p,identity_before,payloads)
+    result={"status":"observed_local_image_candidate_created" if spec["count"]==1 else "observed_local_image_batch_created",
+            "plan_sha256":approval,"backend":plan["backend"],"artifacts":observations,
+            "engine_sha256":config["engine_sha256"],"weight_sha256":[w["sha256"] for w in config["weights"]],
+            "candidate":str(p),"candidates":candidates,"atomic_batch":spec["count"]>1,
+            "visual_quality_certified":False,"exact_lettering_certified":False,
             "network_enabled":False,"production_assets_replaced":False}
+    if spec["count"]==1:result["artifact"]=observations[0]
+    return result
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

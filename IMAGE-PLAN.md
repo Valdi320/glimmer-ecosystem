@@ -42,16 +42,16 @@ visual quality, correct depiction, preserved identity, or exact lettering.
 No output image is changed, and the result contains hashes rather than private
 file paths. A valid PNG can still be a bad illustration.
 
-## Optional direct local engine (RC61)
+## Optional direct local engine (RC61/RC62)
 
-`image-engine` creates **one new PNG candidate** from a reviewed plan. It uses
+`image-engine` creates a new PNG candidate or an atomic new batch directory from a reviewed plan. It uses
 a separately installed trusted `sd-cli` engine directory, three local pinned
 weight files (diffusion GGUF, text encoder GGUF, VAE safetensors), and a
 single-NVIDIA-GPU Linux host with one DRM card/render node. No weights or
 engine binaries are redistributed. Download legitimate compatible engine and
 weights from their upstream publishers; verify identities before use. Native
 FLUX.2 Klein and Z-Image Turbo parameters are used; edits require FLUX and the
-selected reference. This initial adapter does not generate multi-image batches.
+selected reference. New generation supports one to four outputs; editing remains one image at a time.
 
 Create a private runtime configuration JSON and private state directory
 (mode 0700). The configuration must be mode 0600. The engine digest is the
@@ -84,7 +84,11 @@ read-only system/engine/weight mounts are separate from the CPU-only code
 sandbox, with isolated network namespace, private temporary home, fixed argv,
 no shell, and no existing production assets exposed. The destination must be
 new; the output is completely decoded and digest-checked before exclusive
-creation. Tested actual 512-pixel FLUX generation, Z-Image generation and FLUX edit
+creation. For a batch, supply an absent directory path as `--candidate`, not
+a PNG filename. Every image must be distinct and valid; the entire private
+staging directory is atomically renamed without replacing any destination.
+The names are `image-01.png`, `image-02.png`, etc.; no partial batch is reported
+as successful. Tested actual 512-pixel FLUX generation, Z-Image generation and FLUX edit
 with an explicit synthetic reference; each decoded fully and the reference
 stayed exact. Generation success and PNG validity do not certify visual quality,
 typography accuracy or identity preservation.

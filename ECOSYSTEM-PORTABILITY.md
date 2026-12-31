@@ -48,3 +48,6 @@ RC61 adds a direct, explicitly approved one-image GPU adapter using the
 native SD CLI recipes, with pinned caller-installed engine and weights,
 GPU resource checks and restricted local device mounts. Batch execution and
 additional hardware/backend validation remain outstanding.
+
+RC62 extends the direct image adapter to one-to-four-image generation via
+verified all-or-nothing publication into a new directory; edit stays single.
