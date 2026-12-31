@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc88
+# Portable edition scope — 0.1.0rc89
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -454,3 +454,5 @@ RC86 adds fixed deterministic Proptest 1.9.0 integer property QA: independent re
 RC87 ports Idris 2 0.8.0 standalone total type checks and separately authored natural-number equality witnesses, with a second explicit no-metavariables attestation. An incomplete hole may otherwise return zero from Idris. Pinned relocated Chez/Idris runtime, system loader, no network/host fallback. [Idris 2 QA](IDRIS2-QA.md).
 
 RC88 adds Criterion 0.7.0 fixed function-level benchmarks: independent output checks before/after, reversed-order rounds, 10 raw samples per variant and round, recomputed mean/median and verified intervals, conservative observed-only verdict. Pinned release libraries, unchanged offline sandbox caps. [Criterion QA](CRITERION-QA.md).
+
+RC89 ports Lean 4.37.1 standalone Nat-core proof checks with independently stated equality or general propositions, exact per-theorem axiom-dependency receipts, and a deliberately reduced pinned runtime within existing caps. No Mathlib, code generation, runtime execution or host fallback. [Lean 4 QA](LEAN4-QA.md).

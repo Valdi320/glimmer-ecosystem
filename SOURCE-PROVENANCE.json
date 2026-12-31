@@ -664,5 +664,11 @@
     "source_name": "quality_tools.py",
     "source_sha256": "755ac3bcb884309ce264b50ecf2ccb4c063cef3b39dbb4370c833aabdea5e953",
     "adaptation": "Port fixed Criterion 0.7.0 sample count and timing settings to independent before/after correctness, reversed-order function observations, verified raw sample/median/mean and scoped conservative intervals. Pinned prebuilt libraries, no arbitrary dependency graph, private paths or host fallback."
+  },
+  {
+    "file": "glimmer_core/lean4_qa.py",
+    "source_name": "quality_tools.py",
+    "source_sha256": "755ac3bcb884309ce264b50ecf2ccb4c063cef3b39dbb4370c833aabdea5e953",
+    "adaptation": "Port fixed Lean proof checking to reduced pinned Nat-core runtime, trust zero, independent equality and proposition harness, exact actual per-theorem no-axioms receipts, reject incomplete proof and warnings. No Mathlib, runtime code generation, personal paths or host fallback."
   }
 ]
