@@ -8,21 +8,21 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 | Conversations and effort | Adaptive plan mode, explicit individual/constant/off, transcript stores, bounded planning and same-model reviews | Universal reasoning accuracy; full private terminal/GUI workflow |
 | Memory and history | Durable local sessions, lexical search, explicit approved context and dialogue transfer; optional CPU E5 semantic retrieval from a bounded selected session and private vector-only cache | Full native incremental/global semantic index, private history and knowledge stores |
 | Research | Explicit selected-source HTTPS evidence, quoted-source verification, critical planning with claim-reference audit; loopback SearXNG locale/page/time requests verified on real temporary provider | Automatic comprehensive discovery, truth/semantic verification, every-engine coverage |
-| Projects | Narrow read grants, hashed observations, Python AST source map and model proposals; guarded manual single/multi-file changes | General autonomous write authority, atomic multi-file transactions, arbitrary project-wide build |
+| Projects | Narrow read grants, hashed observations, Python AST source map, eight-language structural search and model proposals; guarded manual single/multi-file changes | General autonomous write authority, atomic multi-file transactions, arbitrary project-wide build |
 | Graphify | Explicit existing-graph queries using separate trusted installation, isolated selected-source generation, model query tool; Python call extraction tested | Static completeness; Rust test omitted real cross-module call, graph is not proof of execution |
 | Rust Analyzer / Clangd | Explicit scoped hover and definition. Rust cross-module definition and unknown-symbol control verified; DFlash used Rust + Graphify in one conversation and cross-checked result | Full Cargo dependencies, build scripts/proc macros, project-wide diagnostics or runtime correctness |
-| Programming QA | Explicit isolated Python, C, Rust, C++ compile checks, dependency-free Cargo library, JS/TS and Go; separately approved guided generation and save | Arbitrary dependency graphs or untested compiler platforms; the ProofGate console regression profile is scoped evidence, not formal proof of all code; no execution outside the sandbox |
-| Languages and guides | 28 original adapted guides and explicit private custom skill manifests; verified Rust, Python, C, JS/TS and Go workflows; exact smoke-gated fixed isolated tool execution | A guide is not training or full language mastery; automatic third-party installs and generic post-processors are excluded |
+| Programming QA | Explicit isolated Python, C, Rust, C++ compile checks, dependency-free Cargo library, JS/TS, Go, and fixed Gleam JS; separately approved guided generation and save | Arbitrary dependency graphs or untested compiler platforms; the ProofGate console regression profile is scoped evidence, not formal proof of all code; no execution outside the sandbox |
+| Languages and guides | 28 original adapted guides and explicit private custom skill manifests; verified Rust, Python, C, JS/TS, Go, Gleam JS, Blood and Rattle workflows; exact smoke-gated fixed isolated tool execution | A guide is not training or full language mastery; automatic third-party installs and generic post-processors are excluded |
 | Goals | Durable text goal state, queue, bounded steps, attempts and recovery guidance | External side effects or unrestricted scheduled autonomous actions |
 | Installation | Versioned verified source install, no overwrite, private workspace quickstart; Debian clean install independently tested | Automatic dependency/model installation, universal environment compatibility |
 | GPU/CPU scheduling | Portable runtime has cooperative resource guard; private isolated CPU/GPU cohort experimental proof | Dynamic cross-application resource arbitration and native scheduler production parity |
 | Documents | Basic editable DOCX/XLSX creation and bounded text read; optional Cairo/Pango PDF creation and isolated Poppler extraction | Complex document layouts, formulas, OCR, full visual QA |
-| Assets, media and UI | Optional Bob 1.4 creation and structural inspection, Sculta 0.6.0 contact critique, Muslin 2.1.0 garment simulation and Ferracotta 0.2.0 creature exports; model-guided candidate parameters checked in real DFlash tests | Full private graphical, music, asset-tool chains and proprietary/local user data redistribution |
+| Assets, media and UI | Optional Bob 1.4 creation and structural inspection, Sculta 0.6.0 contact critique, Muslin 2.1.0 garment simulation and Ferracotta 0.2.0 creature exports; model-guided image and asset candidate parameters checked in real DFlash tests; direct FLUX2/Z-Image and atomic 1–4 image batches structurally tested | Full private graphical, music, asset-tool chains, aesthetic/lettering fidelity and proprietary/local user data redistribution |
 
 ## Verification baseline
 
-- RC50 on the development Bazzite machine: 579 integrated tests passed with configured real toolchains and optional services; additional real DFlash tests demonstrated both guided garment and creature candidates. RC42 separately demonstrated Graphify and Rust Analyzer together.
-- Independent RC46 clean Debian 13 installation: 164 manifest files verified, 496 tests passed and 52 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
+- RC66 on the development Bazzite machine: 709 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking.
+- Independent RC60 clean Debian 13 installation: 218 manifest files verified, 597 tests passed and 72 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
 - Real SearXNG RC37 test used a temporary loopback provider on a separate host, returned distinct candidate sets for English and Japanese DFlash public queries, and was stopped afterward. Candidate lists aren't proof of truth or exhaustiveness.
 - The private production environment is not modified simply because a public release passes.
 
@@ -64,3 +64,8 @@ remain outside this version.
 RC65 adds the fixed compiled-ELF artifact path and larger bounded pinned bundles
 for toolchains such as Rattle. Direct Rattle Rust-dialect and native examples
 were checked; generic post scripts and other artifact formats remain separate.
+
+RC66 adds fixed, dependency-free Gleam-to-JavaScript compilation and exact Node
+output verification. Both executables are pinned; only generated local modules
+are passed to the separate read-only run phase. Other Gleam packages, BEAM,
+and arbitrary post-processors remain outside the scope.

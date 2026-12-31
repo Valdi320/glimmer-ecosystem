@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc65
+# Portable edition scope — 0.1.0rc66
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -261,3 +261,7 @@ in a separate read-only sandbox. Structured pinned paths, separate build and
 execution diagnostics, source/artifact identity checks, no generic interpreter.
 Actual Rust-dialect and native Rattle examples, incorrect mutant refused;
 explicit experimental unproved build, not a formal proof.
+
+## RC66 — Gleam JavaScript verification
+
+Adds a fixed offline compiler + Node harness for dependency-free Gleam. Pinned compiler and Node binaries, exact input retention, bounded regular generated module copies and a separate read-only execution sandbox. Gleam 1.19.2 and Node 20.20.2 passed a correct example, rejected a wrong result, and rejected invalid source. The tool is an explicit QA command, not a generic postprocessor.
