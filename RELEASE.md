@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc46
+# Portable edition scope — 0.1.0rc47
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -158,3 +158,5 @@ RC44 adds optional Bob 1.4 structural inspection of explicitly selected self-con
 RC45 adds isolated Bob-Pipe candidate generation, checked structural inspection, bounded untrusted parse diagnostics and separate digest-approved GLB export. Real Glimmer corrected its first invalid script after a verified syntax example; a five-part table passed dimensional checks and exact export.
 
 RC46 adds the explicit Bob-Pipe guide and local-model generation with bounded retries, trusted offline Bob evaluation and independent optional geometric criteria; only a verified new candidate is created.
+
+RC47 adds isolated Sculta geometric contact critique and an optional independent contact oracle before Bob guided generation. Real tests distinguish flush contact, gap and volumetric intersection even when Sculta's generic clean flag is true for a gap.

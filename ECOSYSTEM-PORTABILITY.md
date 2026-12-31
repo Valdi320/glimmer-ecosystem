@@ -16,7 +16,7 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 | Goals | Durable text goal state, queue, bounded steps, attempts and recovery guidance | External side effects or unrestricted scheduled autonomous actions |
 | Installation | Versioned verified source install, no overwrite, private workspace quickstart; Debian clean install independently tested | Automatic dependency/model installation, universal environment compatibility |
 | GPU/CPU scheduling | Portable runtime has cooperative resource guard; private isolated CPU/GPU cohort experimental proof | Dynamic cross-application resource arbitration and native scheduler production parity |
-| Assets, media and UI | Optional Bob 1.4 explicit script-to-GLB candidate generation, structural inspection and separately approved no-overwrite export | Full private graphical, music, asset-tool chains and proprietary/local user data redistribution |
+| Assets, media and UI | Optional Bob 1.4 explicit and model-guided GLB candidates, structural inspection and separately approved export; Sculta independent contact critique | Full private graphical, music, asset-tool chains and proprietary/local user data redistribution |
 
 ## Verification baseline
 

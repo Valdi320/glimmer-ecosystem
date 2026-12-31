@@ -31,7 +31,7 @@ assert not os.path.exists('/dev/nvidia0')
 assert os.readlink('/proc/self/ns/net')!=sys.argv[1]
 assert os.readlink('/proc/self/ns/pid')!=sys.argv[2]
 assert os.statvfs('/usr').f_flag & os.ST_RDONLY
-for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript','/opt/go','/opt/graphify-python','/opt/graphify-packages','/opt/rust-analyzer','/opt/bob'):
+for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript','/opt/go','/opt/graphify-python','/opt/graphify-packages','/opt/rust-analyzer','/opt/bob','/opt/sculta'):
  if os.path.exists(optional): assert os.statvfs(optional).f_flag & os.ST_RDONLY
 print('GLIMMER_SANDBOX_OK')
 """
@@ -111,7 +111,7 @@ def check_dependencies():
     if missing:raise RuntimeError("Sandbox prerequisites missing: "+", ".join(missing))
 
 
-def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None):
+def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None):
     # Original fixed argv, namespaces, private HOME, clean env and capped scope;
     # all mounts are explicit and /dev is synthetic (no GPU devices).
     # Go's standard runtime archive can exceed the existing per-file
@@ -155,13 +155,14 @@ def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=N
         cmd[i:i]=[str(taskset),"--cpu-list",str(min(cpus))]
         cmd+=["--ro-bind",str(rust_analyzer),"/opt/rust-analyzer","--setenv","PATH","/opt/rust/bin:/usr/bin","--setenv","CARGO_NET_OFFLINE","true","--setenv","CARGO_HOME","/tmp/cargo-home"]
     if bob is not None:cmd+=["--ro-bind",str(bob),"/opt/bob"]
+    if sculta is not None:cmd+=["--ro-bind",str(sculta),"/opt/sculta"]
     return cmd+["--",*argv]
 
 
-def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,label="phase"):
+def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,label="phase"):
     safe_text(stdin,MAX_INPUT)
     unit="glimmer-qa-"+uuid.uuid4().hex+".scope"
-    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript,go=go,graphify=graphify,rust_analyzer=rust_analyzer,bob=bob)
+    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript,go=go,graphify=graphify,rust_analyzer=rust_analyzer,bob=bob,sculta=sculta)
     started=time.monotonic()
     with tempfile.TemporaryFile() as output:
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)

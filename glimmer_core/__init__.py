@@ -1,2 +1,2 @@
 """Portable Glimmer core candidate, separated from private deployments."""
-__version__="0.1.0rc46"
+__version__="0.1.0rc47"

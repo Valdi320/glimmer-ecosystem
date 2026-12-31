@@ -8,7 +8,7 @@ import pathlib
 import sys
 import tempfile
 import time
-from . import bob_build,bob_asset,guided_code,languages,model_profiles,router,secure_files,session_transfer
+from . import bob_build,bob_asset,sculta_qa,guided_code,languages,model_profiles,router,secure_files,session_transfer
 from .cli import LocalModel,bounded_input
 from .planner import plan_text
 
@@ -43,13 +43,16 @@ def measure(inspection,oracle):
     return metrics,failures
 
 def propose(model,registry,guide_sha,request,*,bob,candidate,confirm_local_disclosure=False,confirm_trusted_runtime=False,confirm_create_candidate=False,
-            attempts=3,builder=bob_build.build):
+            attempts=3,builder=bob_build.build,sculta=None,critic=sculta_qa.critique):
     if confirm_local_disclosure is not True or confirm_trusted_runtime is not True or confirm_create_candidate is not True:
         raise ValueError("Explicit local disclosure, trusted runtime and candidate creation required.")
-    if type(attempts) is not int or not 1<=attempts<=3 or not isinstance(request,dict) or set(request)!={"objective","oracle"}:
+    if type(attempts) is not int or not 1<=attempts<=3 or not isinstance(request,dict) or not {"objective","oracle"}<=set(request)<={"objective","oracle","contact_oracle"}:
         raise ValueError("Invalid request or repair limit.")
     objective=plan_text(request["objective"],4000,"objective")
     if router.contains_secret(objective):raise ValueError("Potentially sensitive objective.")
+    contact_oracle=sculta_qa.oracle_of(request.get("contact_oracle",{})) if sculta is not None else None
+    if sculta is None and "contact_oracle" in request:raise ValueError("Contact criteria require explicit Sculta runtime.")
+    if sculta is not None:sculta_qa.trusted_sculta(sculta)
     oracle=oracle_of(request["oracle"]);has_criteria=any(k in request["oracle"] for k in ("parts","dimensions","min_z")) or bool(oracle.get("require_watertight"));guide=guided_code.checked_guide(registry,GUIDE,guide_sha)
     dest=bob_build.asset_path(candidate)
     bob_asset.trusted_bob(bob)
@@ -63,7 +66,7 @@ def propose(model,registry,guide_sha,request,*,bob,candidate,confirm_local_discl
                 if time.monotonic()>=model.deadline:
                     break
                 guided_code.checked_guide(registry,GUIDE,guide_sha)
-                body=json.dumps({"objective":objective,"guide":guide["guide"],"independent_oracle":oracle,"previous_feedback":feedback},ensure_ascii=False,separators=(",",":"))
+                body=json.dumps({"objective":objective,"guide":guide["guide"],"independent_oracle":oracle,"independent_contact_oracle":contact_oracle,"previous_feedback":feedback},ensure_ascii=False,separators=(",",":"))
                 try:
                     raw=model.ask([{"role":"system","content":SYSTEM},{"role":"user","content":body}],effort="high")
                     proposal=model_profiles.parse_arguments(raw)
@@ -78,7 +81,21 @@ def propose(model,registry,guide_sha,request,*,bob,candidate,confirm_local_discl
                 except (RuntimeError,OSError,TimeoutError):
                     break
                 # A sandbox attempt can take up to about 40 seconds including inspection.
-                if model.deadline-time.monotonic()<40:break
+                if model.deadline-time.monotonic()<(60 if sculta is not None else 40):break
+                critique_report=None
+                if sculta is not None:
+                    try:
+                        critique_report,crc=critic(proposal["script"],sculta=sculta,confirm_trusted_runtime=True,oracle=contact_oracle)
+                    except (ValueError,RuntimeError,OSError,TimeoutError):
+                        history.append({"attempt":i,"status":"unconfirmed_sculta_critique"})
+                        break
+                    if critique_report.get("source_sha256")!=hashlib.sha256(source).hexdigest():
+                        raise ValueError("Sculta source digest mismatch.")
+                    if crc:
+                        history.append({"attempt":i,"status":"contact_criteria_failed","failed_criteria":critique_report["failed_criteria"]})
+                        feedback={"script":proposal["script"],"contact_criteria_failed":critique_report["failed_criteria"],
+                                  "observed_contacts":critique_report["observations"]["contacts"][:32]}
+                        continue
                 temp=work/("candidate-"+str(i)+".glb")
                 try:
                     result=builder(proposal["script"],bob=bob,candidate=str(temp),confirm_trusted_runtime=True,confirm_create_candidate=True)
@@ -103,7 +120,7 @@ def propose(model,registry,guide_sha,request,*,bob,candidate,confirm_local_discl
                 return {"status":"verified_candidate_created","candidate":str(dest),"candidate_sha256":digest,"script":proposal["script"],
                         "script_sha256":result["script_sha256"],"explanation":explanation,"guide_sha256":guide_sha,
                         "oracle":oracle,"independent_criteria_passed":has_criteria,
-                        "measurements":metrics,"attempts":history,"visual_quality_certified":False,"production_assets_replaced":False},0
+                        "measurements":metrics,"sculta_critique":critique_report,"attempts":history,"visual_quality_certified":False,"production_assets_replaced":False},0
     return {"status":"incomplete","attempts":history,"candidate_written":False},3
 
 def main():
@@ -111,6 +128,7 @@ def main():
     parser.add_argument("--registry",required=True)
     parser.add_argument("--guide-sha",required=True)
     parser.add_argument("--bob",required=True)
+    parser.add_argument("--sculta",help="Optional trusted Sculta for independent contact criteria.")
     parser.add_argument("--candidate",required=True)
     parser.add_argument("--endpoint",required=True)
     parser.add_argument("--model",required=True)
@@ -129,7 +147,7 @@ def main():
         request=model_profiles.parse_arguments(bounded_input(16000))
         result,rc=propose(LocalModel(args),languages.Registry(args.registry),args.guide_sha,request,bob=args.bob,candidate=args.candidate,
                           confirm_local_disclosure=args.confirm_local_disclosure,confirm_trusted_runtime=args.confirm_trusted_runtime,
-                          confirm_create_candidate=args.confirm_create_candidate,attempts=args.attempts)
+                          confirm_create_candidate=args.confirm_create_candidate,attempts=args.attempts,sculta=args.sculta)
         print(json.dumps(result,ensure_ascii=True));return rc
     except (ValueError,OSError,RuntimeError,TypeError,UnicodeError,KeyError,OverflowError,RecursionError):
         print("Guided Bob refused or destination not verified; inspect before retry.",file=sys.stderr);return 2

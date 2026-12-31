@@ -397,5 +397,10 @@
     "file": "glimmer_core/guided_bob.py",
     "source_name": "new original guided asset workflow using public Bob build/inspect and explicitly enabled Bob-Pipe advice derived from verified synthetic exercise",
     "adaptation": "Local-model structured script proposal, bounded syntax/measurement feedback, operator-defined independent geometry criteria, temporary attempts and exact candidate creation only after criteria pass; no model write or visual certification."
+  },
+  {
+    "file": "glimmer_core/sculta_qa.py",
+    "source_name": "new original adapter to separately installed Sculta 0.6.0, using its actual documented CLI and existing Bob-guided workflow",
+    "adaptation": "Read-only no-fs strict visual/general/mechanical/print critique, typed contacts and independent operator contact oracle, optional pre-Bob guided repair with exact script digest. No visual or physical simulation certification."
   }
 ]
