@@ -118,21 +118,22 @@ def validate(request):
     flags=["--budget","1200"] if op=="query" else ["--depth","2"] if op=="affected" else []
     return path,[op,*args,*flags,"--graph",GRAPH_PATH]
 
-def read_graph(registry,grant,path):
+def read_graph(registry,grant,path,*,expected_grant_sha=None):
     caps.ident(grant)
     with registry.base.lock() as parent:
         manifest,_=registry.read_at(parent)
         g=next((x for x in manifest["grants"] if x["id"]==grant),None)
         if g is None or "project_read" not in g["operations"]:raise ValueError("Explicit project_read grant required.")
         gsha=hashlib.sha256(caps.canonical(g)).hexdigest()
+        if expected_grant_sha is not None and gsha!=expected_grant_sha:raise ValueError("Grant changed before reading.")
         with caps.bound_scope(g) as scope:
             text,digest,size=caps.read_text(scope,path)
     return gsha,text,digest,size
 
-def query(registry,grant,request,*,python_root,packages,confirm_trusted_runtime=False,runner=code_qa.run_isolated):
+def query(registry,grant,request,*,python_root,packages,confirm_trusted_runtime=False,runner=code_qa.run_isolated,expected_grant_sha=None):
     if confirm_trusted_runtime is not True:raise ValueError("Explicit trusted runtime approval required.")
     path,argv=validate(request)
-    gsha,text,digest,size=read_graph(registry,grant,path)
+    gsha,text,digest,size=read_graph(registry,grant,path,expected_grant_sha=expected_grant_sha)
     nodes,edges=graph_schema(text)
     resolved=resolve_exact(text,request)
     argv[1:1+len(resolved)]=resolved
@@ -154,7 +155,7 @@ def query(registry,grant,request,*,python_root,packages,confirm_trusted_runtime=
         with secure_files.directory_fd(copy) as fd:
             after=secure_files.read_at(fd,"graph.json",caps.MAX_FILE)
         if after!=original:raise ValueError("Sandbox Graphify changed its input copy.")
-    current,_text,after,size_after=read_graph(registry,grant,path)
+    current,_text,after,size_after=read_graph(registry,grant,path,expected_grant_sha=gsha)
     if (current,after,size_after)!=(gsha,digest,size):raise ValueError("Grant or graph changed during query.")
     out=result.get("output")
     if not isinstance(out,str) or router.contains_secret(out):raise ValueError("Potentially sensitive output.")

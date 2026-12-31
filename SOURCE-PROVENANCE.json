@@ -377,5 +377,10 @@
     "file": "glimmer_core/tool_chat.py",
     "source_name": "extension of original bounded read-only tool conversation and public project_rust_lsp",
     "adaptation": "Explicit per-turn optional Rust Analyzer tool, existing project_read grant required, trust/disclosure confirmation and explicit toolchain paths, strict schema, same receipt digest and repetition cap, pre-read and post-read grant checks and fixed time budget."
+  },
+  {
+    "file": "glimmer_core/tool_chat.py",
+    "source_name": "extension of original bounded tool conversation using public Graphify query adapter",
+    "adaptation": "Explicit optional existing-graph query tool for the model, per-turn allowlist, project read grant with pre-read and post-read checks, bounded execution time, trusted separately installed packages, strict operations and hashed untrusted result."
   }
 ]

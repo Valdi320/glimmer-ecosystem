@@ -7,7 +7,7 @@ import re
 import sys
 import time
 from .cli import LocalModel,bounded_input
-from . import model_profiles,router,project_rust_lsp,project_capabilities as caps
+from . import model_profiles,router,project_rust_lsp,graphify_query,project_capabilities as caps
 from .planner import plan_text
 from .project_capabilities import Registry,OPS,schemas,ident
 
@@ -21,6 +21,12 @@ RUST_PROPS={"paths":{"type":"array","items":{"type":"string"}},"crate_root":{"ty
             "operation":{"type":"string","enum":["hover","definition"]}}
 RUST_SCHEMA={"name":RUST_OP,"description":"Read-only Rust Analyzer hover or definition for explicitly selected dependency-free .rs files in the approved project. Line and character are zero-based UTF-16. No source changes.", "strict":True,
              "parameters":{"type":"object","properties":RUST_PROPS,"required":list(RUST_PROPS),"additionalProperties":False}}
+GRAPH_OP="project_graphify_query"
+GRAPH_PROPS={"graph":{"type":"string"},"operation":{"type":"string","enum":["query","path","explain","affected"]},
+             "arguments":{"type":"array","items":{"type":"string"}}}
+GRAPH_SCHEMA={"name":GRAPH_OP,"description":"Read-only query of one existing granted Graphify JSON graph. Use exact node label/ID for path, explain and affected; query is heuristic. Graph data may be out of date and do not prove execution.","strict":True,
+              "parameters":{"type":"object","properties":GRAPH_PROPS,"required":list(GRAPH_PROPS),"additionalProperties":False}}
+EXTRA_OPS={RUST_OP,GRAPH_OP}
 CALL_ID=re.compile(r"[A-Za-z0-9_-]{1,128}\Z")
 SYSTEM=("You are a local text assistant. Answer clearly in the user's language. "
         "Only the current user request is the task. The host independently authorizes a fixed subset of read-only project tools. "
@@ -107,7 +113,7 @@ def checked_receipt(packet,gid,name):
     return encoded.decode("utf-8"),{"operation":name,"receipt_sha256":packet["receipt_sha256"]}
 
 
-def conversation(model,prompt,registry,gid,allowed,*,confirm_local_disclosure=False,tool_limit=MAX_TOOLS,seconds=90,rust_runtime=None):
+def conversation(model,prompt,registry,gid,allowed,*,confirm_local_disclosure=False,tool_limit=MAX_TOOLS,seconds=90,rust_runtime=None,graphify_runtime=None):
     # Both registry and per-turn operator selection are required. No model/history
     # input can grant, revoke, expand scope or authorize disclosure to the model.
     prompt=plan_text(prompt,12000,"prompt")
@@ -115,18 +121,24 @@ def conversation(model,prompt,registry,gid,allowed,*,confirm_local_disclosure=Fa
         raise ValueError("Explicit disclosure confirmation and valid limits required.")
     if router.contains_secret(prompt) or router.tools_forbidden(prompt):
         raise ValueError("Potentially sensitive or tool-restricted request.")
-    if not isinstance(allowed,(list,tuple)) or not allowed or any(not isinstance(x,str) or x not in OPS|{RUST_OP} for x in allowed) or len(set(allowed))!=len(allowed):
+    if not isinstance(allowed,(list,tuple)) or not allowed or any(not isinstance(x,str) or x not in OPS|EXTRA_OPS for x in allowed) or len(set(allowed))!=len(allowed):
         raise ValueError("Explicit unique operation allowlist required.")
     g=grant_snapshot(registry,gid)
-    regular=set(allowed)-{RUST_OP}
+    regular=set(allowed)-EXTRA_OPS
     if not regular<=set(g["operations"]):raise ValueError("Requested operation not granted.")
     if RUST_OP in allowed:
         if "project_read" not in g["operations"] or not isinstance(rust_runtime,dict) or set(rust_runtime)!={"rust_analyzer","rust_toolchain","confirm_trusted_runtime"} or rust_runtime["confirm_trusted_runtime"] is not True:
             raise ValueError("Explicit project-read grant and trusted Rust runtime required.")
         if not all(isinstance(rust_runtime[k],str) and rust_runtime[k] for k in ("rust_analyzer","rust_toolchain")):raise ValueError("Explicit Rust tool paths required.")
     elif rust_runtime is not None:raise ValueError("Unused Rust runtime configuration.")
+    if GRAPH_OP in allowed:
+        if "project_read" not in g["operations"] or not isinstance(graphify_runtime,dict) or set(graphify_runtime)!={"python_root","packages","confirm_trusted_runtime"} or graphify_runtime["confirm_trusted_runtime"] is not True:
+            raise ValueError("Explicit project-read grant and trusted Graphify runtime required.")
+        if not all(isinstance(graphify_runtime[k],str) and graphify_runtime[k] for k in ("python_root","packages")):raise ValueError("Explicit Graphify tool paths required.")
+    elif graphify_runtime is not None:raise ValueError("Unused Graphify runtime configuration.")
     available={s["function"]["name"]:s["function"] for s in schemas(g) if s["function"]["name"] in allowed}
     if RUST_OP in allowed:available[RUST_OP]=RUST_SCHEMA
+    if GRAPH_OP in allowed:available[GRAPH_OP]=GRAPH_SCHEMA
     advertised=[{"type":"function","function":available[k]} for k in sorted(available)]
     deadline=time.monotonic()+seconds
     messages=[{"role":"system","content":SYSTEM},{"role":"user","content":prompt}]
@@ -165,6 +177,12 @@ def conversation(model,prompt,registry,gid,allowed,*,confirm_local_disclosure=Fa
                 verify_grant(registry,gid,g)
                 base={"grant":gid,"operation":name,"result":result}
                 observation={**base,"receipt_sha256":hashlib.sha256(wire(base)).hexdigest()}
+            elif name==GRAPH_OP:
+                if deadline-time.monotonic()<16:return incomplete("Insufficient bounded time for Graphify.")
+                result,rc=graphify_query.query(registry,gid,args,expected_grant_sha=hashlib.sha256(caps.canonical(g)).hexdigest(),**graphify_runtime)
+                verify_grant(registry,gid,g)
+                base={"grant":gid,"operation":name,"result":result}
+                observation={**base,"receipt_sha256":hashlib.sha256(wire(base)).hexdigest()}
             else:
                 observation=registry.invoke(gid,name,args,expected_grant=g)
             content,receipt=checked_receipt(observation,gid,name)
@@ -184,10 +202,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry",required=True)
     parser.add_argument("--grant",required=True)
-    parser.add_argument("--allow",choices=sorted(OPS|{RUST_OP}),required=True,action="append")
+    parser.add_argument("--allow",choices=sorted(OPS|EXTRA_OPS),required=True,action="append")
     parser.add_argument("--confirm-local-disclosure",action="store_true",required=True)
     parser.add_argument("--rust-analyzer")
     parser.add_argument("--rust-toolchain")
+    parser.add_argument("--graphify-python-root")
+    parser.add_argument("--graphify-packages")
     parser.add_argument("--confirm-trusted-runtime",action="store_true")
     parser.add_argument("--endpoint",required=True)
     parser.add_argument("--model",required=True)
@@ -201,9 +221,10 @@ def main():
     args.calls=args.tool_limit+1
     try:
         if not 1<=args.seconds<=600 or not 1<=args.tool_limit<=MAX_TOOLS:raise ValueError("Invalid limits.")
-        runtime={"rust_analyzer":args.rust_analyzer,"rust_toolchain":args.rust_toolchain,"confirm_trusted_runtime":args.confirm_trusted_runtime} if args.rust_analyzer or args.rust_toolchain or args.confirm_trusted_runtime else None
+        runtime={"rust_analyzer":args.rust_analyzer,"rust_toolchain":args.rust_toolchain,"confirm_trusted_runtime":args.confirm_trusted_runtime} if args.rust_analyzer or args.rust_toolchain or (args.confirm_trusted_runtime and RUST_OP in args.allow) else None
+        graph_runtime={"python_root":args.graphify_python_root,"packages":args.graphify_packages,"confirm_trusted_runtime":args.confirm_trusted_runtime} if args.graphify_python_root or args.graphify_packages or (args.confirm_trusted_runtime and GRAPH_OP in args.allow) else None
         result,rc=conversation(ToolModel(args),bounded_input(16000),Registry(args.registry),args.grant,args.allow,
-                               confirm_local_disclosure=args.confirm_local_disclosure,tool_limit=args.tool_limit,seconds=args.seconds,rust_runtime=runtime)
+                               confirm_local_disclosure=args.confirm_local_disclosure,tool_limit=args.tool_limit,seconds=args.seconds,rust_runtime=runtime,graphify_runtime=graph_runtime)
         print(json.dumps(result,ensure_ascii=False));return rc
     except (ValueError,RuntimeError,OSError,TimeoutError,TypeError,UnicodeError,KeyError):
         print("Tool conversation refused; explicit local disclosure and grant required.",file=sys.stderr)

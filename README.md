@@ -112,3 +112,5 @@ Guide-backed Go generation now includes explicit approved offline QA and guarded
 **Build optional Graphify artifact:** glimmer graphify-build extracts an explicit code-only snapshot offline via separately installed Graphify, without writing the original projects. See [GRAPHIFY.md](GRAPHIFY.md).
 
 **Rust Analyzer:** glimmer rust-lsp performs bounded read-only hover and definition queries within an explicit Rust crate snapshot. See [RUST-LSP.md](RUST-LSP.md).
+
+**Use the Rust and Graphify tools together:** explicitly opt in to both in glimmer tool-chat; see [GRAPHIFY.md](GRAPHIFY.md) and [RUST-LSP.md](RUST-LSP.md).

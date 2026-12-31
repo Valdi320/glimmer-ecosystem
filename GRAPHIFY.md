@@ -60,3 +60,21 @@ The target directory must already exist, and the graph file must not exist. The 
 The Python two-file test produced four nodes and five edges, including the actual Python call between selected files. The graph was saved via an independently approved no-overwrite operation and re-read by Graphify path. The graph extraction excluded an unselected source and did not execute it.
 
 The Rust two-file test produced four nodes and two containment edges, deterministically with the same digest when the selection order was reversed. **It missed a real cross-module Rust call.** Graphify 0.9.58 must not be used as the sole authority for Rust impact analysis; use actual source or compiler/LSP evidence for that. No general language coverage or program behavior is certified.
+
+## Let the local model query an existing graph (RC42)
+
+The existing bounded `tool-chat` may advertise Graphify for the current turn. Explicitly grant project read permission, select the Graphify operation and trusted runtime, and confirm local disclosure:
+
+```sh
+printf '%s' 'Find which nodes may be affected by changing Alpha.' |
+  glimmer tool-chat --registry YOUR_REGISTRY --grant YOUR_GRAPH_GRANT --allow project_graphify_query \
+    --confirm-local-disclosure --confirm-trusted-runtime \
+    --graphify-python-root YOUR_UV_CPYTHON_ROOT --graphify-packages YOUR_GRAPHIFY_SITE_PACKAGES \
+    --endpoint http://127.0.0.1:8080 --model YOUR_LOCAL_MODEL --seconds 120
+```
+
+The model may propose `graph`, `operation` (query, path, explain or affected) and `arguments`. Fixed host checks enforce the selected read scope, original grant identity inside the read lock, exact known node identities for explicit operations, bounded time and receipts. Neither graph construction nor updates, external searches, file writes or arbitrary CLI actions are advertised. Graphify output remains untrusted and may be incomplete.
+
+Both `project_graphify_query` and `project_rust_lsp` may be explicitly enabled in the same conversation with their corresponding trusted runtime paths. Use Rust Analyzer to verify specific Rust definitions when a Graphify snapshot is incomplete or ambiguous. A missing graph edge is not proof that a call does not exist.
+
+Real local DFlash test: the model used the actual Rust graph with its omitted cross-module call, consulted Graphify affected first and Rust Analyzer definition second, then correctly distinguished "no affected nodes found" from no actual call. It identified util.rs line 0, characters 7–12 and cited both hashed receipts. No runtime execution was claimed.
