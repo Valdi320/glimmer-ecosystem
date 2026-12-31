@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc89
+# Portable edition scope — 0.1.0rc90
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -456,3 +456,5 @@ RC87 ports Idris 2 0.8.0 standalone total type checks and separately authored na
 RC88 adds Criterion 0.7.0 fixed function-level benchmarks: independent output checks before/after, reversed-order rounds, 10 raw samples per variant and round, recomputed mean/median and verified intervals, conservative observed-only verdict. Pinned release libraries, unchanged offline sandbox caps. [Criterion QA](CRITERION-QA.md).
 
 RC89 ports Lean 4.37.1 standalone Nat-core proof checks with independently stated equality or general propositions, exact per-theorem axiom-dependency receipts, and a deliberately reduced pinned runtime within existing caps. No Mathlib, code generation, runtime execution or host fallback. [Lean 4 QA](LEAN4-QA.md).
+
+RC90 ports Verus 0.2026.12.20.7c69201 with independent unconditional proof harnesses, native --no-cheating, fixed Rust/Z3 and exact nonzero successful whole-crate verification receipts. No codegen/run, assumptions, third-party binaries or host fallback. [Verus QA](VERUS-QA.md).
