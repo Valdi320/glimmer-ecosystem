@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc83
+# Portable edition scope — 0.1.0rc84
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -444,3 +444,5 @@ RC81 adds explicitly selected, owner-private, hash-pinned closed SQLite snapshot
 RC82 ports standalone type-module checking and pure Roc expectation testing with explicit pinned static compiler, no platform/packages, separate caller expectations and exact nonzero test count. The real nightly was checked against valid, invalid and mutated code. [Roc QA](ROC-QA.md).
 
 RC83 ports standalone Bend 2 and Lobster CPU verification with pinned bundles, fixed check and run phases, exact separate output oracle and no GPU or network. A fictional SQL payout/reopen example verifies distinct legitimate equal amounts and repeated-ID negative controls. [Experimental QA](EXPERIMENTAL-QA.md), [SQL QA](SQL-QA.md).
+
+RC84 ports standalone Koka compilation through fixed one-job optimized GCC and pinned lld, followed by separate read-only isolated executable verification and exact stdout. The earlier GHC thread cap, debug intermediate size and absent system linker were handled without weakening sandbox limits. [Koka QA](KOKA-QA.md).
