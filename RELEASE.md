@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc90
+# Portable edition scope — 0.1.0rc91
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -458,3 +458,5 @@ RC88 adds Criterion 0.7.0 fixed function-level benchmarks: independent output ch
 RC89 ports Lean 4.37.1 standalone Nat-core proof checks with independently stated equality or general propositions, exact per-theorem axiom-dependency receipts, and a deliberately reduced pinned runtime within existing caps. No Mathlib, code generation, runtime execution or host fallback. [Lean 4 QA](LEAN4-QA.md).
 
 RC90 ports Verus 0.2026.12.20.7c69201 with independent unconditional proof harnesses, native --no-cheating, fixed Rust/Z3 and exact nonzero successful whole-crate verification receipts. No codegen/run, assumptions, third-party binaries or host fallback. [Verus QA](VERUS-QA.md).
+
+RC91 ports Kani 0.68.0 bounded finite-type Rust model checks using separate independently stated assertions, exact single-harness verification and named successful check receipts. Default overflow, memory, reachability and unwind checks retained; no arbitrary solver parameters or host fallback. [Kani QA](KANI-QA.md).
