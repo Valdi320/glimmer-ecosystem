@@ -17,3 +17,5 @@ RC7 offers an optional bounded source laboratory. It requires a trusted local Li
 RC8 tool chat requires explicit operator-selected grant, operation allowlist and local disclosure confirmation. Treat source observations as untrusted; permission checks are independent of model output. No automatic persistence, shell or writes. A local endpoint must itself be trusted.
 
 RC10 generated source is untrusted. QA is explicitly operator-approved for scope and repair count; only the RC7 bounded isolated laboratory can execute Python test cases. No execution fallback or implicit permission.
+
+RC11 installer verifies exact manifest bytes against the digest independently supplied by the operator. A digest does not authenticate authorship. Choose a trusted extracted source, an existing explicit version parent, and direct launcher paths; no auto-upgrade, sudo or state migration.

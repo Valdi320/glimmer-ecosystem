@@ -71,3 +71,6 @@ Consulta [LANGUAGES.md](LANGUAGES.md). 27 guías propias adaptadas, con referenc
 
 ## Programación guiada y comprobada
 Consulta [GUIDED-CODE.md](GUIDED-CODE.md). Una guía habilitada orienta al modelo; la ejecución aislada requiere aprobación y las pruebas las aporta el usuario. Correcciones acotadas sin modificar proyectos.
+
+## Instalación offline y acceso único
+Consulta [INSTALL.md](INSTALL.md). Comprueba la huella y copia la versión nueva a una carpeta elegida, sin sobrescribir las anteriores. Ejecuta los comandos desde cualquier directorio mediante su acceso directo.

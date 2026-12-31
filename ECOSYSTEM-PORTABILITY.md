@@ -21,4 +21,6 @@
 
 | Language guidance | 27 original adapted language and companion tool guides, explicit opt-in registry | Explicit guide-backed single-file generation and opt-in Python QA/Rust metadata validation; broader runtime adapters pending |
 
+| Offline install and unified CLI | Explicit verified clean-source installation, version-specific launcher and fixed command dispatcher | Test another Linux host; graphical UI and full environment setup remain pending |
+
 This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.

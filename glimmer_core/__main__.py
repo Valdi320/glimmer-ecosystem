@@ -1,0 +1,39 @@
+"""One fixed entry point for the portable Glimmer components."""
+import importlib
+import sys
+from . import __version__
+
+COMMANDS = {
+    "route": "cli", "plan": "cli", "check": "cli",
+    "chat": "chat", "sessions": "session_cli", "goals": "goal_cli",
+    "permissions": "capability_cli", "qa": "qa_cli", "tool-chat": "tool_chat",
+    "languages": "language_cli", "code": "guided_code", "runtime": "runtime",
+    "install": "installer",
+}
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv == ["--version"]:
+        print("Glimmer Core " + __version__)
+        return 0
+    if not argv or argv == ["--help"] or argv == ["-h"]:
+        print("Glimmer Core " + __version__)
+        print("Commands: " + ", ".join(COMMANDS))
+        print("Use COMMAND --help. Components require explicit stores, model endpoints and permissions.")
+        return 0
+    command = argv.pop(0)
+    if command not in COMMANDS:
+        print("Unknown command. Use --help.", file=sys.stderr)
+        return 2
+    module = importlib.import_module("." + COMMANDS[command], __package__)
+    if COMMANDS[command] == "cli":
+        return module.main([command, *argv])
+    original = sys.argv
+    try:
+        sys.argv = ["glimmer " + command, *argv]
+        return module.main()
+    finally:
+        sys.argv = original
+
+if __name__ == "__main__":
+    sys.exit(main())

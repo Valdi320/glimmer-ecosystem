@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+# Use the version-specific executable, not an arbitrary symlink or PATH shim.
+case "$0" in */*) ;; *) echo "Use a path to the version-specific glimmer launcher." >&2; exit 2;; esac
+cd -- "$(dirname -- "$0")"
+exec python3 -B -m glimmer_core "$@"

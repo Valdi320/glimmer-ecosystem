@@ -80,3 +80,6 @@ See [LANGUAGES.md](LANGUAGES.md). 27 original adapted guides and references, exp
 
 ## Guided single-file programming
 See [GUIDED-CODE.md](GUIDED-CODE.md). Explicit enabled language guide, model-generated source draft and separately authorized isolated QA with independent user-provided cases. Limited corrections; no project writes.
+
+## Offline installation and unified launcher
+See [INSTALL.md](INSTALL.md). Verify a freshly extracted release with its independently obtained manifest digest, copy to a new version-specific directory, and use its direct launcher. No network, sudo, credentials, or automatic state creation.
