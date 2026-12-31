@@ -317,5 +317,15 @@
     "file": "glimmer_core/go_qa.py",
     "source_name": "new original candidate using existing public code_qa sandbox",
     "adaptation": "Explicit one-file offline Go build and exact cases, trusted mounted release, temporary caches, no modules or downloads, measured compile-only 16 MiB intermediate cap; final binary and execution caps unchanged."
+  },
+  {
+    "file": "glimmer_core/guided_code.py",
+    "source_name": "original public guided workflow, new Go QA integration",
+    "adaptation": "Explicit Go release required before model invocation, standard-library single-file guidance, precise Go source diagnostic repair, independent oracle and receipt unchanged."
+  },
+  {
+    "file": "glimmer_core/guided_save.py",
+    "source_name": "original public guarded save",
+    "adaptation": "Accept existing validated receipt schema for approved Go, same exact preview and source save."
   }
 ]

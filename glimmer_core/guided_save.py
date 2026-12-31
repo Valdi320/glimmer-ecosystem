@@ -10,7 +10,7 @@ from . import guided_code, languages, model_profiles, project_patch
 from .router import contains_secret
 
 MAX_RESULT = 300000
-SUPPORTED_QA = {"python", "c", "cpp", "rust", "javascript", "typescript"}
+SUPPORTED_QA = {"python", "c", "cpp", "rust", "javascript", "typescript", "go"}
 # Reuse the patch module's existing permitted extensions without expanding
 # write permissions. A neutral .txt copy is possible for any bundled guide.
 SOURCE_SUFFIX = {"python": {".py"}, "rust": {".rs"}, "c": {".c"}, "cpp": {".cpp"},

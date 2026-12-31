@@ -91,3 +91,5 @@ Guide-backed JavaScript and native TypeScript generation now supports the same e
 **Optional search:** glimmer local-search queries an explicitly configured local SearXNG service, returning untrusted candidates. See [LOCAL-SEARCH.md](LOCAL-SEARCH.md).
 
 **Go QA:** glimmer go-qa checks an explicitly supplied standalone file and exact cases offline. See [GO-QA.md](GO-QA.md).
+
+Guide-backed Go generation now includes explicit approved offline QA and guarded save. See [GUIDED-CODE.md](GUIDED-CODE.md).

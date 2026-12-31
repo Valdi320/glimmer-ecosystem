@@ -91,3 +91,5 @@ Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generaci
 **Buscador opcional:** glimmer local-search consulta un SearXNG local indicado explícitamente por el operador. [LOCAL-SEARCH.md](LOCAL-SEARCH.md).
 
 **Go:** glimmer go-qa compila un archivo explícito y verifica casos exactos sin red. [GO-QA.md](GO-QA.md).
+
+La guía Go se conecta al flujo de generación, verificación independiente y guardado aprobado. Consulta [GUIDED-CODE.md](GUIDED-CODE.md).

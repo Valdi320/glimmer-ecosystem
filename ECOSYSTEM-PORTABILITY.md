@@ -50,3 +50,5 @@ Selected-source public HTTPS retrieval plus explicit local synthesis available; 
 Operator-configured optional loopback SearXNG search adapter available; synthetic HTTP contract verified, external provider not certified.
 
 Explicit one-file Go offline build and test now available; guided Go integration remains pending.
+
+Guide-backed Go generation, approved offline QA and guarded save now available.
