@@ -22,3 +22,15 @@ GLIMMER_RUST_LSP_REAL=1 GLIMMER_RUST_ANALYZER=YOUR_TRUSTED_RUST_ANALYZER \
 ```
 
 See also [LSP-QA.md](LSP-QA.md) for the existing C/C++ adapter and [GRAPHIFY.md](GRAPHIFY.md) for graph extraction.
+
+## Use granted files directly (RC40)
+
+For a project rather than pasted source text, first use the existing capability registry to explicitly grant read access to a narrow source folder. The project variant reads only the selected relative Rust paths, not the entire project. Select a root crate file and position:
+
+```sh
+printf '%s\n' '{"paths":["src/lib.rs","src/util.rs"],"crate_root":"src/lib.rs","edition":"2021","file":"src/lib.rs","line":1,"character":40,"operation":"definition"}' |
+  glimmer project-rust-lsp --registry YOUR_REGISTRY --grant YOUR_READ_GRANT \
+    --rust-analyzer YOUR_TRUSTED_RUST_ANALYZER --rust-toolchain YOUR_RUST_TOOLCHAIN --confirm-trusted-runtime
+```
+
+The same eight-file and 80,000-byte caps apply before disclosing source to the isolated local analyzer. The grant identity and source digests are rechecked after the query, and a response is accepted only when its input digest map matches the observed source snapshot. Concurrent changes or revocation cause refusal, not an outdated result presented as current. This is not an atomic filesystem snapshot or proof of behavior. The result remains read-only and no production actions or automatic model calls occur.

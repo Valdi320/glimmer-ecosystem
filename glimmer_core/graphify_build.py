@@ -20,9 +20,10 @@ def paths_of(request):
         raise ValueError("Do not provide generated graph files.")
     return paths
 
-def read_batch(registry,grant,paths):
+def read_batch(registry,grant,paths,*,max_bytes=MAX_BYTES):
     caps.ident(grant)
-    rows=[];budget=[MAX_BYTES]
+    if type(max_bytes) is not int or not 1<=max_bytes<=MAX_BYTES:raise ValueError("Invalid snapshot budget.")
+    rows=[];budget=[max_bytes]
     with registry.base.lock() as parent:
         g=project_propose.grant_at(registry,parent,grant)
         digest=hashlib.sha256(caps.canonical(g)).hexdigest()
