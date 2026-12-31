@@ -89,3 +89,5 @@ Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generaci
 **Investigación local:** glimmer research-evidence sintetiza fuentes públicas explícitas con identificadores y citas literales comprobadas. [RESEARCH.md](RESEARCH.md).
 
 **Buscador opcional:** glimmer local-search consulta un SearXNG local indicado explícitamente por el operador. [LOCAL-SEARCH.md](LOCAL-SEARCH.md).
+
+**Go:** glimmer go-qa compila un archivo explícito y verifica casos exactos sin red. [GO-QA.md](GO-QA.md).

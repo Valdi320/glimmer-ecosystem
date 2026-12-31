@@ -31,7 +31,7 @@ assert not os.path.exists('/dev/nvidia0')
 assert os.readlink('/proc/self/ns/net')!=sys.argv[1]
 assert os.readlink('/proc/self/ns/pid')!=sys.argv[2]
 assert os.statvfs('/usr').f_flag & os.ST_RDONLY
-for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript'):
+for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript','/opt/go'):
  if os.path.exists(optional): assert os.statvfs(optional).f_flag & os.ST_RDONLY
 print('GLIMMER_SANDBOX_OK')
 """
@@ -111,10 +111,14 @@ def check_dependencies():
     if missing:raise RuntimeError("Sandbox prerequisites missing: "+", ".join(missing))
 
 
-def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None):
+def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None):
     # Original fixed argv, namespaces, private HOME, clean env and capped scope;
     # all mounts are explicit and /dev is synthetic (no GPU devices).
-    cmd=[str(SYSTEM/"prlimit"),limit_arg("cpu",20,25),limit_arg("fsize",ARTIFACT_LIMIT),
+    # Go's standard runtime archive can exceed the existing per-file
+    # cap. Only its compile phase receives a bounded intermediate allowance;
+    # all execution phases and final binary checks retain the original limit.
+    intermediate_limit=16*1024*1024 if go is not None and writable else ARTIFACT_LIMIT
+    cmd=[str(SYSTEM/"prlimit"),limit_arg("cpu",20,25),limit_arg("fsize",intermediate_limit),
          limit_arg("nofile",128),"--",str(SYSTEM/"systemd-run"),"--user","--scope","--quiet",
          "--expand-environment=no","--unit="+unit,"-p","MemoryMax=768M","-p","MemorySwapMax=0",
          "-p","TasksMax=32","-p","CPUQuota=100%","--",
@@ -139,13 +143,15 @@ def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=N
     if clangd is not None:cmd+=["--ro-bind",str(clangd),"/opt/clangd"]
     if node is not None:cmd+=["--ro-bind",str(node),"/opt/node"]
     if typescript is not None:cmd+=["--ro-bind",str(typescript),"/opt/typescript"]
+    if go is not None:
+        cmd+=["--ro-bind",str(go),"/opt/go","--setenv","GOROOT","/opt/go","--setenv","GOTOOLCHAIN","local","--setenv","GOPROXY","off","--setenv","GOSUMDB","off","--setenv","GOENV","off","--setenv","GO111MODULE","off","--setenv","CGO_ENABLED","0","--setenv","GOMAXPROCS","1","--setenv","GOPATH","/tmp/gopath","--setenv","GOCACHE","/tmp/go-cache","--setenv","GOMODCACHE","/tmp/gomodcache"]
     return cmd+["--",*argv]
 
 
-def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,label="phase"):
+def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,label="phase"):
     safe_text(stdin,MAX_INPUT)
     unit="glimmer-qa-"+uuid.uuid4().hex+".scope"
-    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript)
+    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript,go=go)
     started=time.monotonic()
     with tempfile.TemporaryFile() as output:
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)

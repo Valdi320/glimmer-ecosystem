@@ -89,3 +89,5 @@ Guide-backed JavaScript and native TypeScript generation now supports the same e
 **Local evidence research:** glimmer research-evidence reads explicitly selected public sources and synthesizes one local report with checked IDs and exact excerpts. See [RESEARCH.md](RESEARCH.md).
 
 **Optional search:** glimmer local-search queries an explicitly configured local SearXNG service, returning untrusted candidates. See [LOCAL-SEARCH.md](LOCAL-SEARCH.md).
+
+**Go QA:** glimmer go-qa checks an explicitly supplied standalone file and exact cases offline. See [GO-QA.md](GO-QA.md).

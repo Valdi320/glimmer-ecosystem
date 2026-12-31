@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc29
+# Portable edition scope — 0.1.0rc30
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -124,3 +124,5 @@ RC27 adds bounded explicit public HTTPS evidence retrieval without redirects or 
 RC28 adds selected-source local research synthesis with exact citation checks, deduplication and partial-source receipts. No autonomous search or semantic truth guarantee.
 
 RC29 adds explicit optional local SearXNG search candidate retrieval, no automatic page fetching or external provider certification.
+
+RC30 adds explicit-source offline Go QA, preserving the existing sandbox with a measured compile-only 16 MiB intermediate file allowance and 8 MiB final artifact cap.

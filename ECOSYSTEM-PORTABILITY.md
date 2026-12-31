@@ -48,3 +48,5 @@ Explicit one-URL public HTTPS evidence retrieval is available; search, research 
 Selected-source public HTTPS retrieval plus explicit local synthesis available; automatic search and broad research orchestration remain pending.
 
 Operator-configured optional loopback SearXNG search adapter available; synthetic HTTP contract verified, external provider not certified.
+
+Explicit one-file Go offline build and test now available; guided Go integration remains pending.
