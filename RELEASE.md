@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc49
+# Portable edition scope — 0.1.0rc50
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -168,3 +168,7 @@ Optional separately installed Muslin 2.1.0 and Bob 1.4, bounded template simulat
 ## Ferracotta creature QA
 
 Optional separately installed Ferracotta 0.2.0 and Bob 1.4; built-in creature candidates, typed optional iris edit, dry-run/export identity and structural mesh inspection. No motion or visual certification, no production replacement.
+
+## Guided asset parameters
+
+Explicit Muslin/Ferracotta selection and independent parameter criteria; bounded local-model proposals, observed preset checks and Bob digest before guarded creation. No visual or motion certification.
