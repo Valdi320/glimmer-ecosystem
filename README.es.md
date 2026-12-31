@@ -68,3 +68,6 @@ Consulta [TOOL-CHAT.md](TOOL-CHAT.md). El usuario autoriza el proyecto y operaci
 
 ## Guías de lenguajes y herramientas
 Consulta [LANGUAGES.md](LANGUAGES.md). 27 guías propias adaptadas, con referencias, ejercicios sintéticos y registro explícito. No instala compiladores ni supone que el modelo domine el lenguaje.
+
+## Programación guiada y comprobada
+Consulta [GUIDED-CODE.md](GUIDED-CODE.md). Una guía habilitada orienta al modelo; la ejecución aislada requiere aprobación y las pruebas las aporta el usuario. Correcciones acotadas sin modificar proyectos.

@@ -77,3 +77,6 @@ See [TOOL-CHAT.md](TOOL-CHAT.md). Explicit local disclosure, bounded read-only a
 
 ## Portable language learning guides
 See [LANGUAGES.md](LANGUAGES.md). 27 original adapted guides and references, explicit local registry, source provenance and synthetic exercises. No compilers included or automatic mastery claim.
+
+## Guided single-file programming
+See [GUIDED-CODE.md](GUIDED-CODE.md). Explicit enabled language guide, model-generated source draft and separately authorized isolated QA with independent user-provided cases. Limited corrections; no project writes.

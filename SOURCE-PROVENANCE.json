@@ -146,5 +146,10 @@
     "file": "glimmer_core/language_cli.py",
     "source_name": "new original candidate code",
     "adaptation": "Public catalog and explicit enable/disable/show/status CLI."
+  },
+  {
+    "file": "glimmer_core/guided_code.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Combines public language registry with exact digest, local API adapter, strict parser and isolated QA. Explicit operator approval and immutable hidden user oracle, hash/actual output verification, bounded diagnostic repair. No project, dependency or automatic execution authority, no private input data."
   }
 ]

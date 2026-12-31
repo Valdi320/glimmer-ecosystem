@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc9
+# Portable edition scope — 0.1.0rc10
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -57,3 +57,8 @@ Independent integrated verification: 122/122 Python tests including real sandbox
 See LANGUAGES.md. 27 original adapted guides and companion tool references, distinct historical labels, source provenance, explicit digest-pinned private registry and no automatic execution. Confirm model capability with real tasks; do not infer mastery from guide availability.
 
 Independent integrated verification: 134/134 Python tests including real sandbox QA. Catalog: 27 guides, 10 based on installed guides, 13 experimental and 4 reference-only. The Blood recipe correction was separately tested on a finite exercise. No claim that the model has mastered every language.
+
+## Guided programming
+See GUIDED-CODE.md. Local single-file generation with reviewed guide digest and explicitly authorized QA; independent user oracles remain outside model prompts. Python tests and Rust metadata checks, bounded correction count, no live project writes. Other languages draft-only.
+
+Independent integrated verification: 152/152 Python tests (including real sandbox QA and correction cases). Real CUDA DFlash2 model, explicit enabled Python guide, four independent hidden cases: all passed on the first source proposal inside the sandbox. Model key and endpoint closed. Other languages remain draft-only or compile-only as documented.
