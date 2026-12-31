@@ -46,5 +46,16 @@
     "source_name": "glimmer-launcher.py",
     "source_sha256": "e7962f6213e6a16b1d3151e4ef062bcebc73517e0d8e7c74a46eb4d2d070cb78",
     "adaptation": "Extracted pure plan validators, refinement and depth helpers; anonymized user label; explicitly no tools. No launcher, autonomous execution, action approvals or project state. Plan JSON uses the existing duplicate-key/nesting/non-finite-number validator."
+  },
+  {
+    "file": "glimmer_core/session_store.py",
+    "source_name": "sesiones.py",
+    "source_sha256": "962ae7ededa7c987cec520e7f61f9a17a3d1ffc42e65d1dc5e89f035338c3a2f",
+    "adaptation": "New self-contained port of session ID, dialogue validation, append-only canonical JSON and atomic persistence rules from installed source, same checksum recorded in the first public release. Uses existing published secure_files and strict JSON parser. Explicit empty root, count-based append lock, previous revision and explicit text-only migration; no system messages, production paths or original data."
+  },
+  {
+    "file": "glimmer_core/session_cli.py",
+    "source_name": "new original candidate code",
+    "adaptation": "CLI for explicit local operations. No external integrations or automatic context injection."
   }
 ]

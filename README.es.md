@@ -44,3 +44,6 @@ Consulta README.md para los detalles técnicos y SECURITY.md para límites de se
 No contiene modelos, DFlash ni motores de inferencia, datos personales, memoria real, sesiones guardadas, Graphify, proyectos privados ni supervisión de recursos GPU. No integra Goose o Loop. Las ampliaciones futuras deben portarse y verificarse antes de publicarse; no se copiará una instalación activa.
 
 Licencia MIT para el código propio. SOURCE-PROVENANCE.json documenta los componentes y adaptaciones.
+
+## Candidatura de sesiones locales
+Consulta [SESSIONS.md](SESSIONS.md) y el [inventario de portabilidad](ECOSYSTEM-PORTABILITY.md). Añade almacenamiento privado de texto y recuperación explícita, no memoria semántica.

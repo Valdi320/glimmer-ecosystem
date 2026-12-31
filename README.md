@@ -1,4 +1,4 @@
-# Glimmer Core — portable candidate
+# Glimmer Core — portable preview
 
 **Independent, local-first assistant design and verification toolkit.** This is a deliberately reduced edition of our private Glimmer ecosystem, not a model or a copy of the complete personal installation. It includes actual reusable logic from the planner, routing and validators, with a new read-only CLI for use with a locally running model. It does not include Goose or Loop.
 
@@ -53,3 +53,6 @@ Private deployment, personal conversations and memories, project catalogs and gr
 ## License and name
 
 MIT for original project code, as selected by the owner; see LICENSE. No model or third-party dependency is redistributed. This independent toolkit does not claim affiliation with model vendors. See SOURCE-PROVENANCE.json for source fingerprints and exact portability adaptations; RELEASE.md explains the included and excluded functionality. [Resumen en español](README.es.md).
+
+## Local session storage
+See [SESSIONS.md](SESSIONS.md) and [ECOSYSTEM-PORTABILITY.md](ECOSYSTEM-PORTABILITY.md). This adds local private text storage and explicit recovery, not semantic memory.

@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc1
+# Portable edition scope — 0.1.0rc2
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -25,3 +25,6 @@ Model weights and binaries, private launcher and machine resource controls, pers
 The documented commands exercise the extracted Python self-tests, synthetic negative/security tests, a loopback mock for plan refutation, the Rust solver's own tests, and an independent explicit finite-model CLI example. They require no real model or internet. The tests verify this portable interface, not the entire private ecosystem and not real-model performance or accuracy.
 
 Verified candidate results: 12 Python unittest cases passed (including the original routing and logical-verification self-tests), 11 Rust tests passed, the explicit constraint CLI returned 6, and the CLI help/version/route commands passed. The loopback mock specifically rejected redirects and unexpected tool requests. Source-only release; no test binaries or logs are included.
+
+## Session storage in this release
+See SESSIONS.md. Adds a local empty store, explicit append/recovery and legacy import. The portable core and solver are unchanged; 26 Python tests passed, including 14 new session tests.

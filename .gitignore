@@ -7,3 +7,6 @@ constraints-tests
 *.gguf
 *.ninfer
 *.log
+.session.lock
+*.previous.json
+sessions/
