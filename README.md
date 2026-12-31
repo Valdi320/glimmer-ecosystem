@@ -68,3 +68,6 @@ See [RUNTIME.md](RUNTIME.md) to start your own explicitly configured local serve
 
 ## Explicit project permissions
 See [CAPABILITIES.md](CAPABILITIES.md). RC6 adds an empty owner-managed registry with scoped read-only list, read and literal search. No model-driven tool dispatch or project writes.
+
+## Offline source quality laboratory
+See [QA.md](QA.md). RC7 adds explicit single-file compilation and test cases in an isolated, resource-limited Linux environment. Python and Rust metadata compilation verified; no free shell, no live project writes, no automatic model dispatch.

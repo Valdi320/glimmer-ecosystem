@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc6
+# Portable edition scope — 0.1.0rc7
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -42,3 +42,8 @@ See RUNTIME.md and CHAT.md. The optional explicit llama-server companion uses th
 See CAPABILITIES.md. A private empty registry supports scoped list, read and literal search with bounded outputs, verified directory identity and hashed observations. No model dispatch or writes. Secret filtering is conservative, not a guarantee of detecting all private data.
 
 Independent integrated verification: 93 Python tests passed in an isolated Linux environment without network or real HOME. The unchanged Rust constraint solver passed its existing 11 tests in earlier releases.
+
+## Offline source QA
+See QA.md. Explicit single-file validation, compilation and bounded test cases. The Linux namespace/cgroup laboratory refuses execution when isolation is unavailable. Python and Rust metadata compilation tested; C/C++ and Rust linked execution not certified.
+
+Independent integrated verification: 105 Python tests passed with real namespace/cgroup tests enabled, including the selected Rust toolchain. No remaining QA scopes. The separate Rust constraint solver remains unchanged (11 tests verified earlier).

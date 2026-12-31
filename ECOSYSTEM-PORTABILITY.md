@@ -13,7 +13,7 @@
 | Goal persistence / pause, resume, replacement queue and checkpoints | Published: durable manual goal state, FIFO queue, explicit replacement, checkpoints, revision and retry ledger | Actual runtime integration remains separate; no automatic execution |
 | Tool dispatch / capability and project scoping | Explicit owner-granted, bounded read-only project list/read/search with hashed observations | Model dispatch, guarded writes and external tools remain pending |
 | Project context and graph indexing | Installed environment-specific catalogs and graph adapters, not published | Generic empty configuration; third-party adapters not included by default |
-| Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Original modules not included | Prioritize pure parsers and verifiers, review execution boundaries and provenance before porting |
+| Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Explicit bounded single-file Python test and Rust compilation lab; C/C++ interface unverified | Project builds, patch guards and LSP integration remain pending |
 | Evidence and tool activity receipts | Original session and tool modules not included | Synthetic fixtures and explicit bounded input, no real receipts |
 | Startup/GPU supervision, terminal UI, model adapters | Explicit compatible local llama-server launch and cooperative guard; real CUDA DFlash2 32K verified | Other engines, GUI, cross-application resource scheduler and clean hardware matrix still pending |
 | Normal conversational assistant | Local text conversation with explicit session store and selected context | Automatic context compaction, authorized tools and goal integration remain pending |

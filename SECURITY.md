@@ -11,3 +11,5 @@ The planner's stable status means the configured model supplied two consecutive 
 The public edition does not ship private project action handlers, arbitrary tools, cross-application GPU orchestration, credential storage, or the full private supervisor and audit pipeline. Do not mix it with private data by copying a live installation.
 
 RC6 adds explicit read-only scoped project capabilities. The operator must choose and grant the scope. It cannot grant permissions to the model automatically. Never expose registry management to a model; source data may contain unrecognized secrets. See CAPABILITIES.md.
+
+RC7 offers an optional bounded source laboratory. It requires a trusted local Linux toolchain and sandbox preflight; never falls back to executing user source on the host. See QA.md for mount, scope and output limits; this is not protection against kernel vulnerabilities.

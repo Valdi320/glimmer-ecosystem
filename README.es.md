@@ -59,3 +59,6 @@ Consulta [GOALS.md](GOALS.md): cola duradera y transiciones explícitas, sin eje
 
 ## Permisos de proyectos
 Consulta [CAPABILITIES.md](CAPABILITIES.md). RC6 incorpora permisos explícitos para listar, leer y buscar texto dentro de una carpeta elegida. Sin concesiones automáticas, ejecución de órdenes del modelo ni cambios en el proyecto.
+
+## Laboratorio de calidad de código
+Consulta [QA.md](QA.md). RC7 comprueba archivos de código explícitos en un entorno aislado con límites de recursos. Python y compilación de metadatos de Rust probados. C/C++ pendientes de verificación; no modifica proyectos.

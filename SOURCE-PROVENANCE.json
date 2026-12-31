@@ -109,5 +109,16 @@
     "file": "glimmer_core/capability_cli.py",
     "source_name": "new original candidate code",
     "adaptation": "Manual operator CLI; grants, revocation, schema listing, bounded fixed read-only operations."
+  },
+  {
+    "file": "glimmer_core/code_qa.py",
+    "source_name": "code_lab.py",
+    "source_sha256": "7cf9a2735b508e94c028d35a966e3352986650da751c94854b187348882b0137",
+    "adaptation": "Extracted original inherited resource limit and bounded source checks, adapted fixed language compiler commands and systemd user scope + bwrap namespace isolation. Explicit preflight, lower resource caps, read-only run source, bounded capture, exact tests. Removed installed paths, auto compiler discovery, project and SQL handling, external dependencies and arbitrary execution. Optional explicit trusted Rust toolchain mount only. No compiler or source data distributed."
+  },
+  {
+    "file": "glimmer_core/qa_cli.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Strict source/test input through stdin, validation-only or isolated execution."
   }
 ]
