@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc23
+# Portable edition scope — 0.1.0rc24
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -112,3 +112,5 @@ RC21 adds bounded explicit multi-file previews and batch approval; independently
 RC22 adds read-only selected goal/run inspection and recovery guidance without inferring original planned steps, model calls or state mutation.
 
 RC23 adds explicit-source C/C++ Clangd hover/definition via bounded read-only offline LSP. Results are not diagnostic certification.
+
+RC24 adds explicit-source Node and native TypeScript strict QA. No package installation, arbitrary projects, or host fallback.

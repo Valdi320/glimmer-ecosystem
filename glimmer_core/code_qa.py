@@ -31,7 +31,7 @@ assert not os.path.exists('/dev/nvidia0')
 assert os.readlink('/proc/self/ns/net')!=sys.argv[1]
 assert os.readlink('/proc/self/ns/pid')!=sys.argv[2]
 assert os.statvfs('/usr').f_flag & os.ST_RDONLY
-for optional in ('/opt/rust','/opt/zig','/opt/clangd'):
+for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript'):
  if os.path.exists(optional): assert os.statvfs(optional).f_flag & os.ST_RDONLY
 print('GLIMMER_SANDBOX_OK')
 """
@@ -111,7 +111,7 @@ def check_dependencies():
     if missing:raise RuntimeError("Sandbox prerequisites missing: "+", ".join(missing))
 
 
-def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None):
+def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None):
     # Original fixed argv, namespaces, private HOME, clean env and capped scope;
     # all mounts are explicit and /dev is synthetic (no GPU devices).
     cmd=[str(SYSTEM/"prlimit"),limit_arg("cpu",20,25),limit_arg("fsize",ARTIFACT_LIMIT),
@@ -137,13 +137,15 @@ def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=N
         cmd+=["--ro-bind",str(zig),"/opt/zig","--setenv","ZIG_LOCAL_CACHE_DIR","/tmp/zig-local",
               "--setenv","ZIG_GLOBAL_CACHE_DIR","/tmp/zig-global"]
     if clangd is not None:cmd+=["--ro-bind",str(clangd),"/opt/clangd"]
+    if node is not None:cmd+=["--ro-bind",str(node),"/opt/node"]
+    if typescript is not None:cmd+=["--ro-bind",str(typescript),"/opt/typescript"]
     return cmd+["--",*argv]
 
 
-def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,label="phase"):
+def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,label="phase"):
     safe_text(stdin,MAX_INPUT)
     unit="glimmer-qa-"+uuid.uuid4().hex+".scope"
-    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd)
+    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript)
     started=time.monotonic()
     with tempfile.TemporaryFile() as output:
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)

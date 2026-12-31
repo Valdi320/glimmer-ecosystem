@@ -36,3 +36,5 @@ Explicit ordered multi-file creation/replacement preview and approval now availa
 Read-only text-run recovery guidance is available; operator must explicitly recover pending attempts and choose fresh run ID and steps.
 
 Bounded C/C++ Clangd hover and definition now available for explicit source snapshots. Full project LSP and other language servers remain pending.
+
+Explicit one-file JavaScript and native TypeScript QA is now available; guided generation adapter remains separate.

@@ -77,3 +77,5 @@ Consulta [GUIDED-SAVE.md](GUIDED-SAVE.md). Revisa el archivo exacto generado y a
 **Recuperar una meta de texto:** glimmer goal-inspect explica los intentos observados sin modificar el estado. [GOAL-INSPECT.md](GOAL-INSPECT.md).
 
 **Análisis semántico C/C++:** glimmer lsp-qa localiza definiciones y consulta tipos con Clangd explícito. Consulta [LSP-QA.md](LSP-QA.md).
+
+**JavaScript y TypeScript:** glimmer script-qa verifica sintaxis, tipos estrictos y casos de prueba de un archivo. [SCRIPT-QA.md](SCRIPT-QA.md).

@@ -277,5 +277,10 @@
     "file": "glimmer_core/lsp_qa.py",
     "source_name": "new original candidate using existing public code_qa sandbox",
     "adaptation": "Explicit trusted clangd path, bounded C/C++ source-only read-only lab, filter exact source URI and ranges, self-location unconfirmed; no diagnostics certification."
+  },
+  {
+    "file": "glimmer_core/script_qa.py",
+    "source_name": "new original candidate using existing public code_qa sandbox",
+    "adaptation": "Explicit one-file JS syntax/native TS strict compile and read-only exact user oracle cases, trusted operator paths, no package manager or host fallback. Fixed limits."
   }
 ]

@@ -77,3 +77,5 @@ See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact g
 **Recover a text goal:** glimmer goal-inspect reports observed attempts without changing state; [GOAL-INSPECT.md](GOAL-INSPECT.md).
 
 **C/C++ source navigation:** glimmer lsp-qa uses explicit trusted Clangd to obtain bounded hover and definition. See [LSP-QA.md](LSP-QA.md).
+
+**JavaScript and TypeScript QA:** glimmer script-qa runs explicit one-file Node/native TypeScript checks and exact cases. See [SCRIPT-QA.md](SCRIPT-QA.md).
