@@ -44,3 +44,5 @@ Guide-backed JavaScript/native TypeScript generation with explicitly approved QA
 Explicit source-map snapshot now available with Python AST facts and hashed inventory for other languages; full graph indexing and third-party Graphify adapter remain pending.
 
 Explicit one-URL public HTTPS evidence retrieval is available; search, research orchestration, external services and automatic tool dispatch remain pending.
+
+Selected-source public HTTPS retrieval plus explicit local synthesis available; automatic search and broad research orchestration remain pending.

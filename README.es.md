@@ -85,3 +85,5 @@ Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generaci
 **Mapa de proyecto:** glimmer project-map recoge huellas y declaraciones Python de archivos autorizados explícitamente. [PROJECT-MAP.md](PROJECT-MAP.md).
 
 **Consulta web pública:** glimmer web-evidence obtiene texto de una URL HTTPS confirmada explícitamente, sin sesiones ni redirecciones. [WEB-EVIDENCE.md](WEB-EVIDENCE.md).
+
+**Investigación local:** glimmer research-evidence sintetiza fuentes públicas explícitas con identificadores y citas literales comprobadas. [RESEARCH.md](RESEARCH.md).

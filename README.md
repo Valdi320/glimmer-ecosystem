@@ -85,3 +85,5 @@ Guide-backed JavaScript and native TypeScript generation now supports the same e
 **Explicit project map:** glimmer project-map collects selected file hashes and Python AST declarations under existing read permissions. See [PROJECT-MAP.md](PROJECT-MAP.md).
 
 **Public URL evidence:** glimmer web-evidence explicitly retrieves a bounded public HTTPS text page, no proxy, login or redirects. See [WEB-EVIDENCE.md](WEB-EVIDENCE.md).
+
+**Local evidence research:** glimmer research-evidence reads explicitly selected public sources and synthesizes one local report with checked IDs and exact excerpts. See [RESEARCH.md](RESEARCH.md).

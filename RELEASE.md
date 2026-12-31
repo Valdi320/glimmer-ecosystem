@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc27
+# Portable edition scope — 0.1.0rc28
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -120,3 +120,5 @@ RC25 connects JS/native TS to the guide-backed generation and independent user-o
 RC26 adds a bounded explicit project source map: hashes, Python AST observations and syntactic import candidates, no inferred runtime relationships.
 
 RC27 adds bounded explicit public HTTPS evidence retrieval without redirects or authorized instructions from the content, and documents the tested native TypeScript recipe.
+
+RC28 adds selected-source local research synthesis with exact citation checks, deduplication and partial-source receipts. No autonomous search or semantic truth guarantee.

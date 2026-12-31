@@ -302,5 +302,10 @@
     "file": "glimmer_core/web_evidence.py",
     "source_name": "new original candidate using system curl and Python standard library",
     "adaptation": "Explicit one public HTTPS URL with bounded DNS, public IP screening and single fixed connection, no query/credentials/proxy/redirect, TLS and remote address checked, bounded text/raw hash evidence; no model instructions treated as authorized."
+  },
+  {
+    "file": "glimmer_core/research_evidence.py",
+    "source_name": "new original candidate reusing public web_evidence and LocalModel",
+    "adaptation": "Explicit source list and local disclosure, bounded public source fetches, dedup and partial receipts, single text-only local synthesis, exact source IDs and short quoted excerpts checked. No semantic/truth guarantee or model actions."
   }
 ]
