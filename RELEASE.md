@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc84
+# Portable edition scope — 0.1.0rc85
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -446,3 +446,5 @@ RC82 ports standalone type-module checking and pure Roc expectation testing with
 RC83 ports standalone Bend 2 and Lobster CPU verification with pinned bundles, fixed check and run phases, exact separate output oracle and no GPU or network. A fictional SQL payout/reopen example verifies distinct legitimate equal amounts and repeated-ID negative controls. [Experimental QA](EXPERIMENTAL-QA.md), [SQL QA](SQL-QA.md).
 
 RC84 ports standalone Koka compilation through fixed one-job optimized GCC and pinned lld, followed by separate read-only isolated executable verification and exact stdout. The earlier GHC thread cap, debug intermediate size and absent system linker were handled without weakening sandbox limits. [Koka QA](KOKA-QA.md).
+
+RC85 ports fixed offline Flix 0.82.3 checks and separately authored assertions using a dedicated pinned JDK/JAR tree and an empty dependency manifest. No generated sample tests; exact nonzero named test count, skipped and failed tests refused. [Flix QA](FLIX-QA.md).

@@ -640,5 +640,11 @@
     "source_name": "extra_languages.py",
     "source_sha256": "252f1e30d37f5a606b6452e581c9be101638f252338b0033a899f9eb3caf1c66",
     "adaptation": "Port fixed standalone Koka C backend into existing isolated build and artifact-only execution with pinned dedicated Koka and lld trees, explicit system GCC, one job and bounded optimized intermediates. Exact separate output oracle; no host fallback, package downloads or native paths."
+  },
+  {
+    "file": "glimmer_core/flix_qa.py",
+    "source_name": "extra_languages.py",
+    "source_sha256": "252f1e30d37f5a606b6452e581c9be101638f252338b0033a899f9eb3caf1c66",
+    "adaptation": "Port fixed Flix project check/test recipe to explicit pinned dedicated JDK/JAR bundle, minimal dependency-free manifest, separate caller assertions and exact named nonzero success count, no generated sample tests. No native paths, downloaded runtime files or host fallback."
   }
 ]
