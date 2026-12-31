@@ -29,3 +29,6 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 Weights, secrets, private histories and third-party binaries are intentionally excluded. They are not a missing public source-code deliverable. A full-featured private environment requires additional independently installed tooling and explicit configuration.
 
 For exact per-component usage and limits, follow the linked command guides in the README. For release history and source provenance, see [RELEASE.md](RELEASE.md) and [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json).
+
+RC57 adds model-guided selection of previously adopted fixed operations, with
+separate reviewed execution and no model access to source bytes or local paths.

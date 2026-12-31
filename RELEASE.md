@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc56
+# Portable edition scope — 0.1.0rc57
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -196,3 +196,9 @@ Optional private vector-only cache and exact canonical source recheck. Original 
 ## Custom skill registry
 
 Explicit private guide or fixed trusted executable manifest, exact owner-reviewed binding and exact smoke result, isolated read-only CPU operation and changed-binary refusal. No automatic download, arbitrary command execution or private adoption data bundled.
+
+## Guided custom skill selection
+
+Local model selects one approved operation from a bounded list, or abstains.
+The source is not sent to the model. Separate digest-bound preview and execution
+approval; only the reviewed fixed operation and exact source can execute.

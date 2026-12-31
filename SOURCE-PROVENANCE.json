@@ -73,7 +73,7 @@
     "file": "glimmer_core/goals.py",
     "source_name": "sesiones.py",
     "source_sha256": "962ae7ededa7c987cec520e7f61f9a17a3d1ffc42e65d1dc5e89f035338c3a2f",
-    "adaptation": "Standalone adaptation of original new goal, control, status, checkpoint, archive/replacement and queued-order invariants. Keeps original 60–43200 seconds and 2000-character objective limits. A single atomic state publication replaces coupled multi-file controls; explicit FIFO goal queue, revision and operation IDs, manual simulated elapsed time. Uses published Store lock and secure file primitives, no launcher/project scope/data or original goal records."
+    "adaptation": "Standalone adaptation of original new goal, control, status, checkpoint, archive/replacement and queued-order invariants. Keeps original 60\u201343200 seconds and 2000-character objective limits. A single atomic state publication replaces coupled multi-file controls; explicit FIFO goal queue, revision and operation IDs, manual simulated elapsed time. Uses published Store lock and secure file primitives, no launcher/project scope/data or original goal records."
   },
   {
     "file": "glimmer_core/goal_cli.py",
@@ -185,7 +185,7 @@
   {
     "file": "glimmer_core/code_qa.py",
     "source_name": "public RC11 code_qa.py",
-    "adaptation": "Explicit recognized read-only Zig release mount and tmpfs caches, fixed C/C++ frontends and Rust linker shim, single CPU affinity preserving existing quotas, opt-in compiler wall cap 10–20s. C++ Zig linking refused after timeout. No external binaries or toolchains included."
+    "adaptation": "Explicit recognized read-only Zig release mount and tmpfs caches, fixed C/C++ frontends and Rust linker shim, single CPU affinity preserving existing quotas, opt-in compiler wall cap 10\u201320s. C++ Zig linking refused after timeout. No external binaries or toolchains included."
   },
   {
     "file": "glimmer_core/guided_code.py",
@@ -466,5 +466,11 @@
     "source_name": "Original portable subset based on native Glimmer skill_registry.py manifest/approval/smoke workflow",
     "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
     "adaptation": "Explicit private registry, guide-only or exact trusted binary fingerprint, fixed path-free operations, exact (not substring) smoke results, no overwrite or generic interpreter, optional isolated read-only runtime mount, no automatic downloads or project/post processing."
+  },
+  {
+    "file": "glimmer_core/guided_skills.py",
+    "source_name": "adopted_skills.py + guided_assets.py (public RC56)",
+    "source_sha256": "58456ffb1410007b220434d8a35f443bfcb9eebf3b2d3ac1e8f8f2a265bac3ff",
+    "adaptation": "New bounded two-phase selection using existing verified registry and LocalModel; no private data."
   }
 ]
