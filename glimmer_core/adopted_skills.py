@@ -59,18 +59,47 @@ def bundle_spec(r):
 def observed_bundle(r):
     info=bundle_spec(r)
     if info is None:return None
-    # Reuse the image adapter's general-purpose bounded file tree hashing.
-    # This path only fingerprints the selected local runtime; no GPU action.
-    from . import image_engine
+    from . import runtime_bundle
     root,entry=info
-    snapshot=image_engine.snapshot(root);h=hashlib.sha256()
-    for rel,fp in snapshot:
-        leaf,d=image_engine.file_digest(root/rel,image_engine.MAX_ENGINE_BYTES)
-        if d!=fp:raise ValueError("Runtime bundle changed.")
-        h.update(rel.encode()+b"\0"+bytes.fromhex(leaf))
-    if h.hexdigest()!=r["bundle"]["tree_sha256"] or image_engine.snapshot(root)!=snapshot:
-        raise ValueError("Runtime bundle fingerprint mismatch.")
+    snapshot=runtime_bundle.verified(root,r["bundle"]["tree_sha256"])
     return root,entry,snapshot
+
+def artifact_path(operation,project):
+    artifact=operation.get("artifact")
+    if artifact is None:return None
+    if project is None or not isinstance(artifact,dict) or set(artifact)!={"kind","path"} or artifact["kind"]!="elf":
+        raise ValueError("Only a declared ELF artifact in a project is supported.")
+    p=work_path(artifact["path"])
+    all_paths=[project,*[work_path(k) for k in operation["project"]["files"]]]
+    if any(p==q or p in q.parents or q in p.parents for q in all_paths):
+        raise ValueError("Artifact and source collide.")
+    return p
+
+def structured_arg(arg,filename,artifact,bundle):
+    if not isinstance(arg,dict) or set(arg)!={"kind","path","prefix","suffix"}:
+        raise ValueError("Invalid reviewed path argument.")
+    k=arg["kind"]
+    for field in ("prefix","suffix"):
+        if not isinstance(arg[field],str) or not re.fullmatch(r"[A-Za-z0-9._+=,-]{0,80}",arg[field]):
+            raise ValueError("Invalid fixed prefix/suffix.")
+    if k=="bundle":
+        if bundle is None:raise ValueError("Bundle path without pinned bundle.")
+        path=work_path(arg["path"])
+        if not (bundle[0]/path).is_file() or (bundle[0]/path).is_symlink():raise ValueError("Bundle file not available.")
+        target="/opt/adopted-bundle/"+path.as_posix()
+    elif k=="input" and arg["path"] is None:target="/work/"+filename.as_posix()
+    elif k=="artifact" and arg["path"] is None and artifact is not None:target="/work/"+artifact.as_posix()
+    else:raise ValueError("Unsupported reviewed path argument.")
+    return arg["prefix"]+target+arg["suffix"]
+
+def read_artifact(work,path):
+    dest=work/path
+    with secure_files.directory_fd(dest.parent) as fd:
+        raw,st=secure_files.read_at(fd,dest.name,code_qa.ARTIFACT_LIMIT,with_stat=True)
+    if st.st_nlink!=1 or not st.st_mode&0o111 or not raw.startswith(b"\x7fELF"):
+        raise ValueError("Verified regular executable ELF artifact required.")
+    return dest,hashlib.sha256(raw).hexdigest()
+
 
 def validate(m):
     if not isinstance(m,dict) or set(m)!={"id","name","version","aliases","purpose","guide","sources","runtime"}:raise ValueError("Invalid skill manifest.")
@@ -91,14 +120,20 @@ def validate(m):
     if not isinstance(ops,dict) or not 1<=len(ops)<=12:raise ValueError("Explicit fixed operations required.")
     for op,o in ops.items():
         sid_of(op)
-        if not isinstance(o,dict) or not {"argv","extension","description","smoke_input","smoke_output"}<=set(o)<={"argv","extension","description","smoke_input","smoke_output","project"}:raise ValueError("Invalid operation.")
+        if not isinstance(o,dict) or not {"argv","extension","description","smoke_input","smoke_output"}<=set(o)<={"argv","extension","description","smoke_input","smoke_output","project","artifact"}:raise ValueError("Invalid operation.")
         text(o["description"],500);text(o["smoke_input"],8000);text(o["smoke_output"],4000)
         if not isinstance(o["extension"],str) or not re.fullmatch(r"\.[a-z0-9]{1,12}",o["extension"]):raise ValueError("Invalid extension.")
         project=project_of(o["project"],o["extension"]) if "project" in o else None
+        artifact=artifact_path(o,project)
         args=o["argv"]
         if not isinstance(args,list) or not 1<=len(args)<=25 or args.count("{input}") not in ((0,1) if project is not None else (1,)):
             raise ValueError("Exact input placeholder or explicit project template required.")
         for arg in args:
+            if isinstance(arg,dict):
+                if project is None:raise ValueError("Structured argument requires explicit project.")
+                info=bundle_spec(r)
+                structured_arg(arg,project,artifact,info)
+                continue
             if arg=="{input}" or (project is not None and arg=="/work"):continue
             if not re.fullmatch(r"[A-Za-z0-9._+=,-]{1,150}",text(arg,150)):raise ValueError("Only fixed path-free argument tokens allowed.")
     return m
@@ -123,19 +158,39 @@ def invoke(m,op,source,runner=code_qa.run_isolated):
         for rel,raw in contents.items():
             dest=w/rel;dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
             dest.write_bytes(raw);dest.chmod(0o600)
+        artifact=artifact_path(o,filename if project is not None else None)
+        if artifact is not None:
+            (w/artifact).parent.mkdir(mode=0o700,parents=True,exist_ok=True)
         bundle=observed_bundle(m["runtime"])
         mounts={"adopted":binary} if bundle is None else {"adopted_bundle":bundle[0]}
         exe="/opt/adopted-binary" if bundle is None else "/opt/adopted-bundle/"+bundle[1].as_posix()
         pre=runner(w,["/usr/bin/python3","-I","-B","-c",code_qa.PREFLIGHT,os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],timeout=5,label="skill-preflight",**mounts)
         if not proof_qa.clean(pre) or pre["output"].strip()!="GLIMMER_SANDBOX_OK":raise ValueError("Skill sandbox unavailable.")
-        args=[exe,*[("/work/"+filename.as_posix()) if x=="{input}" else x for x in o["argv"]]]
-        r=runner(w,args,timeout=10,label="skill-operation",**mounts)
+        args=[exe,*[structured_arg(x,filename,artifact,bundle) if isinstance(x,dict)
+                    else ("/work/"+filename.as_posix()) if x=="{input}" else x for x in o["argv"]]]
+        r=runner(w,args,timeout=15 if artifact is not None else 10,writable=True,label="skill-compile",**mounts) if artifact is not None else runner(w,args,timeout=10,label="skill-operation",**mounts)
+        compiled=None
         for rel,raw in contents.items():
             dest=w/rel
             with secure_files.directory_fd(dest.parent) as fd:
                 if secure_files.read_at(fd,dest.name,32000)!=raw:raise ValueError("Input or template changed.")
+        if artifact is not None and proof_qa.clean(r):
+            compiled=r
+            program,artifact_sha=read_artifact(w,artifact)
+            with tempfile.TemporaryDirectory(prefix="glimmer-skill-elf-") as execution:
+                isolated=pathlib.Path(execution)
+                pre=runner(isolated,["/usr/bin/python3","-I","-B","-c",code_qa.PREFLIGHT,os.readlink("/proc/self/ns/net"),os.readlink("/proc/self/ns/pid")],timeout=5,benchmark_program=program,label="skill-elf-preflight")
+                if not proof_qa.clean(pre) or pre["output"].strip()!="GLIMMER_SANDBOX_OK":raise ValueError("ELF sandbox unavailable.")
+                r=runner(isolated,["/opt/benchmark-program"],timeout=5,benchmark_program=program,label="skill-elf-run")
+            if read_artifact(w,artifact)[1]!=artifact_sha:raise ValueError("Compiled artifact changed.")
+            for rel,raw in contents.items():
+                dest=w/rel
+                with secure_files.directory_fd(dest.parent) as fd:
+                    if secure_files.read_at(fd,dest.name,32000)!=raw:raise ValueError("Input or template changed.")
     if observed_binary(m)!=binary:raise ValueError("Executable changed.")
-    return {"ok":proof_qa.clean(r),"returncode":r["returncode"],"timeout":r["timeout"],"output_incomplete":r["output_incomplete"],"untrusted_output":r["output"]}
+    result={"ok":proof_qa.clean(r),"returncode":r["returncode"],"timeout":r["timeout"],"output_incomplete":r["output_incomplete"],"untrusted_output":r["output"]}
+    if compiled is not None:result|={"artifact_sha256":artifact_sha,"compile_diagnostic":compiled["output"],"formal_correctness_certified":False}
+    return result
 
 class Registry:
     def __init__(self,path):

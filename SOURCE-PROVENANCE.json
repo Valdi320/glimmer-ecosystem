@@ -526,5 +526,11 @@
     "source_name": "skill_registry.py",
     "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
     "adaptation": "Port fixed project template inputs and explicitly pinned complete runtime bundle; use exact smoke output and read-only isolated workspace. No private manifest or arbitrary postprocessor."
+  },
+  {
+    "file": "glimmer_core/adopted_skills.py",
+    "source_name": "skill_registry.py",
+    "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
+    "adaptation": "Port fixed compiler artifact operation with structured pinned path tokens and separate direct ELF execution instead of interpreter post shim; exact output and source/artifact identity checks."
   }
 ]

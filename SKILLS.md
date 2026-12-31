@@ -51,7 +51,7 @@ The original executable path and executable SHA-256 are still mandatory,
 and the entry must be that executable relative to the bundle root. Use a
 dedicated trusted runtime directory, not your home or a project. No symlinks,
 special files, automatic downloads, external dependencies or arbitrary
-mounts. The complete regular-file tree is bounded at 128 files and 2 GiB and
+mounts. The complete regular-file tree is bounded at 4,096 files and 512 MiB and
 is mounted read-only. Its digest is calculated by concatenating, in sorted
 relative file-name order, each UTF-8 relative name, NUL byte, and binary
 SHA-256 of that file, then taking SHA-256 of that sequence. A changed
@@ -73,3 +73,39 @@ compiler and full local standard library bundle: `check --offline` and
 `test --offline --engine vm --trials 8`, exact complete smoke output, and a
 deliberately incorrect test was rejected. The compiler and standard library
 are not bundled in Glimmer. The operator supplies legitimate upstream files.
+
+## Compiled ELF artifact operations (RC65)
+
+A project operation may additionally declare exactly
+`"artifact":{"kind":"elf","path":"program"}`. The build step gets a private
+writable temporary project; the selected compiler/runtime bundle stays
+read-only. A successful build must create the specified regular executable
+ELF with a bounded size. The host checks input/template bytes and the artifact
+digest, then runs the ELF directly in a fresh read-only isolated workspace,
+without shell, Python/Node launch shim, compiler bundle or original project.
+The build diagnostic is separate from the exact program output; a failed
+build never starts the artifact. Execution cannot replace project files.
+No general postprocessor is enabled.
+
+Structured fixed path tokens permit reviewed compiler arguments such as:
+```json
+{"kind":"artifact","path":null,"prefix":"","suffix":""}
+{"kind":"bundle","path":"library/core/src/lib.rt","prefix":"core=","suffix":""}
+{"kind":"input","path":null,"prefix":"example=","suffix":",core,std"}
+```
+Only an existing file in the pinned separate bundle, the template input or
+the declared output file is substituted. Prefix/suffix have a narrow ASCII
+token grammar. No user/model-provided arbitrary paths or argument strings
+are accepted at execution time. Bundle metadata cache is process-local and
+the entire tree is re-enumerated; any changed identity invalidates the cached
+digest. All symlinks are refused; if a legitimate upstream bundle uses
+internal symlinks, prepare a dedicated dereferenced copy only after verifying
+every target is a regular file within that exact upstream bundle.
+
+Actual [Rattle](https://github.com/anthropics/rattle) Rust-dialect and native
+Rattle fixtures compiled and ran with independent exact stdout, and a
+deliberate arithmetic mutant failed. These were explicit experimental
+`--unproved` builds, whose compiler diagnostic says no theorem covers the
+artifact. A smoke/output test is **not** formal proof or universal correctness.
+The engine, libraries and any compiler-specific toolchain remain separately
+installed by the owner.

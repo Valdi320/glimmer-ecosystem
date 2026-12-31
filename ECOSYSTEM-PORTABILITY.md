@@ -60,3 +60,7 @@ RC64 adds native project-template operations and pinned adjacent runtime bundles
 to the existing adopted skills registry; tested with Blood and its standard
 library. Arbitrary post scripts / additional compiler-specific dependencies
 remain outside this version.
+
+RC65 adds the fixed compiled-ELF artifact path and larger bounded pinned bundles
+for toolchains such as Rattle. Direct Rattle Rust-dialect and native examples
+were checked; generic post scripts and other artifact formats remain separate.

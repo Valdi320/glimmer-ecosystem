@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc64
+# Portable edition scope — 0.1.0rc65
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -253,3 +253,11 @@ Explicit project input path and fixed bounded read-only template files, full
 pinned runtime bundle mounted separately where a tool needs adjacent libraries.
 Actual Blood 0.0.28 offline check and test verification, incorrect test refused.
 No generic postprocessor or automatic installation.
+
+## Isolated compiled artifact execution
+
+Adopted project skills may compile a fixed ELF artifact and execute it directly
+in a separate read-only sandbox. Structured pinned paths, separate build and
+execution diagnostics, source/artifact identity checks, no generic interpreter.
+Actual Rust-dialect and native Rattle examples, incorrect mutant refused;
+explicit experimental unproved build, not a formal proof.
