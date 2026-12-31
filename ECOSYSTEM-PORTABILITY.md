@@ -11,17 +11,17 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 | Projects | Narrow read grants, hashed observations, Python AST source map and model proposals; guarded manual single/multi-file changes | General autonomous write authority, atomic multi-file transactions, arbitrary project-wide build |
 | Graphify | Explicit existing-graph queries using separate trusted installation, isolated selected-source generation, model query tool; Python call extraction tested | Static completeness; Rust test omitted real cross-module call, graph is not proof of execution |
 | Rust Analyzer / Clangd | Explicit scoped hover and definition. Rust cross-module definition and unknown-symbol control verified; DFlash used Rust + Graphify in one conversation and cross-checked result | Full Cargo dependencies, build scripts/proc macros, project-wide diagnostics or runtime correctness |
-| Programming QA | Explicit isolated Python, C, Rust, C++ compile checks, dependency-free Cargo library, JS/TS and Go; separately approved guided generation and save | Arbitrary dependency graphs or untested compiler platforms; no execution outside the sandbox |
+| Programming QA | Explicit isolated Python, C, Rust, C++ compile checks, dependency-free Cargo library, JS/TS and Go; separately approved guided generation and save | Arbitrary dependency graphs or untested compiler platforms; the ProofGate console regression profile is scoped evidence, not formal proof of all code; no execution outside the sandbox |
 | Languages and guides | 28 original adapted language and companion guides, explicit opt-in; verified Rust, Python, C, JS/TS and Go workflows | A guide is not training or a benchmark of full language mastery |
 | Goals | Durable text goal state, queue, bounded steps, attempts and recovery guidance | External side effects or unrestricted scheduled autonomous actions |
 | Installation | Versioned verified source install, no overwrite, private workspace quickstart; Debian clean install independently tested | Automatic dependency/model installation, universal environment compatibility |
 | GPU/CPU scheduling | Portable runtime has cooperative resource guard; private isolated CPU/GPU cohort experimental proof | Dynamic cross-application resource arbitration and native scheduler production parity |
-| Assets, media and UI | Optional Bob 1.4 explicit and model-guided GLB candidates, structural inspection and separately approved export; Sculta independent contact critique | Full private graphical, music, asset-tool chains and proprietary/local user data redistribution |
+| Assets, media and UI | Optional Bob 1.4 creation and structural inspection, Sculta 0.6.0 contact critique, Muslin 2.1.0 garment simulation and Ferracotta 0.2.0 creature exports; model-guided candidate parameters checked in real DFlash tests | Full private graphical, music, asset-tool chains and proprietary/local user data redistribution |
 
 ## Verification baseline
 
-- RC42 on the development Bazzite machine: 521 integrated tests passed with configured real toolchains and optional services, plus a real DFlash model conversation using Graphify and Rust Analyzer together.
-- Independent RC41 clean Debian 13 installation: 152 manifest files verified, 463 tests passed and 50 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
+- RC50 on the development Bazzite machine: 579 integrated tests passed with configured real toolchains and optional services; additional real DFlash tests demonstrated both guided garment and creature candidates. RC42 separately demonstrated Graphify and Rust Analyzer together.
+- Independent RC46 clean Debian 13 installation: 164 manifest files verified, 496 tests passed and 52 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
 - Real SearXNG RC37 test used a temporary loopback provider on a separate host, returned distinct candidate sets for English and Japanese DFlash public queries, and was stopped afterward. Candidate lists aren't proof of truth or exhaustiveness.
 - The private production environment is not modified simply because a public release passes.
 

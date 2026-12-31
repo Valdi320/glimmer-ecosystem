@@ -31,7 +31,7 @@ assert not os.path.exists('/dev/nvidia0')
 assert os.readlink('/proc/self/ns/net')!=sys.argv[1]
 assert os.readlink('/proc/self/ns/pid')!=sys.argv[2]
 assert os.statvfs('/usr').f_flag & os.ST_RDONLY
-for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript','/opt/go','/opt/graphify-python','/opt/graphify-packages','/opt/rust-analyzer','/opt/bob','/opt/sculta','/opt/muslin','/opt/ferracotta'):
+for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript','/opt/go','/opt/graphify-python','/opt/graphify-packages','/opt/rust-analyzer','/opt/bob','/opt/sculta','/opt/muslin','/opt/ferracotta','/opt/proof-solver'):
  if os.path.exists(optional): assert os.statvfs(optional).f_flag & os.ST_RDONLY
 print('GLIMMER_SANDBOX_OK')
 """
@@ -111,7 +111,7 @@ def check_dependencies():
     if missing:raise RuntimeError("Sandbox prerequisites missing: "+", ".join(missing))
 
 
-def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,muslin=None,ferracotta=None):
+def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,muslin=None,ferracotta=None,proof_solver=None):
     # Original fixed argv, namespaces, private HOME, clean env and capped scope;
     # all mounts are explicit and /dev is synthetic (no GPU devices).
     # Go's standard runtime archive can exceed the existing per-file
@@ -158,13 +158,14 @@ def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=N
     if sculta is not None:cmd+=["--ro-bind",str(sculta),"/opt/sculta"]
     if muslin is not None:cmd+=["--ro-bind",str(muslin),"/opt/muslin","--setenv","RAYON_NUM_THREADS","1"]
     if ferracotta is not None:cmd+=["--ro-bind",str(ferracotta),"/opt/ferracotta","--setenv","XDG_DATA_HOME","/tmp","--setenv","XDG_CONFIG_HOME","/tmp","--setenv","XDG_CACHE_HOME","/tmp"]
+    if proof_solver is not None:cmd+=["--ro-bind",str(proof_solver),"/opt/proof-solver"]
     return cmd+["--",*argv]
 
 
-def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,muslin=None,ferracotta=None,label="phase"):
+def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,muslin=None,ferracotta=None,proof_solver=None,label="phase"):
     safe_text(stdin,MAX_INPUT)
     unit="glimmer-qa-"+uuid.uuid4().hex+".scope"
-    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript,go=go,graphify=graphify,rust_analyzer=rust_analyzer,bob=bob,sculta=sculta,muslin=muslin,ferracotta=ferracotta)
+    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript,go=go,graphify=graphify,rust_analyzer=rust_analyzer,bob=bob,sculta=sculta,muslin=muslin,ferracotta=ferracotta,proof_solver=proof_solver)
     started=time.monotonic()
     with tempfile.TemporaryFile() as output:
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)
@@ -240,11 +241,21 @@ def run(spec,*,rust_toolchain=None,zig_toolchain=None,compile_seconds=MAX_TIMEOU
         compile=run_isolated(work,compile_cmd,timeout=compile_seconds,writable=True,rust=rust,zig=zig,label="compile")
         result={"status":"compile_error_or_infrastructure_failure","source_sha256":hashlib.sha256(source).hexdigest(),"steps":[pre,compile],"cases":[]}
         if compile["returncode"]!=0 or compile["timeout"] or compile["output_incomplete"]:return result
+        def source_intact():
+            try:
+                with secure_files.directory_fd(work) as fd:
+                    return secure_files.read_at(fd,SOURCES[spec["language"]],MAX_SOURCE)==source
+            except (OSError,ValueError):
+                return False
+        result["source_unchanged"]=source_intact()
+        if not result["source_unchanged"]:
+            result["status"]="source_changed";return result
         if spec["mode"]=="compile":
             result["status"]="compile_pass";return result
         for i,case in enumerate(spec["cases"],1):
             step=run_isolated(work,run_cmd,stdin=case["stdin"],timeout=spec["timeout"],rust=rust,label="case_"+str(i))
             passed=step["returncode"]==0 and not step["timeout"] and not step["output_incomplete"] and step["output"]==case["expected_stdout"]
             result["steps"].append(step);result["cases"].append({"case":i,"passed":passed})
-        result["status"]="tests_pass" if all(x["passed"] for x in result["cases"]) else "test_failure_or_infrastructure_failure"
+        result["source_unchanged"]=source_intact()
+        result["status"]=("tests_pass" if all(x["passed"] for x in result["cases"]) else "test_failure_or_infrastructure_failure") if result["source_unchanged"] else "source_changed"
         return result

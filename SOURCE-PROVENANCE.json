@@ -417,5 +417,16 @@
     "file": "glimmer_core/guided_assets.py",
     "source_name": "Original guided asset parameter adapter using existing LocalModel, Muslin/Ferracotta and guarded Bob candidate creation",
     "adaptation": "Explicit operator-selected tool, trusted runtimes, independent nonempty parameter oracle, bounded structured proposals, actual observed preset checks, digest-matched candidate, no model path or command authority."
+  },
+  {
+    "file": "rust/proof_gate.rs",
+    "source_name": "Original native ProofGate gate.rs",
+    "source_sha256": "05fb6c10f540e728f81b28cdbb87041cd06d812e0ae1855118aaffe423ca427f",
+    "adaptation": "Original eight-condition admission function unchanged; appended exhaustive 4^8 test. No project-specific private policies."
+  },
+  {
+    "file": "glimmer_core/proof_qa.py",
+    "source_name": "Original portable bounded regression profile using existing code_qa and native Rust gate",
+    "adaptation": "Reviewed source, mutant, contract and selected tool artifact binding, positive and negative real runs, reordered interaction, source unchanged, independent decision cross-check. Not formal proof of whole program or complete environment attestation."
   }
 ]

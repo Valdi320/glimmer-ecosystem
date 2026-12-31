@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc50
+# Portable edition scope — 0.1.0rc51
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -172,3 +172,7 @@ Optional separately installed Ferracotta 0.2.0 and Bob 1.4; built-in creature ca
 ## Guided asset parameters
 
 Explicit Muslin/Ferracotta selection and independent parameter criteria; bounded local-model proposals, observed preset checks and Bob digest before guarded creation. No visual or motion certification.
+
+## ProofGate console regression profile
+
+Original eight-state Rust gate reused, independent exhaustive 65,536-state test; reviewed source/contract/selected tool binding, real positive and mutant observations and reordered input run. No whole-program, visual or formal-proof claim.
