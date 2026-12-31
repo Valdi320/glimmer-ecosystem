@@ -297,5 +297,10 @@
     "file": "glimmer_core/project_map.py",
     "source_name": "new original candidate reusing public project_capabilities",
     "adaptation": "Explicit source-read grant, bounded selected file hashes and Python AST observations, syntactic import path candidates only, detected changes refused. No execution, no private paths, no Graphify redistribution."
+  },
+  {
+    "file": "glimmer_core/web_evidence.py",
+    "source_name": "new original candidate using system curl and Python standard library",
+    "adaptation": "Explicit one public HTTPS URL with bounded DNS, public IP screening and single fixed connection, no query/credentials/proxy/redirect, TLS and remote address checked, bounded text/raw hash evidence; no model instructions treated as authorized."
   }
 ]

@@ -42,3 +42,5 @@ Explicit one-file JavaScript and native TypeScript QA is now available; guided g
 Guide-backed JavaScript/native TypeScript generation with explicitly approved QA and guarded save is also implemented.
 
 Explicit source-map snapshot now available with Python AST facts and hashed inventory for other languages; full graph indexing and third-party Graphify adapter remain pending.
+
+Explicit one-URL public HTTPS evidence retrieval is available; search, research orchestration, external services and automatic tool dispatch remain pending.

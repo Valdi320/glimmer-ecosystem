@@ -83,3 +83,5 @@ Consulta [GUIDED-SAVE.md](GUIDED-SAVE.md). Revisa el archivo exacto generado y a
 Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generación, verificación con casos independientes y guardado aprobado. Consulta [GUIDED-CODE.md](GUIDED-CODE.md).
 
 **Mapa de proyecto:** glimmer project-map recoge huellas y declaraciones Python de archivos autorizados explícitamente. [PROJECT-MAP.md](PROJECT-MAP.md).
+
+**Consulta web pública:** glimmer web-evidence obtiene texto de una URL HTTPS confirmada explícitamente, sin sesiones ni redirecciones. [WEB-EVIDENCE.md](WEB-EVIDENCE.md).

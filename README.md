@@ -83,3 +83,5 @@ See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact g
 Guide-backed JavaScript and native TypeScript generation now supports the same explicit independent oracle workflow and guarded save. See [GUIDED-CODE.md](GUIDED-CODE.md).
 
 **Explicit project map:** glimmer project-map collects selected file hashes and Python AST declarations under existing read permissions. See [PROJECT-MAP.md](PROJECT-MAP.md).
+
+**Public URL evidence:** glimmer web-evidence explicitly retrieves a bounded public HTTPS text page, no proxy, login or redirects. See [WEB-EVIDENCE.md](WEB-EVIDENCE.md).
