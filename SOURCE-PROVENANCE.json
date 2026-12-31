@@ -622,5 +622,11 @@
     "source_name": "code_lab.py",
     "source_sha256": "7cf9a2735b508e94c028d35a966e3352986650da751c94854b187348882b0137",
     "adaptation": "Port existing database read-only mode with stricter closed rollback-mode snapshot, explicit private path/hash/consents, sidecar rejection, immutable sandbox copy, schema and authorizer restrictions, and revalidation after execution. No access to live WAL files."
+  },
+  {
+    "file": "glimmer_core/roc_qa.py",
+    "source_name": "quality_tools.py",
+    "source_sha256": "755ac3bcb884309ce264b50ecf2ccb4c063cef3b39dbb4370c833aabdea5e953",
+    "adaptation": "Port fixed Roc check/test operation to explicit hash-pinned static compiler with interpreter-only pure expectations supplied separately from source, exact nonzero count, standalone type module and sandbox preflight. No native paths, packages, platform bundles or generated user data."
   }
 ]
