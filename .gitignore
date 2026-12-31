@@ -10,3 +10,5 @@ constraints-tests
 .session.lock
 *.previous.json
 sessions/
+
+goals.json

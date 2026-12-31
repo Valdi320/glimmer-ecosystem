@@ -59,3 +59,6 @@ See [SESSIONS.md](SESSIONS.md) and [ECOSYSTEM-PORTABILITY.md](ECOSYSTEM-PORTABIL
 
 ## Local lexical memory
 See [MEMORY.md](MEMORY.md) for private local search, verified source retrieval and topic grouping. No model or index is started.
+
+## Durable local goals
+See [GOALS.md](GOALS.md) for a manual durable goal state machine. No goal is executed automatically.

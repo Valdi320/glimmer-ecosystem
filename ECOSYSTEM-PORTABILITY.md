@@ -10,7 +10,7 @@
 | Session persistence / recovery | Published: new local store, accumulated text, single previous revision, explicit migration | Review limits before extending; keep existing canonical model |
 | Local history retrieval / topics | Published: pure topic labels, privacy view, exact/all-word search and source references | Evaluate larger stores only with measured tests; no imported history or index |
 | Semantic/hybrid memory | Original implementation uses a local external indexing/vector adapter and dependencies | Keep separate; audit licenses and enable optional adapters only, no redistributed binaries |
-| Goal persistence / pause, resume, replacement queue and checkpoints | Original session module contains these, not published | Extract validated data transitions; synthetic closed-world state tests before enabling effects |
+| Goal persistence / pause, resume, replacement queue and checkpoints | Published: durable manual goal state, FIFO queue, explicit replacement, checkpoints, revision and retry ledger | Actual runtime integration remains separate; no automatic execution |
 | Tool dispatch / capability and project scoping | Original coupled capability, tool and catalog code, not published | Explicit configuration and independently audited allowlist; remove all catalog assumptions, never distribute user's permissions |
 | Project context and graph indexing | Installed environment-specific catalogs and graph adapters, not published | Generic empty configuration; third-party adapters not included by default |
 | Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Original modules not included | Prioritize pure parsers and verifiers, review execution boundaries and provenance before porting |

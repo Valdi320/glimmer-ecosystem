@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc3
+# Portable edition scope — 0.1.0rc4
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -31,3 +31,6 @@ See SESSIONS.md. Adds a local empty store, explicit append/recovery and legacy i
 
 ## Local lexical memory in this release
 See MEMORY.md. The RC2 data format and existing commands remain unchanged. Adds explicit bounded lexical search, verifiable source references and conservative privacy filters; 43 Python tests passed, including 17 new memory tests.
+
+## Durable local goals in this release
+See GOALS.md. RC3 memory and session data formats remain unchanged. Adds explicit durable goal and FIFO queue transitions, independent idempotency receipts and recovery tests. 59 Python tests passed, including 16 new goal tests. Not an autonomous worker.

@@ -50,3 +50,6 @@ Consulta [SESSIONS.md](SESSIONS.md) y el [inventario de portabilidad](ECOSYSTEM-
 
 ## Candidatura de memoria léxica
 Consulta [MEMORY.md](MEMORY.md) para búsqueda local, recuperación verificable de citas y temas. No inicia ningún modelo ni índice.
+
+## Candidatura de metas
+Consulta [GOALS.md](GOALS.md): cola duradera y transiciones explícitas, sin ejecución automática.

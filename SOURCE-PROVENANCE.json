@@ -68,5 +68,16 @@
     "file": "glimmer_core/memory_search.py",
     "source_name": "new original candidate code",
     "adaptation": "Standalone bounded lexical retrieval from published Store, inspired by original evidence-oriented source references; immutable text digest, original excerpts and pagination. No indexing, ranking model or web access."
+  },
+  {
+    "file": "glimmer_core/goals.py",
+    "source_name": "sesiones.py",
+    "source_sha256": "962ae7ededa7c987cec520e7f61f9a17a3d1ffc42e65d1dc5e89f035338c3a2f",
+    "adaptation": "Standalone adaptation of original new goal, control, status, checkpoint, archive/replacement and queued-order invariants. Keeps original 60–43200 seconds and 2000-character objective limits. A single atomic state publication replaces coupled multi-file controls; explicit FIFO goal queue, revision and operation IDs, manual simulated elapsed time. Uses published Store lock and secure file primitives, no launcher/project scope/data or original goal records."
+  },
+  {
+    "file": "glimmer_core/goal_cli.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Manual local state inspection and explicit transitions; no runtime or automatic external effects."
   }
 ]
