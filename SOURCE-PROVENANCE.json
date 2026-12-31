@@ -120,5 +120,16 @@
     "file": "glimmer_core/qa_cli.py",
     "source_name": "new original candidate code",
     "adaptation": "Strict source/test input through stdin, validation-only or isolated execution."
+  },
+  {
+    "file": "glimmer_core/tool_chat.py",
+    "source_name": "agent_readonly.py",
+    "source_sha256": "b01c3ba16be5c40cff8a2492566fc67708db65d995cdf2c755265205ba25b406",
+    "adaptation": "Standalone adaptation of original read-only tool loop conventions: exact calls, one tool per turn, duplicate detection, bounded observations, checked protocol results and untrusted reference data. Reuses published LocalModel endpoint/profile, protocol validators, capability schemas/registry and receipt hashing. Explicit per-turn operator allowlist and disclosure consent, grant snapshot check, no model authority to grant, no shell/web/write, no persistent transcript."
+  },
+  {
+    "file": "glimmer_core/project_capabilities.py",
+    "source_name": "public RC7 project_capabilities.py",
+    "adaptation": "Backward-compatible optional expected_grant argument on Registry.invoke, checked under the existing lock before dispatch to prevent a revoke-and-regrant scope switch."
   }
 ]

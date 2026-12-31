@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc7
+# Portable edition scope — 0.1.0rc8
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -47,3 +47,8 @@ Independent integrated verification: 93 Python tests passed in an isolated Linux
 See QA.md. Explicit single-file validation, compilation and bounded test cases. The Linux namespace/cgroup laboratory refuses execution when isolation is unavailable. Python and Rust metadata compilation tested; C/C++ and Rust linked execution not certified.
 
 Independent integrated verification: 105 Python tests passed with real namespace/cgroup tests enabled, including the selected Rust toolchain. No remaining QA scopes. The separate Rust constraint solver remains unchanged (11 tests verified earlier).
+
+## Local tool conversation
+See TOOL-CHAT.md. Explicit grant, per-request operations and local disclosure confirmation, bounded one-at-a-time calls, verified observation receipts and no implicit storage.
+
+Independent integrated verification: 122/122 Python tests including real sandbox QA. In a separate actual local DFlash2 conversation the host executed exactly one authorized read, returned the exact fictional code and time, retained a verified observation receipt, rejected access after revocation, removed its temporary key and closed the endpoint. No broader tool calling compatibility is claimed.

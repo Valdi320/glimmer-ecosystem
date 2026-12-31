@@ -71,3 +71,6 @@ See [CAPABILITIES.md](CAPABILITIES.md). RC6 adds an empty owner-managed registry
 
 ## Offline source quality laboratory
 See [QA.md](QA.md). RC7 adds explicit single-file compilation and test cases in an isolated, resource-limited Linux environment. Python and Rust metadata compilation verified; no free shell, no live project writes, no automatic model dispatch.
+
+## Local model conversation with scoped tools
+See [TOOL-CHAT.md](TOOL-CHAT.md). Explicit local disclosure, bounded read-only actions, verified observation receipts. No shell, writes or automatic session history.

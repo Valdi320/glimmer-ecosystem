@@ -285,13 +285,14 @@ class Registry:
             if len(rows)==len(m["grants"]):raise ValueError("Grant not found.")
             m["grants"]=rows
             secure_files.replace(self.base.path/FILE,old,canonical(validate_manifest(m)))
-    def invoke(self,gid,operation,args):
+    def invoke(self,gid,operation,args,*,expected_grant=None):
         ident(gid)
         # Keep the registry lock across the read so revoke cannot race dispatch.
         with self.base.lock() as parent:
             m,_=self.read_at(parent)
             g=next((x for x in m["grants"] if x["id"]==gid),None)
             if g is None:raise ValueError("Explicit grant required.")
+            if expected_grant is not None and g!=expected_grant:raise ValueError("Grant changed; authorize again explicitly.")
             return execute(g,operation,args)
     def schemas(self,gid):
         ident(gid)

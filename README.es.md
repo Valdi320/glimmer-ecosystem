@@ -62,3 +62,6 @@ Consulta [CAPABILITIES.md](CAPABILITIES.md). RC6 incorpora permisos explícitos 
 
 ## Laboratorio de calidad de código
 Consulta [QA.md](QA.md). RC7 comprueba archivos de código explícitos en un entorno aislado con límites de recursos. Python y compilación de metadatos de Rust probados. C/C++ pendientes de verificación; no modifica proyectos.
+
+## Conversación local con herramientas de lectura
+Consulta [TOOL-CHAT.md](TOOL-CHAT.md). El usuario autoriza el proyecto y operaciones, y el modelo puede consultar texto con límites y recibos verificables. No obtiene permisos de escritura ni de administración.

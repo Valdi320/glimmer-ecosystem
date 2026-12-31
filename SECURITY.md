@@ -13,3 +13,5 @@ The public edition does not ship private project action handlers, arbitrary tool
 RC6 adds explicit read-only scoped project capabilities. The operator must choose and grant the scope. It cannot grant permissions to the model automatically. Never expose registry management to a model; source data may contain unrecognized secrets. See CAPABILITIES.md.
 
 RC7 offers an optional bounded source laboratory. It requires a trusted local Linux toolchain and sandbox preflight; never falls back to executing user source on the host. See QA.md for mount, scope and output limits; this is not protection against kernel vulnerabilities.
+
+RC8 tool chat requires explicit operator-selected grant, operation allowlist and local disclosure confirmation. Treat source observations as untrusted; permission checks are independent of model output. No automatic persistence, shell or writes. A local endpoint must itself be trusted.
