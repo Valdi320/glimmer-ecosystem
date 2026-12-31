@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc62
+# Portable edition scope — 0.1.0rc63
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -239,3 +239,10 @@ Native batch count of one to four, all generated PNGs verified for complete
 decode, count and distinct content before exclusive publication of an entire
 new private directory. No replacement of an existing destination, including
 a concurrent creation. No partial success. Editing remains single-image.
+
+## Local model image interpretation
+
+Natural-language request to reviewed exact image schema; explicit local
+disclosure, locked fields, exact literal visible text from the request,
+reference digest not disclosed, clarification/no action when missing.
+Actual DFlash examples verified; no generation without separate owner approval.

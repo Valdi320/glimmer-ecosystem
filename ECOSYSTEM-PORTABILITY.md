@@ -51,3 +51,7 @@ additional hardware/backend validation remain outstanding.
 
 RC62 extends the direct image adapter to one-to-four-image generation via
 verified all-or-nothing publication into a new directory; edit stays single.
+
+RC63 adds local model natural-language image proposal with explicit locked
+parameters and a separate reviewed generation step. The interpretation does
+not execute the image engine.

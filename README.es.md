@@ -77,3 +77,5 @@ MIT cubre nuestro código y las guías originales adaptadas. Los programas y mod
 [Plan de imagen local y comprobación estructural de PNG](IMAGE-PLAN.md): `image-plan` (requiere motor de imagen local externo).
 
 `image-engine`: ejecución local opcional de una a cuatro imágenes con SD CLI, plan aprobado, motor y pesos verificados y reserva GPU cooperativa ([guía](IMAGE-PLAN.md)).
+
+`image-guided`: interpretación de encargos de imagen en lenguaje natural por el modelo local; revisión antes de generar ([guía](IMAGE-PLAN.md)).

@@ -77,3 +77,5 @@ MIT covers the original project code and adapted original guides. External tools
 [Local image planning and structural PNG verification](IMAGE-PLAN.md): `image-plan` (external local image engine required).
 
 `image-engine`: optional one-to-four-image local SD CLI execution, with reviewed plan, pinned engine/weights and cooperating GPU lease ([guide](IMAGE-PLAN.md)).
+
+`image-guided`: review-only local model interpretation of natural-language image requests ([guide](IMAGE-PLAN.md)).
