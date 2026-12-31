@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc38
+# Portable edition scope — 0.1.0rc39
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -142,3 +142,5 @@ RC36 adds optional Graphify queries on explicit graph snapshots, with fixed comm
 RC37 adds explicit language, date and page filters to the existing loopback search adapter, plus visible candidate and failure counts. It does not certify locale/date coverage or install a provider.
 
 RC38 adds bounded Graphify code-only artifact generation from selected source snapshots, using the existing sandbox, exact source hash checks and separate guarded save. Python cross-file call tested; upstream Rust test missed a real cross-module call, so semantic completeness remains unverified.
+
+RC39 adds Rust Analyzer hover and definition for explicit dependency-free crate snapshots. Real cross-module definition recovered a relationship Graphify omitted, and the unknown-symbol control returned no definition. Existing sandbox caps retained with bounded CPU affinity.

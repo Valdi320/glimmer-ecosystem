@@ -362,5 +362,10 @@
     "file": "glimmer_core/graphify_build.py",
     "source_name": "new original adapter to separately installed Graphify 0.9.58, Apache-2.0, using existing project grants, sandbox and standard Graphify node-link output",
     "adaptation": "Code-only selected source snapshots, exact hashes before and after, mandatory sandbox preflight and fixed offline Graphify update, validated selected-source references, bounded graph artifact receipt, no production writes or semantic completeness claims."
+  },
+  {
+    "file": "glimmer_core/rust_lsp.py",
+    "source_name": "new original adapter to a separately installed official Rust Analyzer, using documented rust-project.json (https://rust-analyzer.github.io/book/non_cargo_based_projects.html), existing LSP transport and sandbox",
+    "adaptation": "Explicit dependency-free crate source snapshot, fixed Rust Analyzer read-only operations, explicit toolchain and sysroot, no Cargo project loading or macros/build scripts, bounded CPU affinity, strict scoped response validation."
   }
 ]
