@@ -52,3 +52,5 @@ Operator-configured optional loopback SearXNG search adapter available; syntheti
 Explicit one-file Go offline build and test now available; guided Go integration remains pending.
 
 Guide-backed Go generation, approved offline QA and guarded save now available.
+
+Fresh workspace quickstart initializes all stores privately without grants; existing assistant chat shortcut and explicit reopening.

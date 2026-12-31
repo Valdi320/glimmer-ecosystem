@@ -23,3 +23,5 @@ Use direct paths to version-specific launchers, not symlinks. No PATH change is 
 Instalación local en un directorio de versiones elegido por el usuario. Verifica una copia extraída limpia y la huella del manifiesto obtenida por separado; no descarga ni ejecuta código de terceros. Cada versión se copia a una carpeta nueva y no sobrescribe otra. No exige sudo ni cambia PATH, HOME, GPU o servicios. Los datos privados se configuran aparte. Para volver a una versión anterior, usa su ejecutable directo.
 
 For a read-only host and selected-tool diagnosis, run glimmer doctor; see [DOCTOR.md](DOCTOR.md). Presence is not compatibility.
+
+After installation, follow [QUICKSTART.md](QUICKSTART.md) to create a fresh workspace and start the explicitly configured local model chat.

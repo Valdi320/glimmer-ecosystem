@@ -27,6 +27,11 @@ For a local model, provide a trusted loopback OpenAI-compatible endpoint. You ca
 | `qa` | [Isolated source QA](QA.md), including [C and linked Rust tests, C++ compile checks](COMPILED-LANGUAGES.md) using explicit trusted installed toolchains. |
 | `goals`, `goal-step`, `goal-run` | [Durable goal state](GOALS.md), [one-step recovery](GOAL-WORKER.md), [bounded multi-step text work](GOAL-RUN.md). |
 | `runtime`, `install` | [Explicit local runtime](RUNTIME.md) and [verified offline installation](INSTALL.md). |
+| `quickstart`, `doctor` | [Fresh workspace and first conversation](QUICKSTART.md), [diagnosis](DOCTOR.md). |
+| `patch`, `bundle-patch`, `save-code` | [Guarded batch edits](BUNDLE-PATCH.md) and [reviewed source saving](GUIDED-CODE.md). |
+| `cargo-qa`, `lsp-qa`, `script-qa`, `go-qa` | [Cargo](CARGO-QA.md), [Clangd](LSP-QA.md), [Node/TS](SCRIPT-QA.md), [Go](GO-QA.md). |
+| `goal-inspect`, `project-map` | [Recovery inspection](GOAL-INSPECT.md) and [scoped source map](PROJECT-MAP.md). |
+| `web-evidence`, `research-evidence`, `local-search` | [Public URL evidence](WEB-EVIDENCE.md), [local synthesis](RESEARCH.md), [optional search](LOCAL-SEARCH.md). |
 
 Run `COMMAND --help` for options. A chosen model must support the requested local API and compatible tool-call format. A stable plan is a design that passed two reviews from the same model, not proof or completed implementation. Passing independent QA cases establishes only those cases. A goal receipt records text and reservation, not external successful work.
 
@@ -93,3 +98,5 @@ Guide-backed JavaScript and native TypeScript generation now supports the same e
 **Go QA:** glimmer go-qa checks an explicitly supplied standalone file and exact cases offline. See [GO-QA.md](GO-QA.md).
 
 Guide-backed Go generation now includes explicit approved offline QA and guarded save. See [GUIDED-CODE.md](GUIDED-CODE.md).
+
+**First use:** glimmer quickstart init creates a fresh private workspace and glimmer quickstart chat starts an explicit local conversation. See [QUICKSTART.md](QUICKSTART.md).

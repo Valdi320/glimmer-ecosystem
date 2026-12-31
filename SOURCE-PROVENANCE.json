@@ -327,5 +327,10 @@
     "file": "glimmer_core/guided_save.py",
     "source_name": "original public guarded save",
     "adaptation": "Accept existing validated receipt schema for approved Go, same exact preview and source save."
+  },
+  {
+    "file": "glimmer_core/quickstart.py",
+    "source_name": "new original candidate reusing public session, goals, capabilities, languages and assistant modules",
+    "adaptation": "Explicit fresh private staged workspace, validated initialization and no-clobber directory publication, observable partial failure, explicit local chat shortcut with existing assistant and no automatic grants or model installation."
   }
 ]

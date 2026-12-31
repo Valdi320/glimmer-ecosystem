@@ -27,6 +27,11 @@ Para usar un modelo, indica un servidor local compatible en loopback. Puede ser 
 | `qa` | [Laboratorio aislado](QA.md) y [C, Rust enlazado y C++ compilado](COMPILED-LANGUAGES.md) con herramientas propias instaladas. |
 | `goals`, `goal-step`, `goal-run` | [Metas persistentes](GOALS.md), [paso recuperable](GOAL-WORKER.md) y [varios pasos de texto acotados](GOAL-RUN.md). |
 | `runtime`, `install` | [Motor local compatible](RUNTIME.md) e [instalación offline](INSTALL.md). |
+| `quickstart`, `doctor` | [Primer uso](QUICKSTART.md) y [diagnóstico](DOCTOR.md). |
+| `patch`, `bundle-patch`, `save-code` | [Cambios aprobados por lotes](BUNDLE-PATCH.md) y [guardado revisado](GUIDED-CODE.md). |
+| `cargo-qa`, `lsp-qa`, `script-qa`, `go-qa` | [Cargo](CARGO-QA.md), [Clangd](LSP-QA.md), [Node/TS](SCRIPT-QA.md), [Go](GO-QA.md). |
+| `goal-inspect`, `project-map` | [Recuperación](GOAL-INSPECT.md) y [mapa de fuentes](PROJECT-MAP.md). |
+| `web-evidence`, `research-evidence`, `local-search` | [Consulta web](WEB-EVIDENCE.md), [síntesis](RESEARCH.md) y [búsqueda opcional](LOCAL-SEARCH.md). |
 
 Cada comando tiene `--help`. Un plan estable significa que dos revisiones del mismo modelo no encontraron objeciones materiales; no significa que se haya ejecutado. Las pruebas sólo certifican los casos comprobados. Los recibos de metas acreditan resultados de texto y presupuesto reservado, no trabajo externo.
 
@@ -93,3 +98,5 @@ Las guías de JavaScript y TypeScript nativo ya se conectan al flujo de generaci
 **Go:** glimmer go-qa compila un archivo explícito y verifica casos exactos sin red. [GO-QA.md](GO-QA.md).
 
 La guía Go se conecta al flujo de generación, verificación independiente y guardado aprobado. Consulta [GUIDED-CODE.md](GUIDED-CODE.md).
+
+**Primer uso:** glimmer quickstart init prepara una carpeta nueva privada y glimmer quickstart chat abre la conversación local explícita. [QUICKSTART.md](QUICKSTART.md).

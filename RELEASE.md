@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc31
+# Portable edition scope — 0.1.0rc32
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -128,3 +128,5 @@ RC29 adds explicit optional local SearXNG search candidate retrieval, no automat
 RC30 adds explicit-source offline Go QA, preserving the existing sandbox with a measured compile-only 16 MiB intermediate file allowance and 8 MiB final artifact cap.
 
 RC31 adds Go to guide-backed generation and independent QA/save; real DFlash2 generation checked with four independent cases.
+
+RC32 adds a fresh private no-clobber workspace initializer and explicit existing-assistant chat shortcut.
