@@ -2,11 +2,11 @@
 
 **Ecosistema de herramientas para asistentes de IA local, con licencia MIT.** Aprende a usar tus modelos locales con planificación, memoria, comprobaciones de código y herramientas bajo permisos explícitos. Esta es una edición pública portátil en desarrollo: no incluye pesos de modelos, motores ajenos, credenciales, proyectos personales ni la instalación privada completa.
 
-[English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md)
+[English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md) · [RC55 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.55)
 
 ## Empieza en tres pasos
 
-1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión de confianza](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
+1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión previa RC55 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.55) (no estable) u otra [versión previa numerada](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
 2. **Crea un espacio privado.** Desde el directorio instalado, sustituye la ruta por una carpeta nueva de tu propiedad:
 
    ```sh
@@ -73,3 +73,5 @@ MIT cubre nuestro código y las guías originales adaptadas. Los programas y mod
 [Búsqueda estructural de código](STRUCTURAL-SEARCH.md): analizador ast-grep opcional.
 
 [Comparación de rendimiento con salida comprobada](CODE-BENCHMARK.md) mediante Hyperfine opcional.
+
+[Plan de imagen local y comprobación estructural de PNG](IMAGE-PLAN.md): `image-plan` (requiere motor de imagen local externo).

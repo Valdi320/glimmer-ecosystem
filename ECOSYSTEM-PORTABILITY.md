@@ -39,3 +39,7 @@ sources, pinned ast-grep, and independently checked source coordinates.
 RC59 ports native code benchmarking through pinned Hyperfine with independent
 expected output, repeated checks and alternating bounded timing blocks. C and
 Rust exercised; C++ requires a working system compiler and linker.
+
+RC60 ports native image planning and structural PNG receipt checks; generation
+still requires the user's independently installed and manually started local
+engine. Full native GPU execution/visual evaluation remains outstanding.

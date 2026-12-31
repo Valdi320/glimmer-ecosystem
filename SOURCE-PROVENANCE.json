@@ -484,5 +484,17 @@
     "source_name": "code_intel.py",
     "source_sha256": "58f1ff508d666323a5432f56f0df19e7fd2ec91037bd26a1c9b88887880e5fba",
     "adaptation": "Port benchmark_code using existing compiler isolation and explicit independent output, pinned Hyperfine 2.0.0, one read-only program per timing sandbox, ABBA schedule and checked output before/after."
+  },
+  {
+    "file": "glimmer_core/image_plan.py",
+    "source_name": "photo_image.py",
+    "source_sha256": "1e87280543285a0b67b1b53ebae3297a4f0d42722f98000cbf9155233e8da1cc",
+    "adaptation": "Port explicit photo/edit plan and verified PNG receipt, avoid private paths/runtime/distribution; independent engine is manually operated."
+  },
+  {
+    "file": "glimmer_core/image_plan.py",
+    "source_name": "z_image.py",
+    "source_sha256": "006ad4b3aa172958237d1dc932ab22c8012ff851b2c70655abeaa8a5221000da",
+    "adaptation": "Port native text-image backend choice and separate exact lettering; no actual visual quality or lettering claim."
   }
 ]

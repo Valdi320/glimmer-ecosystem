@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc59
+# Portable edition scope — 0.1.0rc60
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -215,3 +215,11 @@ Pinned Hyperfine 2.0, independently supplied exact output, compiled artifacts
 mounted read-only, two pre-timing checks per variant and post-timing recheck.
 ABBA blocks, six samples each, conservative observed verdict or inconclusive.
 Actual C and Rust fixtures; incorrect output prevents timing.
+
+## Local image handoff and structural receipt
+
+Explicit bounded request, native FLUX/Z-Image selection and exact planned
+lettering, seeded size/count, owner-reviewed reference/output identity,
+full PNG decode and empty/damaged/unchanged/duplicate controls. Does not launch
+the external image engine or certify visual/lettering quality. Direct link to
+the independently installed RC55 preview.
