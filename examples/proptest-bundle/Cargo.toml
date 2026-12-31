@@ -1,0 +1,10 @@
+[package]
+name = "glimmer_proptest_lab"
+version = "0.0.0"
+edition = "2024"
+build = false
+[dependencies]
+proptest = {version = "=1.9.0", default-features = false, features = ["std"]}
+[profile.dev]
+debug = 0
+incremental = false

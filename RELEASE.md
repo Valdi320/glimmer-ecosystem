@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc85
+# Portable edition scope — 0.1.0rc86
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -448,3 +448,5 @@ RC83 ports standalone Bend 2 and Lobster CPU verification with pinned bundles, f
 RC84 ports standalone Koka compilation through fixed one-job optimized GCC and pinned lld, followed by separate read-only isolated executable verification and exact stdout. The earlier GHC thread cap, debug intermediate size and absent system linker were handled without weakening sandbox limits. [Koka QA](KOKA-QA.md).
 
 RC85 ports fixed offline Flix 0.82.3 checks and separately authored assertions using a dedicated pinned JDK/JAR tree and an empty dependency manifest. No generated sample tests; exact nonzero named test count, skipped and failed tests refused. [Flix QA](FLIX-QA.md).
+
+RC86 adds fixed deterministic Proptest 1.9.0 integer property QA: independent restricted arithmetic oracle, 256 generated cases per seed, shrinking counterexamples, explicit pinned prebuilt dependency bundle and artifact-only execution. Existing sandbox caps remain unchanged. [Proptest QA](PROPTEST-QA.md).
