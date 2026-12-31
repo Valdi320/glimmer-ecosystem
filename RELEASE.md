@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc71
+# Portable edition scope — 0.1.0rc72
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -310,3 +310,11 @@ on the real local Zig release. No external binaries bundled. The separate
 RC70 clean Debian install verified 242 files, passed 646 tests and skipped
 77 optional-tool tests; both README entry points now link to that tested
 preview.
+
+## RC72 — scoped hybrid semantic retrieval across sessions
+
+Combines one local query embedding with lexical and semantic rank fusion
+over one to eight independently pinned, private session indexes. Explicit
+scope, byte/hit limits, source revalidation before/after, no unselected
+session enumeration or language-model disclosure. Real CPU E5 bilingual
+cross-session retrieval and synthetic tamper/race/append controls passed.

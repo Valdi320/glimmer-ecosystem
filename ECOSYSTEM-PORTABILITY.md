@@ -6,7 +6,7 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 |---|---|---|
 | Local model and runtime | Loopback API, resource validation, explicitly configured llama-server and CUDA DFlash2 32K verified on one Bazzite GPU | Other engine/hardware combinations and full native launcher equivalence |
 | Conversations and effort | Adaptive plan mode, explicit individual/constant/off, transcript stores, bounded planning and same-model reviews | Universal reasoning accuracy; full private terminal/GUI workflow |
-| Memory and history | Durable local sessions, lexical search, explicit approved context and dialogue transfer; optional CPU E5 semantic retrieval from a bounded selected session and private vector-only cache | Full native incremental/global semantic index, private history and knowledge stores |
+| Memory and history | Durable local sessions, lexical search, explicit approved context and dialogue transfer; optional CPU E5 semantic retrieval from bounded selected sessions and private vector-only cache; explicit multi-session hybrid search | Full native incremental/global semantic index, private history and knowledge stores |
 | Research | Explicit selected-source HTTPS evidence, quoted-source verification, critical planning with claim-reference audit; loopback SearXNG locale/page/time requests verified on real temporary provider | Automatic comprehensive discovery, truth/semantic verification, every-engine coverage |
 | Projects | Narrow read grants, hashed observations, Python AST source map, eight-language structural search and model proposals; guarded manual single/multi-file changes | General autonomous write authority, atomic multi-file transactions, arbitrary project-wide build |
 | Graphify | Explicit existing-graph queries using separate trusted installation, isolated selected-source generation, model query tool; Python call extraction tested | Static completeness; Rust test omitted real cross-module call, graph is not proof of execution |
@@ -21,7 +21,7 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 
 ## Verification baseline
 
-- RC71 on the development Bazzite machine: 730 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking; RC68 verified headless FangEngine scenes; RC69 verified Odin with a dedicated Clang bundle; RC70 verifies nine tool recipes; RC71 verifies native Zig.
+- RC72 on the development Bazzite machine: 738 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking; RC68 verified headless FangEngine scenes; RC69 verified Odin with a dedicated Clang bundle; RC70 verifies nine tool recipes; RC71 verifies native Zig; RC72 adds real bilingual scoped multi-session retrieval.
 - Independent RC70 clean Debian 13 installation: 242 manifest files verified, 646 tests passed and 77 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
 - Real SearXNG RC37 test used a temporary loopback provider on a separate host, returned distinct candidate sets for English and Japanese DFlash public queries, and was stopped afterward. Candidate lists aren't proof of truth or exhaustiveness.
 - The private production environment is not modified simply because a public release passes.
@@ -88,3 +88,8 @@ explicitly adopts each manifest. A scan is not a formal proof.
 RC71 adds isolated native Zig compilation with a dedicated bounded full
 release tree and ReleaseSafe stripped build. Exact good/wrong/invalid cases
 were checked; generic bundle limits are unchanged.
+
+RC72 adds a scoped multi-session hybrid retrieval command: up to eight
+reviewed independently pinned indexes, one query embedding on CPU,
+weighted rank fusion and revalidation of all sources. No model submission
+or unindexed tail retrieval; the native global incremental index is not imported.
