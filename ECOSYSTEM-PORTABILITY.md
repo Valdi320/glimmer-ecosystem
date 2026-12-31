@@ -21,7 +21,7 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 
 ## Verification baseline
 
-- RC68 on the development Bazzite machine: 713 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking; RC68 verified headless FangEngine scenes.
+- RC69 on the development Bazzite machine: 719 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking; RC68 verified headless FangEngine scenes; RC69 verified Odin with a dedicated Clang bundle.
 - Independent RC60 clean Debian 13 installation: 218 manifest files verified, 597 tests passed and 72 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
 - Real SearXNG RC37 test used a temporary loopback provider on a separate host, returned distinct candidate sets for English and Japanese DFlash public queries, and was stopped afterward. Candidate lists aren't proof of truth or exhaustiveness.
 - The private production environment is not modified simply because a public release passes.
@@ -75,3 +75,7 @@ executed without the compiler or source. FangEngine/Rattlib headless scene
 state, named-object output, quiet, movement and double-collection mutant
 verified on a pinned compiler/library bundle. No Vulkan, full engine, audio,
 multiplayer or visual-quality certification.
+
+RC69 adds isolated Odin compilation with a dedicated pinned compiler and
+minimal separately pinned Clang linker bundle. Correct, wrong-result and
+invalid-code cases were checked. No arbitrary dependencies or host fallback.

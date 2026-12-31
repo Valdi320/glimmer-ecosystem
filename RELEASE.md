@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc68
+# Portable edition scope — 0.1.0rc69
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -284,3 +284,11 @@ movement (156 frames) smoke outputs matched; the double-collection mutant
 failed an invariant, score 41 instead of 1, exit 1. The Rattle build was
 explicitly unproved. No generic post scripts, graphics engine or external
 binary redistribution.
+
+## RC69 — native Odin verification
+
+Pinned dedicated Odin and minimal Clang toolchain trees, fixed compilation
+in the existing writable temporary sandbox, then a verified ELF in a
+separate read-only sandbox. Correct result 42, incorrect result and invalid
+source distinguished on the actual local nightly. No package fetching or
+fallback to host execution. No external binaries bundled.

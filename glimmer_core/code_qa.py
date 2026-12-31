@@ -31,7 +31,7 @@ assert not os.path.exists('/dev/nvidia0')
 assert os.readlink('/proc/self/ns/net')!=sys.argv[1]
 assert os.readlink('/proc/self/ns/pid')!=sys.argv[2]
 assert os.statvfs('/usr').f_flag & os.ST_RDONLY
-for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript','/opt/go','/opt/graphify-python','/opt/graphify-packages','/opt/rust-analyzer','/opt/bob','/opt/sculta','/opt/muslin','/opt/ferracotta','/opt/proof-solver','/etc/fonts','/opt/e5-python','/opt/e5-packages','/opt/e5/model.onnx','/opt/e5/tokenizer.json','/opt/adopted-binary','/opt/benchmark-program','/opt/adopted-bundle'):
+for optional in ('/opt/rust','/opt/zig','/opt/clangd','/opt/node','/opt/typescript','/opt/go','/opt/graphify-python','/opt/graphify-packages','/opt/rust-analyzer','/opt/bob','/opt/sculta','/opt/muslin','/opt/ferracotta','/opt/proof-solver','/etc/fonts','/opt/e5-python','/opt/e5-packages','/opt/e5/model.onnx','/opt/e5/tokenizer.json','/opt/adopted-binary','/opt/benchmark-program','/opt/adopted-bundle','/opt/clang-toolchain'):
  if os.path.exists(optional): assert os.statvfs(optional).f_flag & os.ST_RDONLY
 print('GLIMMER_SANDBOX_OK')
 """
@@ -111,7 +111,7 @@ def check_dependencies():
     if missing:raise RuntimeError("Sandbox prerequisites missing: "+", ".join(missing))
 
 
-def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,muslin=None,ferracotta=None,proof_solver=None,system_fonts=False,embedding=None,adopted=None,benchmark_program=None,adopted_bundle=None):
+def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,muslin=None,ferracotta=None,proof_solver=None,system_fonts=False,embedding=None,adopted=None,benchmark_program=None,adopted_bundle=None,clang_toolchain=None):
     # Original fixed argv, namespaces, private HOME, clean env and capped scope;
     # all mounts are explicit and /dev is synthetic (no GPU devices).
     # Go's standard runtime archive can exceed the existing per-file
@@ -168,13 +168,14 @@ def isolated_command(work,unit,argv,*,writable=False,rust=None,zig=None,clangd=N
     if adopted is not None:cmd+=["--ro-bind",str(adopted),"/opt/adopted-binary"]
     if benchmark_program is not None:cmd+=["--ro-bind",str(benchmark_program),"/opt/benchmark-program"]
     if adopted_bundle is not None:cmd+=["--ro-bind",str(adopted_bundle),"/opt/adopted-bundle"]
+    if clang_toolchain is not None:cmd+=["--ro-bind",str(clang_toolchain),"/opt/clang-toolchain","--setenv","PATH","/opt/clang-toolchain/bin:/usr/bin"]
     return cmd+["--",*argv]
 
 
-def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,muslin=None,ferracotta=None,proof_solver=None,system_fonts=False,embedding=None,adopted=None,benchmark_program=None,adopted_bundle=None,label="phase"):
+def run_isolated(work,argv,*,stdin="",timeout=5,writable=False,rust=None,zig=None,clangd=None,node=None,typescript=None,go=None,graphify=None,rust_analyzer=None,bob=None,sculta=None,muslin=None,ferracotta=None,proof_solver=None,system_fonts=False,embedding=None,adopted=None,benchmark_program=None,adopted_bundle=None,clang_toolchain=None,label="phase"):
     safe_text(stdin,MAX_INPUT)
     unit="glimmer-qa-"+uuid.uuid4().hex+".scope"
-    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript,go=go,graphify=graphify,rust_analyzer=rust_analyzer,bob=bob,sculta=sculta,muslin=muslin,ferracotta=ferracotta,proof_solver=proof_solver,system_fonts=system_fonts,embedding=embedding,adopted=adopted,benchmark_program=benchmark_program,adopted_bundle=adopted_bundle)
+    cmd=isolated_command(work,unit,argv,writable=writable,rust=rust,zig=zig,clangd=clangd,node=node,typescript=typescript,go=go,graphify=graphify,rust_analyzer=rust_analyzer,bob=bob,sculta=sculta,muslin=muslin,ferracotta=ferracotta,proof_solver=proof_solver,system_fonts=system_fonts,embedding=embedding,adopted=adopted,benchmark_program=benchmark_program,adopted_bundle=adopted_bundle,clang_toolchain=clang_toolchain)
     started=time.monotonic()
     with tempfile.TemporaryFile() as output:
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)

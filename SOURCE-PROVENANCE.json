@@ -544,5 +544,11 @@
     "source_name": "skill_registry.py",
     "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
     "adaptation": "Port fixed FangEngine/Rattlib headless run operation; direct ELF with reviewed textual input only, no Python post shim. Synthetic coin-scene smoke derived from local original QA example; no upstream code bundled."
+  },
+  {
+    "file": "glimmer_core/odin_qa.py",
+    "source_name": "skill_registry.py",
+    "source_sha256": "6e169aef9853c5e352d44c54bc8ac49b46f378f5cf2f5103088f98b1279b7ca0",
+    "adaptation": "Port original Odin and Clang dependency recipe using two independently pinned dedicated bundles, separated compile/ELF run phases and exact complete stdout. No original binaries or private manifest."
   }
 ]
