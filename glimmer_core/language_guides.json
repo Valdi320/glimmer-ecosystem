@@ -51,6 +51,25 @@
       ]
     },
     {
+      "id": "bob-pipe",
+      "name": "Bob-Pipe",
+      "kind": "installed-guide",
+      "reference_version": "Bob 1.4",
+      "guide": "Bob-Pipe uses Z up and metres. Assign each named part on a line: example = box(1, 2, 3, at=(0,0,1.5)) | mat(\"wood\"). This example was actually evaluated with Bob 1.4 and its GLB checked. Do not use piece name { ... }, which Bob rejected. box(sx,sy,sz) is centred; at translates its centre. Derive centre and half extents from the requested dimensions, especially the bottom height. Materials wood and steel were verified. Use unique named parts and scene export to include all parts; no imported files, arbitrary external dependencies or render commands. Inspect the exported GLB in a separate CPU sandbox for bounds, topology, part count and deliberate openings. Do not claim visual quality, cloth fit, physics or universal readiness from watertightness. If the evaluator provides a diagnostic or measured bounds disagree, correct the root cause rather than hiding it. Preserve a new candidate and obtain exact approval before exporting a replacement location; no overwrite. A guide is not training or general mastery.",
+      "exercise": "Create a rectangular table with four legs as five closed named parts; compare the measured bounding dimensions and Z contacts to independent requested dimensions. An invalid piece declaration must be refused without creating any asset.",
+      "sources": [
+        "https://github.com/Bndrwe/bob",
+        "https://github.com/Bndrwe/bob/releases/tag/v1.4"
+      ],
+      "provenance": [
+        {
+          "source": "bob-build-receipt.json",
+          "sha256": "1b9c5ec7708c8d7e1ad566b3a9fd916d30571be816c2fa86b26a81c870ac7a5b",
+          "section": "Synthetic Bob 1.4 table build and measurement"
+        }
+      ]
+    },
+    {
       "id": "c",
       "name": "C",
       "kind": "installed-guide",

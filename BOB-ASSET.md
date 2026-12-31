@@ -50,3 +50,26 @@ Both target parents must already exist and be user-owned, not group/world writab
 ### Real Glimmer test
 
 Glimmer's first table script used unsupported `piece name { ... }` syntax and Bob refused it without creating an asset. After one independently verified syntax example, Glimmer returned five valid Bob-Pipe lines. The second exact script built a five-part table, all parts closed, with measured dimensions 1.20 × 0.60 × 0.75 m (within 0.00001 m), four legs resting at z=0 with their tops in contact with the underside of the tabletop. The independently approved export was byte-identical. This verifies geometry for this test, not general Bob mastery, material appearance or visual quality.
+
+## Local-model generation with independent criteria (RC46)
+
+Enable the `bob-pipe` guide in your private guide registry and review its exact digest. This guide contains the actually verified assignment syntax and the known parser trap, not a claim that the model has been trained.
+
+```sh
+glimmer languages --registry YOUR_GUIDE_REGISTRY enable bob-pipe
+glimmer languages --registry YOUR_GUIDE_REGISTRY show bob-pipe
+```
+
+Ask the local model for a candidate and supply any independent structural checks you want enforced. The objective stays as human requirements; the model cannot change the oracle.
+
+```sh
+printf '%s\n' '{"objective":"Create a square stool with four legs and one seat, 0.4 × 0.4 × 0.5 m, standing on z=0.","oracle":{"parts":5,"dimensions":[0.4,0.4,0.5],"min_z":0,"require_watertight":true,"tolerance":0.00001}}' |
+  glimmer bob-guided --registry YOUR_GUIDE_REGISTRY --guide-sha EXACT_GUIDE_SHA \
+    --bob /absolute/path/bob --candidate /absolute/path/stool.glb \
+    --endpoint http://127.0.0.1:18127 --model local \
+    --confirm-local-disclosure --confirm-trusted-runtime --confirm-create-candidate
+```
+
+At most three model proposals are allowed within a shared time limit. Bob runs only in the existing isolated CPU sandbox. Invalid syntax receives a bounded diagnostic; a candidate that fails the structural oracle receives measured feedback. Intermediate attempts are disposable. The explicitly selected output is created once, only after the inspection and all requested structural criteria pass. A guide disabled during the workflow prevents final publication. No model write authority, external downloads or overwrite. An empty oracle means only structural inspection, not independent objective verification. Bounds and watertightness do not certify every shape detail, materials, aesthetics, rigging, collision or simulation behavior.
+
+Actual Bob-Pipe transfer test: after the independent table example, the real DFlash model generated a different five-part stool on its first guided attempt, 0.40 × 0.40 × 0.50 m with base at zero and all parts closed. An independent host-side check also confirmed four 4 cm square legs reaching 0.46 m and an upper seat covering the remaining 4 cm. No manual script correction. This is a validated example, not general asset or visual mastery.

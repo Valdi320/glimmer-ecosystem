@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc45
+# Portable edition scope — 0.1.0rc46
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -156,3 +156,5 @@ RC43 consolidates the English and Spanish quick-start documentation and the curr
 RC44 adds optional Bob 1.4 structural inspection of explicitly selected self-contained GLB assets. Real closed and open mesh metrics verified; malformed/external-reference inputs refused. No visual or physical quality certification, no asset modifications.
 
 RC45 adds isolated Bob-Pipe candidate generation, checked structural inspection, bounded untrusted parse diagnostics and separate digest-approved GLB export. Real Glimmer corrected its first invalid script after a verified syntax example; a five-part table passed dimensional checks and exact export.
+
+RC46 adds the explicit Bob-Pipe guide and local-model generation with bounded retries, trusted offline Bob evaluation and independent optional geometric criteria; only a verified new candidate is created.

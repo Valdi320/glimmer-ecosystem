@@ -392,5 +392,10 @@
     "file": "glimmer_core/bob_build.py",
     "source_name": "new original adapter to separately installed Bob 1.4 using existing asset inspection and guarded private file creation",
     "adaptation": "Explicit Bob script, offline isolated strict evaluation, validated and independently inspected GLB candidate, destination identity/no-overwrite creation, digest-bound export preview/apply, no model authority or visual quality certification."
+  },
+  {
+    "file": "glimmer_core/guided_bob.py",
+    "source_name": "new original guided asset workflow using public Bob build/inspect and explicitly enabled Bob-Pipe advice derived from verified synthetic exercise",
+    "adaptation": "Local-model structured script proposal, bounded syntax/measurement feedback, operator-defined independent geometry criteria, temporary attempts and exact candidate creation only after criteria pass; no model write or visual certification."
   }
 ]

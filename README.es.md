@@ -33,9 +33,9 @@ No se descargan modelos, crean permisos ni contactan servicios automáticamente.
 | Metas recuperables | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [metas](GOALS.md), [paso](GOAL-WORKER.md), [ejecución](GOAL-RUN.md), [recuperación](GOAL-INSPECT.md) |
 | Herramientas de proyecto | `permissions`, `tool-chat`, `project-map`, `project-propose` — [permisos](CAPABILITIES.md), [herramientas del modelo](TOOL-CHAT.md), [mapa de fuentes](PROJECT-MAP.md), [propuesta de cambios](PROJECT-PROPOSE.md) |
 | Escrituras aprobadas | `patch`, `bundle-patch`, `save-code` — [archivo individual](PROJECT-PATCH.md), [lote](BUNDLE-PATCH.md), [guardar código](GUIDED-SAVE.md) |
-| Lenguajes y comprobaciones | `languages`, `code`, `qa`, `cargo-qa`, `script-qa`, `go-qa`, `check` — [27 guías](LANGUAGES.md), [programación guiada](GUIDED-CODE.md), [QA](QA.md), [C/C++ y Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md) |
+| Lenguajes y comprobaciones | `languages`, `code`, `qa`, `cargo-qa`, `script-qa`, `go-qa`, `check` — [28 guías](LANGUAGES.md), [programación guiada](GUIDED-CODE.md), [QA](QA.md), [C/C++ y Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [Go](GO-QA.md) |
 | Navegar código y grafos | `lsp-qa`, `rust-lsp`, `project-rust-lsp`, `graphify-query`, `graphify-build` — [C/C++](LSP-QA.md), [Rust](RUST-LSP.md), [Graphify](GRAPHIFY.md) |
-| Estructura de assets | `bob-inspect`, `bob-build`, `bob-export` — [inspección GLB con Bob](BOB-ASSET.md) |
+| Estructura de assets | `bob-inspect`, `bob-build`, `bob-export`, `bob-guided` — [inspección GLB con Bob](BOB-ASSET.md) |
 | Instalación y diagnóstico | `quickstart`, `install`, `doctor`, `runtime` — [primer uso](QUICKSTART.md), [instalar](INSTALL.md), [diagnóstico](DOCTOR.md), [motor local](RUNTIME.md) |
 
 Ejecuta `./glimmer COMMAND --help` para conocer las opciones exactas. Los compiladores, Graphify, Rust Analyzer, SearXNG y el motor de inferencia son opcionales, se configuran expresamente y no se incluyen en este repositorio.

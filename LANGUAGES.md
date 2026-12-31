@@ -1,6 +1,6 @@
 # Portable language learning guides (RC9)
 
-This bundle contains **27 original, adapted learning guides** for languages and related verification/query tools identified in the existing local ecosystem. It is an educational reference, not a package manager, compiler distribution, or claim that a model has mastered a language. No user's project, private catalog, original history, runtime registration, executable, upstream documentation or third-party source is included. Each guide has a generic source filename/hash and section provenance, plus links to the official references used by the original guide.
+This bundle contains **28 original, adapted learning guides** for languages and related verification/query tools identified in the existing local ecosystem. It is an educational reference, not a package manager, compiler distribution, or claim that a model has mastered a language. No user's project, private catalog, original history, runtime registration, executable, upstream documentation or third-party source is included. Each guide has a generic source filename/hash and section provenance, plus links to the official references used by the original guide.
 
 Available IDs:
 
@@ -8,6 +8,7 @@ Available IDs:
 - Formal/experimental: lean4, idris2, roc, flix, koka, bend2, blood, rattle, rattle-guard.
 - Other language/runtime guides: gleam, zig, odin, lua.
 - Query/rule references: sql-sqlite, jq, rhai, exo2, lobster, verse.
+- Asset domain-specific language: bob-pipe (Bob 1.4, explicitly tested syntax).
 
 The labels describe the **historical source guide**, not what is installed on a new user's computer:
 - `installed-guide`: the private ecosystem had a local integration or guide; this package does not install it or reproduce its runtime.
@@ -38,4 +39,6 @@ The project's MIT license applies only to original portable registry implementat
 The Blood 0.0.28 guide includes a correction based on a separate local compiler experiment: do not combine the seed-range flag with trial-count or global timeout parameters. Keep the two modes separate. The reported tests confirm that finite synthetic exercise only; no model mastery, comprehensive compatibility, or safety is implied. Other guides carry historical version labels, not current-release claims.
 
 ## Español
-Aquí se publica el material didáctico propio de las 27 guías identificadas, adaptado sin recetas privadas, ni archivos de terceros. Hay guías de lenguajes usados anteriormente, experimentales y simples referencias de seguimiento, diferenciadas. Puedes ver el catálogo desde el principio, pero el registro de guías activadas comienza vacío. Habilitar una guía sólo permite consultarla: no instala compiladores ni ejecuta órdenes y no concede acceso a ningún proyecto. Cada guía contiene ejercicios nuevos, fuentes oficiales y la huella de su material propio de origen. La licencia MIT se refiere a nuestro material, no al software ni documentación ajenos. El modelo no obtiene maestría por recibir una guía: para afirmarlo harían falta pruebas nuevas comparables con resultados observados.
+Aquí se publica el material didáctico propio de las 28 guías identificadas, adaptado sin recetas privadas, ni archivos de terceros. Hay guías de lenguajes usados anteriormente, experimentales y simples referencias de seguimiento, diferenciadas. Puedes ver el catálogo desde el principio, pero el registro de guías activadas comienza vacío. Habilitar una guía sólo permite consultarla: no instala compiladores ni ejecuta órdenes y no concede acceso a ningún proyecto. Cada guía contiene ejercicios nuevos, fuentes oficiales y la huella de su material propio de origen. La licencia MIT se refiere a nuestro material, no al software ni documentación ajenos. El modelo no obtiene maestría por recibir una guía: para afirmarlo harían falta pruebas nuevas comparables con resultados observados.
+
+Bob-Pipe 1.4 is a new domain-specific guide based on the verified table syntax and the parser error control. Use [the guided asset workflow](BOB-ASSET.md) for actual independent geometric criteria; the plain registry only gives advice.

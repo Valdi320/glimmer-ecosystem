@@ -16,9 +16,9 @@ class Languages(unittest.TestCase):
         ids={row["id"] for row in l.catalog()}
         expected={"rust","c","cpp","csharp","go","typescript","javascript","python","sql-sqlite","lean4","idris2",
                   "roc","verse","flix","koka","bend2","rhai","exo2","lobster","blood","rattle","rattle-guard",
-                  "gleam","zig","odin","lua","jq"}
+                  "gleam","zig","odin","lua","jq","bob-pipe"}
         self.assertEqual(ids,expected)
-        self.assertEqual(len(ids),27)
+        self.assertEqual(len(ids),28)
     def test_empty_registry_denies_show(self):
         self.assertEqual(self.registry.status()["enabled"],{})
         with self.assertRaises(ValueError):self.registry.show("rust")
