@@ -61,3 +61,6 @@ La batería normal utiliza datos ficticios y respuestas simuladas; QA real requi
 Aún no incluye el índice semántico/grafo completo, escritura y compilación general de proyectos, servicios web o de assets externos, interfaz gráfica completa, arbitraje de recursos entre aplicaciones ni toda la automatización multi-herramienta. Excluye expresamente información y configuración privada, modelos y binarios de terceros.
 
 Licencia MIT para el código y material original adaptado ([LICENSE](LICENSE)). Herramientas y documentación externas conservan sus licencias propias. [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json) recoge procedencia y huellas.
+
+## Cambios de archivo controlados
+Consulta [PROJECT-PATCH.md](PROJECT-PATCH.md). Puedes revisar y aprobar la creación o modificación exacta de un archivo de texto. El modelo no obtiene permisos de escritura automática; la creación nunca sobrescribe.

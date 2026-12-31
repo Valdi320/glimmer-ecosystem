@@ -6,7 +6,7 @@ from . import __version__
 COMMANDS = {
     "route": "cli", "plan": "cli", "check": "cli",
     "chat": "chat", "memory-chat": "context_memory", "assistant": "assistant", "sessions": "session_cli", "goals": "goal_cli", "goal-step": "goal_worker", "goal-run": "goal_run",
-    "permissions": "capability_cli", "qa": "qa_cli", "tool-chat": "tool_chat",
+    "permissions": "capability_cli", "patch": "project_patch", "qa": "qa_cli", "tool-chat": "tool_chat",
     "languages": "language_cli", "code": "guided_code", "runtime": "runtime",
     "install": "installer",
 }

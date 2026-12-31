@@ -222,5 +222,25 @@
     "file": "glimmer_core/context_memory.py",
     "source_name": "new original candidate code, based on public RC3 memory_search.py, memory_view.py and RC2 session_store.py",
     "adaptation": "Explicit finite session scope; reuse lexical matching, exact excerpts, filtered view and canonical store locking. Preview binds authorized revisions and exact disclosure to loopback model profile; recheck source hashes before one text-only model call. No history mutation or invented summary."
+  },
+  {
+    "file": "glimmer_core/secure_files.py",
+    "source_name": "public RC13 secure_files.py",
+    "adaptation": "Append guarded patch_read_at and patch_replace_at based on existing descriptor read, atomic replacement and identity checks; strict link/owner/mode/extended metadata checks, pinned parent, explicit cooperating lock from operator flow. Existing functions unchanged."
+  },
+  {
+    "file": "glimmer_core/project_patch.py",
+    "source_name": "new original candidate code",
+    "adaptation": "Single existing text-file proposal and operator approval bound to exact diff, content hashes, directory/file identity, operation and expected current hash. Reuse public project capability path guards and secure_files descriptor operations. No model, automatic permissions or execution."
+  },
+  {
+    "file": "glimmer_core/secure_files.py",
+    "source_name": "original guarded patch candidate secure_files.py",
+    "adaptation": "Append private temporary creation, verified fixed metadata, Linux renameat2 RENAME_NOREPLACE exact directory-FD publication and no-overwrite checks. Existing guarded replacement and other functions remain unchanged."
+  },
+  {
+    "file": "glimmer_core/project_patch.py",
+    "source_name": "original guarded patch candidate project_patch.py",
+    "adaptation": "Explicit create mode using same scope, text limits, full diff preview and independent approval; binds directory ownership and modes, proposed UID/GID and fixed 0600. No automatic application of model output."
   }
 ]

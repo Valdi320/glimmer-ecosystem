@@ -29,3 +29,5 @@ RC14 adds explicit trusted Zig directory in read-only sandbox mounts and a fixed
 RC15 routing selects planning effort only, never permissions. The interactive modes are transient and intelligent is restored on restart. The assistant does not execute plans or automatically research the Internet.
 
 RC16 contextual memory sends only explicit selected, previewed evidence to a trusted local API. Changed sources, session scope or approval stop disclosure. Pinned hashes identify bytes, not truth; historical text is untrusted.
+
+RC17 project patch grants no model permissions. Human approval binds exact bytes, scope and target identity. Replacement cannot guarantee atomic CAS against non-cooperating same-UID writers; creation uses Linux no-replace rename with no fallback. Inspect uncertain outcomes; never retry automatically.

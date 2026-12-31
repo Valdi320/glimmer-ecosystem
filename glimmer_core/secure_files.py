@@ -164,3 +164,157 @@ def transfer_verified(source,destination,expected_sha,move=False,maximum=64*1024
                 try:rename_no_replace(sp,hold,src.name);os.fsync(sp)
                 except OSError:raise ValueError('Copia creada; original conservado con nombre temporal '+hold+'. No se sobrescribió nada.') from exc
             return len(data),digest,False
+
+
+def patch_identity(st):
+    """Version identity and ownership for a cooperating guarded patch."""
+    return (*_identity(st), st.st_mode, st.st_uid, st.st_gid, st.st_nlink)
+
+
+def patch_read_at(parent, name, maximum):
+    """Read an existing user-owned single-link ordinary text candidate.
+
+    Refuse unusual metadata rather than silently losing it during replacement.
+    An ordinary inherited SELinux label is allowed only if replacement matches.
+    """
+    if name in ('', '.', '..') or '/' in name or '\\' in name:
+        raise ValueError('Single existing filename required.')
+    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+    try:
+        data, st = _read(fd, maximum)
+        if st.st_uid != os.getuid() or st.st_nlink != 1 or st.st_mode & 0o7022:
+            raise ValueError('Unsafe ownership, links or mode.')
+        attrs = os.listxattr(fd)
+        if set(attrs) - {'security.selinux'}:
+            raise ValueError('Extended metadata not supported for guarded replacement.')
+        label = os.getxattr(fd, 'security.selinux') if 'security.selinux' in attrs else None
+        if patch_identity(st) != patch_identity(os.fstat(fd)):
+            raise FileChanged('Target changed during metadata verification.')
+    finally:
+        os.close(fd)
+    if patch_identity(st) != patch_identity(os.stat(name, dir_fd=parent, follow_symlinks=False)):
+        raise FileChanged('Target changed during read.')
+    return data, st, label
+
+
+def patch_replace_at(parent, name, before, after, expected, label, maximum, check_scope):
+    """Atomic replacement within pinned parent; caller holds cooperating lock.
+
+    No re-opening a target pathname parent. Linux rename is atomic but not a
+    compare-and-swap against non-cooperating same-UID writers; fail on every
+    observable change, verify final identity and never automatically retry.
+    """
+    data, st, actual_label = patch_read_at(parent, name, maximum)
+    if data != before or patch_identity(st) != patch_identity(expected) or actual_label != label:
+        raise FileChanged('Target changed before applying.')
+    if not isinstance(after, bytes) or len(after) > maximum:
+        raise ValueError('Invalid replacement size.')
+    tmp = '.glimmer-edit-' + uuid.uuid4().hex
+    fd = os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600, dir_fd=parent)
+    created = os.fstat(fd)
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            if created.st_gid != st.st_gid:
+                os.fchown(f.fileno(), -1, st.st_gid)
+            os.fchmod(f.fileno(), stat.S_IMODE(st.st_mode))
+            f.write(after)
+            f.flush()
+            os.fsync(f.fileno())
+        prepared, temp_stat, temp_label = patch_read_at(parent, tmp, maximum)
+        if (prepared != after or temp_label != label or
+            (temp_stat.st_uid, temp_stat.st_gid, temp_stat.st_mode) != (st.st_uid, st.st_gid, st.st_mode) or
+            (created.st_dev, created.st_ino) != (temp_stat.st_dev, temp_stat.st_ino)):
+            raise ValueError('Replacement metadata or content differs.')
+        check_scope()
+        latest, now, latest_label = patch_read_at(parent, name, maximum)
+        if latest != before or patch_identity(now) != patch_identity(expected) or latest_label != label:
+            raise FileChanged('Target changed before atomic replacement.')
+        if patch_identity(temp_stat) != patch_identity(os.stat(tmp, dir_fd=parent, follow_symlinks=False)):
+            raise FileChanged('Prepared replacement changed.')
+        os.replace(tmp, name, src_dir_fd=parent, dst_dir_fd=parent)
+        os.fsync(parent)
+        actual, final, final_label = patch_read_at(parent, name, maximum)
+        if (actual != after or final_label != label or
+            (final.st_dev, final.st_ino) != (temp_stat.st_dev, temp_stat.st_ino) or
+            (final.st_uid, final.st_gid, final.st_mode) != (st.st_uid, st.st_gid, st.st_mode)):
+            raise FileChanged('Replacement outcome not verified; inspect target, do not retry automatically.')
+        check_scope()
+    finally:
+        try:
+            remaining = os.stat(tmp, dir_fd=parent, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
+            if (remaining.st_dev, remaining.st_ino) == (created.st_dev, created.st_ino):
+                os.unlink(tmp, dir_fd=parent)
+
+
+def patch_require_absent(parent, name):
+    """Refuse any extant name, including a dangling symlink."""
+    if name in ('', '.', '..') or '/' in name or '\\' in name:
+        raise ValueError('Single new filename required.')
+    try:
+        os.stat(name, dir_fd=parent, follow_symlinks=False)
+    except FileNotFoundError:
+        return
+    raise FileExistsError('Destination already exists; no replacement was requested.')
+
+
+def _patch_rename_noreplace(parent, source, destination):
+    """Linux atomic no-clobber publication; no unsafe fallback."""
+    import ctypes
+    libc = ctypes.CDLL(None, use_errno=True)
+    rename = getattr(libc, 'renameat2', None)
+    if rename is None:
+        raise ValueError('Atomic no-overwrite publication unavailable.')
+    rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+    rename.restype = ctypes.c_int
+    if rename(parent, os.fsencode(source), parent, os.fsencode(destination), 1) != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+
+
+def patch_create_at(parent, name, data, expected_gid, maximum, check_scope):
+    """Publish verified complete private bytes to an ABSENT name under pinned FD.
+
+    Refuse if Linux/filesystem has no renameat2(RENAME_NOREPLACE). Never
+    overwrite, remove or retry a published target, even on verification error.
+    """
+    patch_require_absent(parent, name)
+    if not isinstance(data, bytes) or not 1 <= len(data) <= maximum:
+        raise ValueError('Invalid creation size.')
+    tmp = '.glimmer-create-' + uuid.uuid4().hex
+    fd = os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600, dir_fd=parent)
+    created = os.fstat(fd)
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            os.fchmod(f.fileno(), 0o600)
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        prepared, temp_stat, temp_label = patch_read_at(parent, tmp, maximum)
+        if (prepared != data or (temp_stat.st_uid, temp_stat.st_gid, stat.S_IMODE(temp_stat.st_mode))
+            != (os.getuid(), expected_gid, 0o600) or
+            (created.st_dev, created.st_ino) != (temp_stat.st_dev, temp_stat.st_ino)):
+            raise ValueError('Prepared file metadata or content differs.')
+        check_scope()
+        patch_require_absent(parent, name)
+        if patch_identity(temp_stat) != patch_identity(os.stat(tmp, dir_fd=parent, follow_symlinks=False)):
+            raise FileChanged('Prepared file changed.')
+        _patch_rename_noreplace(parent, tmp, name)
+        os.fsync(parent)
+        actual, final, final_label = patch_read_at(parent, name, maximum)
+        if (data != actual or final_label != temp_label or
+            (final.st_dev, final.st_ino) != (temp_stat.st_dev, temp_stat.st_ino) or
+            (final.st_uid, final.st_gid, stat.S_IMODE(final.st_mode)) != (os.getuid(), expected_gid, 0o600)):
+            raise FileChanged('Creation outcome not verified; inspect target, do not retry automatically.')
+        check_scope()
+        return final_label
+    finally:
+        try:
+            remaining = os.stat(tmp, dir_fd=parent, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
+            if (remaining.st_dev, remaining.st_ino) == (created.st_dev, created.st_ino):
+                os.unlink(tmp, dir_fd=parent)

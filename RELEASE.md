@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc16
+# Portable edition scope — 0.1.0rc17
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -92,3 +92,8 @@ Independent integrated verification: 221/221 Python tests including real QA and 
 Scoped session selection, previewed source excerpts and approval bound to exact current evidence, destination and store revision. No full-history disclosure, hidden search, model-written memory or automatic persistence.
 
 Independent integrated verification: 236/236 Python tests. Real DFlash2 contextual memory selected only one authorized fictional session, correctly recovered its code/color and reference, excluded a conflicting unauthorized session, left store bytes unchanged and rejected stale approval after a deliberate append. No full history sent or persistence.
+
+## Guarded project file changes
+Independent operator preview and approval for one existing text file replacement or one absent filename. Full bounded diff, exact source and target identity, atomic replacement/no-replace create, explicit reversal only, no automatic model writes.
+
+Independent integrated verification: 270/270 Python tests, including actual isolated QA and guarded filesystem tests. Separate real CLI run created one synthetic file, refused duplicate creation, replaced reviewed bytes, then explicitly reversed the replacement to exact original bytes; mode 0600 preserved. No real user project or model write authority.

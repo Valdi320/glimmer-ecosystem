@@ -61,3 +61,6 @@ The regular suite uses synthetic data and mocked model packets; optional real QA
 Not yet included: semantic graph indexing, full project writes/builds, external web/asset services, full GUI, cross-application resource arbitration and full autonomous multi-tool workflow. Original private data, model weights, engines, credentials and project-specific adapters are deliberately excluded.
 
 MIT applies to original project code and adapted original guides ([LICENSE](LICENSE)). External toolchains and references retain their own licenses. [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json) records source fingerprints and adaptations.
+
+## Guarded project file changes
+See [PROJECT-PATCH.md](PROJECT-PATCH.md). An operator may separately preview and approve the exact creation or replacement of one text file. No model write permission, automatic deletion or overwrite during creation.
