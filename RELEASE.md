@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc37
+# Portable edition scope — 0.1.0rc38
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -140,3 +140,5 @@ Selected-source planning: preserves source failure receipts, shares model budget
 RC36 adds optional Graphify queries on explicit graph snapshots, with fixed commands, sandbox preflight, trusted read-only dependencies and no graph generation or production edits. See [GRAPHIFY.md](GRAPHIFY.md).
 
 RC37 adds explicit language, date and page filters to the existing loopback search adapter, plus visible candidate and failure counts. It does not certify locale/date coverage or install a provider.
+
+RC38 adds bounded Graphify code-only artifact generation from selected source snapshots, using the existing sandbox, exact source hash checks and separate guarded save. Python cross-file call tested; upstream Rust test missed a real cross-module call, so semantic completeness remains unverified.

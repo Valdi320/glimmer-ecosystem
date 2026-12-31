@@ -357,5 +357,10 @@
     "file": "glimmer_core/local_search.py",
     "source_name": "extension of original public loopback client using documented SearXNG public API parameters (https://docs.searxng.org/dev/search_api.html)",
     "adaptation": "Explicit language, single page and supported time range selection; receipt records requested filters, returned and unexamined candidate counts, provider-reported failures; no completeness or filter compliance certification, no redirects or automatic source retrieval."
+  },
+  {
+    "file": "glimmer_core/graphify_build.py",
+    "source_name": "new original adapter to separately installed Graphify 0.9.58, Apache-2.0, using existing project grants, sandbox and standard Graphify node-link output",
+    "adaptation": "Code-only selected source snapshots, exact hashes before and after, mandatory sandbox preflight and fixed offline Graphify update, validated selected-source references, bounded graph artifact receipt, no production writes or semantic completeness claims."
   }
 ]

@@ -62,3 +62,5 @@ Explicit selected-source read-to-replacement proposal with checked preview now a
 Selected-source planning with bounded research and audited claim references is available; automatic exhaustive search remains pending.
 
 Optional Graphify read-only query on selected existing graphs with explicitly trusted runtime and no network is available; graph construction and automatic contextual graph selection remain pending.
+
+Optional Graphify graph generation from selected source files is now available, with source checks and no production writes; full source-verified semantic graph relationships, larger projects and integrated autonomous context selection remain pending.

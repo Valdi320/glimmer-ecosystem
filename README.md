@@ -108,3 +108,5 @@ Guide-backed Go generation now includes explicit approved offline QA and guarded
 **Evidence-backed design:** glimmer evidence-plan combines explicitly selected public sources, the existing successive critical reviews and checked claim references per step. See [EVIDENCE-PLAN.md](EVIDENCE-PLAN.md).
 
 **Optional Graphify:** glimmer graphify-query queries a selected, explicitly granted graph through an existing trusted Graphify installation in an offline sandbox. See [GRAPHIFY.md](GRAPHIFY.md).
+
+**Build optional Graphify artifact:** glimmer graphify-build extracts an explicit code-only snapshot offline via separately installed Graphify, without writing the original projects. See [GRAPHIFY.md](GRAPHIFY.md).

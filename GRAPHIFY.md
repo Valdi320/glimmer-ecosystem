@@ -28,3 +28,35 @@ GLIMMER_GRAPHIFY_REAL=1 GLIMMER_GRAPHIFY_PYTHON=YOUR_UV_CPYTHON_ROOT \
 ```
 
 Tests exercise three nodes and a larger synthetic graph with 300 nodes and 359 edges. No source project is indexed or modified by the tests. See [Graphify upstream](https://github.com/Graphify-Labs/graphify) for its own installation and licensing information.
+
+## Build a selected-source graph (RC38)
+
+A separate explicit command builds a local artifact using Graphify's own code-only `update` in the same mandatory offline sandbox. It copies at most 16 individually selected code files (256,000 bytes total) read through the existing grant, checks exact source hashes before and after, and validates that graph nodes and edge source references refer to selected files and that every selected file is represented. The standard node-link graph produced by Graphify is used as-is, with no custom graph conversion. The original source files and existing graphs are not changed.
+
+```sh
+printf '%s\n' '{"paths":["alpha.py","beta.py"]}' |
+  glimmer graphify-build --registry YOUR_REGISTRY --grant YOUR_SOURCE_GRANT \
+    --python-root YOUR_UV_CPYTHON_ROOT --packages YOUR_GRAPHIFY_SITE_PACKAGES \
+    --confirm-trusted-runtime > graph-receipt.json
+```
+
+The receipt includes the exact `graph_text`, its SHA-256, source paths and digests, graph counts, and visible limits. Keep the receipt private if the source is private. The result is a static extraction, not proof of actual runtime calls or completeness.
+
+To save the reviewed graph inside a chosen project, reuse the existing no-overwrite patch preview and apply. These commands use exactly the graph bytes from the receipt, without adding a newline:
+
+```sh
+python3 -c 'import json,sys;sys.stdout.write(json.load(sys.stdin)["graph_text"])' < graph-receipt.json |
+  glimmer patch preview --root YOUR_PROJECT_ROOT --file graphify-out/graph.json --create
+
+# Only after inspecting and approving that preview:
+python3 -c 'import json,sys;sys.stdout.write(json.load(sys.stdin)["graph_text"])' < graph-receipt.json |
+  glimmer patch apply --root YOUR_PROJECT_ROOT --file graphify-out/graph.json --create --approve-sha EXACT_PREVIEW_SHA
+```
+
+The target directory must already exist, and the graph file must not exist. The existing patch byte, line and preview limits remain in force; larger graph artifacts need a separately reviewed destination. Verify the source snapshot is still current before approval; saving an artifact is not a guarantee of graph freshness. The `graphify-query` command can then query the new graph through an explicit read grant.
+
+### Real test results and limitations
+
+The Python two-file test produced four nodes and five edges, including the actual Python call between selected files. The graph was saved via an independently approved no-overwrite operation and re-read by Graphify path. The graph extraction excluded an unselected source and did not execute it.
+
+The Rust two-file test produced four nodes and two containment edges, deterministically with the same digest when the selection order was reversed. **It missed a real cross-module Rust call.** Graphify 0.9.58 must not be used as the sole authority for Rust impact analysis; use actual source or compiler/LSP evidence for that. No general language coverage or program behavior is certified.
