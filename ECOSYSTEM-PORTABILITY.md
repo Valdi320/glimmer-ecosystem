@@ -21,7 +21,7 @@ The portable core is an installable toolkit, not a byte-for-byte export of the p
 
 ## Verification baseline
 
-- RC72 on the development Bazzite machine: 738 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking; RC68 verified headless FangEngine scenes; RC69 verified Odin with a dedicated Clang bundle; RC70 verifies nine tool recipes; RC71 verifies native Zig; RC72 adds real bilingual scoped multi-session retrieval.
+- RC73 on the development Bazzite machine: 744 integrated tests passed with configured real toolchains and optional services, including native Blood and Rattle operations. RC42 separately demonstrated Graphify and Rust Analyzer together; RC63 demonstrated guided image proposals using DFlash. RC66 additionally verified isolated Gleam-to-JavaScript checking; RC68 verified headless FangEngine scenes; RC69 verified Odin with a dedicated Clang bundle; RC70 verifies nine tool recipes; RC71 verifies native Zig; RC72 adds real bilingual scoped multi-session retrieval; RC73 validates actual DFlash citation use.
 - Independent RC70 clean Debian 13 installation: 242 manifest files verified, 646 tests passed and 77 optional real-tool tests skipped; fresh workspace initialized with zero grants and no model configured. This does not certify external hardware or compiler sandboxes on Debian.
 - Real SearXNG RC37 test used a temporary loopback provider on a separate host, returned distinct candidate sets for English and Japanese DFlash public queries, and was stopped afterward. Candidate lists aren't proof of truth or exhaustiveness.
 - The private production environment is not modified simply because a public release passes.
@@ -93,3 +93,8 @@ RC72 adds a scoped multi-session hybrid retrieval command: up to eight
 reviewed independently pinned indexes, one query embedding on CPU,
 weighted rank fusion and revalidation of all sources. No model submission
 or unindexed tail retrieval; the native global incremental index is not imported.
+
+RC73 connects scoped multi-session retrieval to the existing memory-chat
+preview and exact approval. Only reviewed excerpts and indexed coverage
+reach the selected local model; private index paths do not. Scope changes
+and unapproved references are refused.

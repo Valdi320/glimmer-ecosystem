@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc72
+# Portable edition scope — 0.1.0rc73
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -318,3 +318,15 @@ over one to eight independently pinned, private session indexes. Explicit
 scope, byte/hit limits, source revalidation before/after, no unselected
 session enumeration or language-model disclosure. Real CPU E5 bilingual
 cross-session retrieval and synthetic tamper/race/append controls passed.
+
+## RC73 — reviewed multi-session context for local answers
+
+Adds the scoped hybrid search to the existing preview/approval workflow.
+Explicit session and index scope must match, every canonical citation is
+rechecked, the model receives only the reviewed excerpts and indexed-range
+coverage, and answer references must belong to those excerpts. Changed
+sources/indices, altered approval, mismatched role or query and unapproved
+citations refused.
+The real local DFlash model subsequently answered the two-session synthetic
+motorcycle question with both grounded values (45 km and 120 euros) and both
+permitted references while the conflicting third-session value was excluded.

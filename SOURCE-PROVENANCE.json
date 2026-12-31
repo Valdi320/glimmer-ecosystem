@@ -568,5 +568,11 @@
     "source_name": "memory_hybrid.py",
     "source_sha256": "ec2f7e76157f3e9deba5be1748b1ada66bf75c5ebe9617c48fb59b15ac176cf2",
     "adaptation": "Port weighted reciprocal-rank lexical/semantic fusion using the portable hash-pinned, private per-session vector cache, explicit bounded index allowlist, single local query vector, revalidated canonical sources, no imported private index/history."
+  },
+  {
+    "file": "glimmer_core/context_memory.py",
+    "source_name": "memory_hybrid.py",
+    "source_sha256": "ec2f7e76157f3e9deba5be1748b1ada66bf75c5ebe9617c48fb59b15ac176cf2",
+    "adaptation": "Integrate public scoped multi-session hybrid results into existing review-bound context pipeline; exact canonical evidence and approved citation checks only. No private memory imported."
   }
 ]
