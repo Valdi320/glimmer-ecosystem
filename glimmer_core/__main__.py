@@ -8,7 +8,7 @@ COMMANDS = {
     "chat": "chat", "memory-chat": "context_memory", "assistant": "assistant", "sessions": "session_cli", "goals": "goal_cli", "goal-step": "goal_worker", "goal-run": "goal_run",
     "permissions": "capability_cli", "patch": "project_patch", "qa": "qa_cli", "tool-chat": "tool_chat",
     "languages": "language_cli", "code": "guided_code", "save-code": "guided_save", "runtime": "runtime",
-    "install": "installer", "doctor": "doctor", "cargo-qa": "cargo_qa",
+    "install": "installer", "doctor": "doctor", "cargo-qa": "cargo_qa", "bundle-patch": "project_bundle",
 }
 
 def main(argv=None):

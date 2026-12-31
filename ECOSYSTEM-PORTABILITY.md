@@ -11,9 +11,9 @@
 | Local history retrieval / topics | Published: pure topic labels, privacy view, exact/all-word search and source references | Explicit selected-session context preview and approved disclosure; no imported history or semantic index |
 | Semantic/hybrid memory | Original implementation uses a local external indexing/vector adapter and dependencies | Keep separate; audit licenses and enable optional adapters only, no redistributed binaries |
 | Goal persistence / pause, resume, replacement queue and checkpoints | Published: durable manual goal state, FIFO queue, explicit replacement, checkpoints, revision and retry ledger | Bounded multi-step text worker verified; no automatic external actions |
-| Tool dispatch / capability and project scoping | Explicit owner-granted, bounded read-only project list/read/search with hashed observations | Explicit read-only model dispatch verified with one compatible local model; explicit single-file creation/replacement preview and approval; broader multi-file and external tools pending |
+| Tool dispatch / capability and project scoping | Explicit owner-granted, bounded read-only project list/read/search with hashed observations | Explicit read-only model dispatch verified with one compatible local model; explicit single-file and bounded ordered multi-file creation/replacement preview and approval; automatic actions and external tools pending |
 | Project context and graph indexing | Installed environment-specific catalogs and graph adapters, not published | Generic empty configuration; third-party adapters not included by default |
-| Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Explicit bounded Python, C and linked Rust tests, C++ compile checks; system C++ linking remains unverified | Guarded single-file changes now available; project builds and LSP integration remain pending |
+| Code QA, Rust checks, code lab, patch guards, documentation and LSP adapters | Explicit bounded Python, C and linked Rust tests, C++ compile checks; system C++ linking remains unverified | Guarded single-file and bounded batch changes; dependency-free Rust library Cargo QA; arbitrary projects and LSP integration remain pending |
 | Evidence and tool activity receipts | Hashed memory source, observation and goal text receipts | Broader execution evidence and authenticated external proof remain pending |
 | Startup/GPU supervision, terminal UI, model adapters | Explicit compatible local llama-server launch and cooperative guard; real CUDA DFlash2 32K verified | Other engines, GUI, cross-application resource scheduler and clean hardware matrix still pending |
 | Normal conversational assistant | Local text conversation with explicit session store and selected context | Scoped tool conversation and text goal worker separate; explicit scoped contextual memory available |
@@ -23,10 +23,12 @@
 | Durable local text step | Explicit one-step worker with conservative reservation and recovery | Explicit 1–8 text steps; independently authorized actions and automatic schedule remain pending |
 | Adaptive plan mode | Default smart plus individual/constant/off session controls, existing planner and chat | External research and broader contextual classification remain pending |
 
-| Guided artifact save | Separate exact result/target preview with approval, only source bytes saved | Multi-file validated integration and project builds remain pending |
+| Guided artifact save | Separate exact result/target preview with approval, only source bytes saved | Separate bounded batch patch is available; guided multi-file generation and arbitrary project builds remain pending |
 
 This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.
 
 Local read-only diagnosis is available, with explicit optional host resource and loopback checks. Presence does not certify compatibility. See [DOCTOR.md](DOCTOR.md).
 
 Bounded dependency-free Rust multi-file Cargo laboratory is now available. Existing arbitrary projects, external dependencies and full LSP integration are not supported.
+
+Explicit ordered multi-file creation/replacement preview and approval now available. Application is per-file, not an atomic multi-file transaction or durable workflow.

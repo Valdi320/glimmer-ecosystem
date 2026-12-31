@@ -257,5 +257,10 @@
     "file": "glimmer_core/cargo_qa.py",
     "source_name": "new original candidate using existing public code_qa",
     "adaptation": "Explicit bounded source-only dependency-free Rust library laboratory using fixed manifest/lock, offline Cargo check and no-run test build, selects verified local artifact and runs read-only in existing sandbox. Self-reported tests not independent attestation."
+  },
+  {
+    "file": "glimmer_core/project_bundle.py",
+    "source_name": "new original candidate using public project_patch",
+    "adaptation": "Bounded ordered explicit changes, complete previews and batch approval, revalidation before each independent operation, stop on partial or unverified outcome. Not atomic, no automatic rollback or inferred completion."
   }
 ]

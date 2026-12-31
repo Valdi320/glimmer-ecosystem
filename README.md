@@ -71,3 +71,5 @@ See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact g
 **Local diagnosis:** run `glimmer doctor` (optional `--json`). See [DOCTOR.md](DOCTOR.md); no model, compiler or installation is started.
 
 **Multi-file Rust QA:** glimmer cargo-qa checks an explicitly supplied dependency-free library offline. See [CARGO-QA.md](CARGO-QA.md).
+
+**Approved multi-file changes:** glimmer bundle-patch previews up to eight changes; exact approval and per-file application. See [BUNDLE-PATCH.md](BUNDLE-PATCH.md).
