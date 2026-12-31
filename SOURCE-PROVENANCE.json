@@ -247,5 +247,10 @@
     "file": "glimmer_core/guided_save.py",
     "source_name": "new original candidate code",
     "adaptation": "Complete operator-supplied guided-code result schema, exact source/guide/receipt identity checks and limited reported QA scope; independent approval binds original result bytes to guarded single-file preview. Draft acknowledgement explicit, incomplete result refused. No model or QA invocation, no authenticated provenance assertion."
+  },
+  {
+    "file": "glimmer_core/doctor.py",
+    "source_name": "new original candidate code, based on public runtime.py and code_qa.py",
+    "adaptation": "Read-only fixed host dependency presence and operator-supplied path checks using existing validators; optional bounded runtime inspect with sanitized environment and numeric loopback TCP connect without payload. Spanish and JSON reports omit private paths and distinguish presence from compatibility, no launch of supplied tools/models or installs."
   }
 ]

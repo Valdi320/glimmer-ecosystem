@@ -67,3 +67,5 @@ Consulta [PROJECT-PATCH.md](PROJECT-PATCH.md). Puedes revisar y aprobar la creac
 
 ## Guardar código generado y revisado
 Consulta [GUIDED-SAVE.md](GUIDED-SAVE.md). Revisa el archivo exacto generado y aprueba su destino. Los borradores se distinguen de los resultados que declaran pruebas superadas; el guardado no vuelve a certificar QA.
+
+**Diagnóstico local:** ejecuta `glimmer doctor` (opcional `--json`). Consulta [DOCTOR.md](DOCTOR.md); no inicia modelos, compiladores ni instalaciones.

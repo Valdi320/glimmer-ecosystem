@@ -67,3 +67,5 @@ See [PROJECT-PATCH.md](PROJECT-PATCH.md). An operator may separately preview and
 
 ## Save guided programming results
 See [GUIDED-SAVE.md](GUIDED-SAVE.md). Separately preview and approve the exact generated source JSON result for a single authorized file. No model write authority or new QA claim.
+
+**Local diagnosis:** run `glimmer doctor` (optional `--json`). See [DOCTOR.md](DOCTOR.md); no model, compiler or installation is started.

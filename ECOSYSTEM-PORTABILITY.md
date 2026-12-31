@@ -26,3 +26,5 @@
 | Guided artifact save | Separate exact result/target preview with approval, only source bytes saved | Multi-file validated integration and project builds remain pending |
 
 This inventory describes capabilities identified from original module boundaries, not claims that all have been reproduced or tested in the portable distribution. This release intentionally avoids duplicating the full memory/index implementation.
+
+Local read-only diagnosis is available, with explicit optional host resource and loopback checks. Presence does not certify compatibility. See [DOCTOR.md](DOCTOR.md).
