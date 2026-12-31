@@ -580,5 +580,11 @@
     "source_name": "terminal_ui.py",
     "source_sha256": "3b98b375aaa7166bc71f62d8357ffa381b0d61514c5af8a3f1bb8ddafc3fc4ec",
     "adaptation": "New minimal presentation adapter inspired by the native terminal. Existing validated plan and text results, real measured elapsed time and bounded backend usage; no native launcher, private environment or terminal escape data."
+  },
+  {
+    "file": "glimmer_core/fact_audit.py",
+    "source_name": "facts.py",
+    "source_sha256": "23e2fadc27bc3f25768bc59db364eb5c48fb9cdde76a99afcfddd5a8fea437ea",
+    "adaptation": "Port separate claim review and citation-local literal number checks to the existing selected-source report. No native resolver, source catalog, private question data, or automatic web disclosure."
   }
 ]

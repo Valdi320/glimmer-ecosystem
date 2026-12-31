@@ -15,3 +15,31 @@ El modelo entrega afirmaciones atribuidas, inferencias o posibles contradiccione
 Los recibos contienen URLs públicas, huellas del contenido y fragmentos empleados, estado de recuperación y truncamiento; no se guarda una copia del historial del usuario ni se envía la pregunta a los sitios consultados. Evita información personal en las URLs. El límite de duración global es conservador; las llamadas individuales mantienen sus límites configurados.
 
 English summary: explicitly confirmed selected public sources plus one local text-only model synthesis, validated source identifiers and exact short excerpts, attributed/inference/contradiction categories. Does not verify semantic support or truth; no autonomous search, no tool execution, partial sources honestly reported.
+
+
+## Optional stricter claim review (RC75)
+
+Add `--review-claims` to the existing research-evidence command. This requires
+two local model calls instead of one. First, every standalone literal numeric
+token in a claim must be present in that claim's own quoted evidence (not
+elsewhere in the report). Numeric notation is intentionally conservative:
+rewritten numbers, arithmetic derivations and unit conversions may be refused
+even when valid. Next, a separate local model review receives only the
+already-selected claims and their cited excerpts. It must cover every claim
+exactly once, judge subject, relationship, quantity, unit, date and negation,
+and supply exact subquotes from that claim's existing citations. Contradictions
+must retain two distinct sources. No new source or network request is permitted.
+
+A successful report has status `reviewed_source_synthesis` or
+`reviewed_partial_sources_synthesis`; partial means some selected sources
+could not be used. `unsupported_claim_review` and
+`unconfirmed_claim_review` exit 3 and do not return the unreviewed claims.
+The receipt distinguishes numeric-token checks, review coverage and the model's
+verdict. It keeps `semantic_support_verified` and `truth_verified` false:
+the second call is not independent proof, a numeric match does not establish a
+relationship, and a model can still judge a claim incorrectly. The older
+one-call interface is unchanged.
+
+En español: el modo opcional revisa cada afirmación dos veces, verifica que
+sus cifras estén en sus propias citas y rechaza el informe si la revisión no
+las respalda. No demuestra que una afirmación sea verdadera.

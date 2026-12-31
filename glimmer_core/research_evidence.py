@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 import time
-from . import web_evidence, model_profiles, router
+from . import web_evidence, model_profiles, router, fact_audit
 from .cli import LocalModel,bounded_input
 from .planner import plan_text
 
@@ -58,9 +58,10 @@ def validate_answer(raw,sources):
     if router.contains_secret(limitations):raise ValueError("Potentially sensitive limitations.")
     return {"claims":claims,"limitations":limitations}
 
-def research(model,request,*,confirm_public_fetch=False,confirm_local_disclosure=False,fetcher=web_evidence.fetch,seconds=180):
+def research(model,request,*,confirm_public_fetch=False,confirm_local_disclosure=False,fetcher=web_evidence.fetch,seconds=180,review_claims=False):
     if confirm_public_fetch is not True or confirm_local_disclosure is not True:raise ValueError("Both explicit permissions required.")
     if type(seconds) is not int or not 30<=seconds<=300:raise ValueError("Invalid workflow deadline.")
+    if type(review_claims) is not bool:raise ValueError("Invalid claim review option.")
     question,urls=validate(request)
     deadline=time.monotonic()+seconds;sources=[];receipts=[];failed=0;seen_raw=set();seen_excerpt=set()
     for i,url in enumerate(urls,1):
@@ -87,13 +88,32 @@ def research(model,request,*,confirm_public_fetch=False,confirm_local_disclosure
         return {**base,"status":"no_synthesis","model_called":False},3
     try:
         body=json.dumps({"question":question,"untrusted_public_evidence":sources,"failed_source_count":failed},ensure_ascii=False,separators=(",",":"))
-        result=model.ask([{"role":"system","content":SYSTEM},{"role":"user","content":body}],effort="high")
+        system=SYSTEM
+        if review_claims:
+            system+=" For claim review, every cited excerpt must itself identify the subject/entity and the claimed relationship, quantities, units, dates and negation if stated. Quote the complete relevant sentence or clause with the subject, not a detached phrase (within the 120-character per-excerpt limit). Do not attribute a fact to an entity absent from the cited excerpts. If this cannot be expressed inside the existing quote limits, omit the claim and state the limitation."
+        result=model.ask([{"role":"system","content":system},{"role":"user","content":body}],effort="high")
         if time.monotonic()>=deadline:raise ValueError("Deadline expired.")
         answer=validate_answer(result,sources)
     except (ValueError,OSError,RuntimeError,TypeError,UnicodeError,TimeoutError,KeyError):
         return {**base,"status":"unconfirmed_synthesis","model_called":True},3
-    return {**base,**answer,"status":"partial_sources_synthesis" if failed else "source_synthesis",
-            "source_ids_and_excerpts_checked":True,"model_called":True},0
+    result={**base,**answer,"status":"partial_sources_synthesis" if failed else "source_synthesis",
+            "source_ids_and_excerpts_checked":True,"model_called":True}
+    if not review_claims:return result,0
+    # The optional second call receives only the already-cited excerpts.
+    review_base={**base,"source_ids_and_excerpts_checked":True,"model_called":True,
+                 "numeric_tokens_checked":False,"claim_review_completed":False,
+                 "all_claims_supported_by_review":False}
+    try:
+        fact_audit.check_numbers(answer["claims"])
+        review_base["numeric_tokens_checked"]=True
+        reviews=fact_audit.review(model,answer["claims"],deadline)
+        review_base.update(claim_review_completed=True,claim_review=reviews)
+        if not all(row["verdict"]=="supported" for row in reviews):
+            return {**review_base,"status":"unsupported_claim_review"},3
+    except (ValueError,OSError,RuntimeError,TypeError,UnicodeError,TimeoutError,KeyError):
+        return {**review_base,"status":"unconfirmed_claim_review"},3
+    return {**result,**review_base,"all_claims_supported_by_review":True,
+            "status":"reviewed_partial_sources_synthesis" if failed else "reviewed_source_synthesis"},0
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -106,11 +126,12 @@ def main():
     parser.add_argument("--auth-env")
     parser.add_argument("--reasoning",action="store_true")
     parser.add_argument("--seconds",type=int,default=180)
-    args=parser.parse_args();args.calls=1
+    parser.add_argument("--review-claims",action="store_true",help="Require a second claim-by-claim review and literal numeric checks.")
+    args=parser.parse_args();args.calls=2 if args.review_claims else 1
     try:
         request=model_profiles.parse_arguments(bounded_input(20000))
         result,rc=research(LocalModel(args),request,confirm_public_fetch=args.confirm_public_fetch,
-                          confirm_local_disclosure=args.confirm_local_disclosure,seconds=args.seconds)
+                          confirm_local_disclosure=args.confirm_local_disclosure,seconds=args.seconds,review_claims=args.review_claims)
         print(json.dumps(result,ensure_ascii=True));return rc
     except (ValueError,OSError,RuntimeError,TypeError,UnicodeError,KeyError):
         print("Research refused; no report verified.",file=sys.stderr);return 2

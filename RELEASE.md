@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc74
+# Portable edition scope — 0.1.0rc75
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -342,3 +342,25 @@ machine interface. Six new tests cover real pseudo-terminal interaction with a
 local mock API, JSON pipes, no-color, metrics and hostile output refusal.
 No streaming, live reasoning display or new autonomous actions are added.
 See TERMINAL.md.
+
+
+## RC75 — optional selected-source claim review
+
+With `research-evidence --review-claims`, each claim's literal numeric tokens
+must be present in its own citations before a separate local model call checks
+the subject, quantities, units, relationships, and negation. All claims must
+receive a valid supported verdict with literal review quotations contained within
+their original cited excerpts, and contradictions must retain two distinct
+sources. Unreviewed, unsupported, or malformed claims are not returned as a
+reviewed report. This checks structure and numeric inclusion, not semantic
+truth. The second call sees only existing cited excerpts; no additional web
+fetch or tool actions. The original one-call mode remains unchanged.
+Eleven new tests exercise the opt-in workflow and controls.
+
+Real 32K DFlash2 trial, synthetic source texts only: the initial two-pass
+review correctly rejected detached quotes that omitted the entity despite the
+right quantities. After allowing the first pass to require full relevant
+subject-bearing clauses within the same quote limit, the real model correctly
+reviewed both 45 km and 120 euros with their distinct source references.
+This is one real positive trial plus the earlier useful negative controls,
+not a claim of universal factual accuracy.
