@@ -2,14 +2,14 @@
 
 **Ecosistema de herramientas para asistentes de IA local, con licencia MIT.** Aprende a usar tus modelos locales con planificación, memoria, comprobaciones de código y herramientas bajo permisos explícitos. Esta es una edición pública portátil en desarrollo: no incluye pesos de modelos, motores ajenos, credenciales, proyectos personales ni la instalación privada completa.
 
-[English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md) · [RC81 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.81)
+[English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md) · [RC95 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.95)
 
 
 **Prueba Glimmer sin modelo ni GPU:** [¿Tu prueba detecta un fallo?](examples/proofgate/README.md)
 
 ## Empieza en tres pasos
 
-1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión previa RC81 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.81) (no estable) u otra [versión previa numerada](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
+1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión previa RC95 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.95) (no estable) u otra [versión previa numerada](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
 2. **Crea un espacio privado.** Desde el directorio instalado, sustituye la ruta por una carpeta nueva de tu propiedad:
 
    ```sh
@@ -31,7 +31,7 @@ No se descargan modelos, crean permisos ni contactan servicios automáticamente.
 | Función | Comandos y guía |
 |---|---|
 | Conversación y planificación | `assistant`, `chat`, `route`, `plan` — [plan inteligente](SMART-PLAN.md), [chat](CHAT.md), [terminal](TERMINAL.md) |
-| Plan con fuentes públicas | `evidence-plan`, `research-evidence`, `research-pdf`, `web-evidence`, `local-search` — [investigación](RESEARCH.md), [plan con fuentes](EVIDENCE-PLAN.md), [búsqueda opcional](LOCAL-SEARCH.md), [evidencia web](WEB-EVIDENCE.md) |
+| Plan con fuentes públicas | `evidence-plan`, `research-evidence`, `research-pdf`, `web-evidence`, `artifact-fetch`, `local-search` — [investigación](RESEARCH.md), [plan con fuentes](EVIDENCE-PLAN.md), [búsqueda opcional](LOCAL-SEARCH.md), [evidencia web](WEB-EVIDENCE.md) |
 | Historial y memoria | `sessions`, `semantic-memory`, `semantic-index`, `semantic-multi`, `memory-chat`, `session-transfer` — [sesiones](SESSIONS.md), [memoria](MEMORY.md), [contexto](CONTEXT-MEMORY.md), [transferencia privada](SESSION-TRANSFER.md), [búsqueda híbrida entre sesiones](SEMANTIC-MULTI.md) |
 | Metas recuperables | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [metas](GOALS.md), [paso](GOAL-WORKER.md), [ejecución](GOAL-RUN.md), [recuperación](GOAL-INSPECT.md) |
 | Herramientas de proyecto | `permissions`, `tool-chat`, `project-map`, `project-git`, `structural-search`, `project-propose` — [permisos](CAPABILITIES.md), [herramientas del modelo](TOOL-CHAT.md), [mapa de fuentes](PROJECT-MAP.md), [propuesta de cambios](PROJECT-PROPOSE.md) |
@@ -84,3 +84,5 @@ MIT cubre nuestro código y las guías originales adaptadas. Los programas y mod
 `image-guided`: interpretación de encargos de imagen en lenguaje natural por el modelo local; revisión antes de generar ([guía](IMAGE-PLAN.md)).
 
 [Project Git status / Estado Git de proyecto](PROJECT-GIT.md) — explicit read-only offline inspection.
+
+[Verified artifact acquisition / Descarga verificada](ARTIFACT-FETCH.md) — explicit exact SHA-256 and size; no automatic execution.

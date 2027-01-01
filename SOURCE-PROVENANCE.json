@@ -706,5 +706,11 @@
     "source_name": "portable project Cargo integration",
     "source_sha256": "21fb498797ea70b631bbee4b6cb316d3517534424e095ac47869048d0e99ed13",
     "adaptation": "Composition of existing grant snapshot read_batch and fixed offline Cargo laboratory; no native project manifest or production execution."
+  },
+  {
+    "file": "glimmer_core/artifact_fetch.py",
+    "source_name": "skill_installer.py",
+    "source_sha256": "a34c8e57655335f188f12ed94d6f40afce462e505a0da3343f106e7bb4f1fd05",
+    "adaptation": "Initial portable explicit artifact acquisition, reuses public DNS/TLS curl protections and exact file publication; no provider registry, redirects, extraction or installation."
   }
 ]

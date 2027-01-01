@@ -9,7 +9,7 @@
 
 ## Get started in three steps
 
-1. **Install.** Linux, Python 3.11 or newer, no external Python dependencies for the core. Download a [reviewed preview RC81](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.81) (independently installed on Debian; not a stable release) or another [versioned preview](https://github.com/Valdi320/glimmer-ecosystem/releases), verify its manifest using [INSTALL.md](INSTALL.md), and use that version's launcher. No sudo or overwriting another version.
+1. **Install.** Linux, Python 3.11 or newer, no external Python dependencies for the core. Download a [reviewed preview RC95](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.95) (independently installed on Debian; not a stable release) or another [versioned preview](https://github.com/Valdi320/glimmer-ecosystem/releases), verify its manifest using [INSTALL.md](INSTALL.md), and use that version's launcher. No sudo or overwriting another version.
 2. **Create a private workspace.** From the installed directory, choose a new path you own:
 
    ```sh
@@ -31,7 +31,7 @@ No models, permissions or external services are installed or activated automatic
 | Capability | Commands and documentation |
 |---|---|
 | Conversation and planning | `assistant`, `chat`, `route`, `plan` — [adaptive planning](SMART-PLAN.md), [chat](CHAT.md), [terminal](TERMINAL.md) |
-| Plans supported by public evidence | `evidence-plan`, `research-evidence`, `research-pdf`, `web-evidence`, `local-search` — [research](RESEARCH.md), [evidence planning](EVIDENCE-PLAN.md), [optional search](LOCAL-SEARCH.md), [web evidence](WEB-EVIDENCE.md) |
+| Plans supported by public evidence | `evidence-plan`, `research-evidence`, `research-pdf`, `web-evidence`, `artifact-fetch`, `local-search` — [research](RESEARCH.md), [evidence planning](EVIDENCE-PLAN.md), [optional search](LOCAL-SEARCH.md), [web evidence](WEB-EVIDENCE.md) |
 | History and memory | `sessions`, `semantic-memory`, `semantic-index`, `semantic-multi`, `memory-chat`, `session-transfer` — [sessions](SESSIONS.md), [memory](MEMORY.md), [context](CONTEXT-MEMORY.md), [private transfer](SESSION-TRANSFER.md), [multi-session hybrid retrieval](SEMANTIC-MULTI.md) |
 | Recoverable goals | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [goals](GOALS.md), [step](GOAL-WORKER.md), [run](GOAL-RUN.md), [recovery](GOAL-INSPECT.md) |
 | Project tools | `permissions`, `tool-chat`, `project-map`, `project-git`, `structural-search`, `project-propose` — [permissions](CAPABILITIES.md), [model tools](TOOL-CHAT.md), [source map](PROJECT-MAP.md), [change proposal](PROJECT-PROPOSE.md) |
@@ -84,3 +84,5 @@ MIT covers the original project code and adapted original guides. External tools
 `image-guided`: review-only local model interpretation of natural-language image requests ([guide](IMAGE-PLAN.md)).
 
 [Project Git status / Estado Git de proyecto](PROJECT-GIT.md) — explicit read-only offline inspection.
+
+[Verified artifact acquisition / Descarga verificada](ARTIFACT-FETCH.md) — explicit exact SHA-256 and size; no automatic execution.
