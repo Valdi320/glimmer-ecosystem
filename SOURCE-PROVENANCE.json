@@ -778,5 +778,17 @@
     "source_name": "portable quality job composition",
     "source_sha256": "7b5c07cc98ff0648954b3a5139c3a34af06705a9ddf8ffa701cb58f51e70ed38",
     "adaptation": "New explicit foreground durable job composition over fixed quality_dispatch adapters and private store locks. Anonymous immutable receipts; no arbitrary commands, model or external delivery."
+  },
+  {
+    "file": "glimmer_core/git_commit_worker.py",
+    "source_name": "portable staged commit composition",
+    "source_sha256": "91b29cf0f1e550e05c9ddc971a1592b1405cbfee3dfb1599378a9a252f2b39d1",
+    "adaptation": "New fixed offline staged-only Git workflow reusing project_git, selected-text review and code_qa isolation; no native paths or private data. Exact scratch tree diff must match the staged review listing."
+  },
+  {
+    "file": "glimmer_core/project_git_commit.py",
+    "source_name": "portable staged commit composition",
+    "source_sha256": "35f48d147113b336e65a0396514af1ca7044ed61b6d1e0e8778b4c4175f63599",
+    "adaptation": "New fixed offline staged-only Git workflow reusing project_git, selected-text review and code_qa isolation; no native paths or private data."
   }
 ]

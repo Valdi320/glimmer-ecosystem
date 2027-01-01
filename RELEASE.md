@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc105
+# Portable edition scope — 0.1.0rc106
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -490,3 +490,5 @@ RC103 adds local derived goal/attempt receipts with exact acknowledgments and no
 RC104 fixes RC103 recent-image selection ignoring the requested result limit: it now stops reading candidates when the limit is reached, keeping the five-candidate bound. Regression tests cover limits 1–5, invalid candidates, and the CLI.
 
 RC105 adds durable one-shot quality jobs for existing approved adapters, with exclusive cooperative lifetime lock, immutable reservations and receipts, explicit result reading, no automatic retry or arbitrary commands. The unused legacy transfer helper now refuses moves and delegates copies to the reviewed safe-copy route.
+
+RC106 adds explicitly reviewed staged-only local Git commits in an offline namespace sandbox, with exact reviewed content and commit metadata, ordinary Git locking and prepared branch CAS. No staging, hooks, remote, signing or arbitrary shell.
