@@ -76,6 +76,10 @@ class Languages(unittest.TestCase):
         self.assertIn("BLOOD_TEST_TIMEOUT_MS=20000 blood --frozen test --seeds 0:32 --engine vm",g["guide"])
         self.assertNotIn("--seeds 0:32 --trials",g["guide"])
         self.assertIn("not model mastery",g["guide"])
+        self.assertEqual(g["reference_version"],"0.0.30")
+        for version in ("0.0.28","0.0.29","0.0.30"):
+            self.assertIn("https://github.com/anomalyco/blood/releases/tag/v"+version,g["sources"])
+        self.assertIn("never rewrite a real project automatically",g["guide"])
     def test_reference_only_disclosed(self):
         row=next(x for x in l.catalog() if x["id"]=="verse")
         self.assertEqual(row["kind"],"reference-only")

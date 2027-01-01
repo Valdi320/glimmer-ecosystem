@@ -25,17 +25,18 @@
       "id": "blood",
       "name": "Blood",
       "kind": "experimental-guide",
-      "reference_version": "0.0.28",
-      "guide": "Use this preview for small deterministic utilities, not production migrations. Pin release and consult its official skill/language references; verify the exact version, do not infer syntax from Rust. The source guide distinguishes borrowed parameters, mut/move, optional values and explicit effects. Use the version-specific map/guide to verify APIs before coding. Design integer bounds, one authority for state and unique operation IDs. Validate before mutating; test zero, maximum integers, invalid data and repeat requests. Run frozen checks and seeded trials only in a separately authorized genuine sandbox, never real data, FFI, network or secrets. Requires/ensures are not universal proof; a finite-model verdict applies only to its model; sampled, bounded and unknown are not proved. Capabilities are not themselves a sandbox. Keep Rust reference and compare across independent cases, correction count and total time. Never claim mastery from a copied example. Correction verified for 0.0.28: run blood --frozen test --trials 8 --timeout 20 --engine native or --engine vm as separate trials. For seed ranges use BLOOD_TEST_TIMEOUT_MS=20000 blood --frozen test --seeds 0:32 --engine vm. Do not combine seeds with trials or the global timeout flag. A separate local experiment reported 3/3 tests in each trial engine, 32 seed cases and rejection of the mutant; this validates that narrow example, not model mastery. Do not copy Rust #[test] attributes; consult the actual Blood test example from the pinned official reference.",
+      "reference_version": "0.0.30",
+      "guide": "Use this preview for small deterministic utilities, not production migrations. Pin release and consult its official skill/language references; verify the exact version, do not infer syntax from Rust. The source guide distinguishes borrowed parameters, mut/move, optional values and explicit effects. Use the version-specific map/guide to verify APIs before coding. Design integer bounds, one authority for state and unique operation IDs. Validate before mutating; test zero, maximum integers, invalid data and repeat requests. Run frozen checks and seeded trials only in a separately authorized genuine sandbox, never real data, FFI, network or secrets. Requires/ensures are not universal proof; a finite-model verdict applies only to its model; sampled, bounded and unknown are not proved. Capabilities are not themselves a sandbox. Keep Rust reference and compare across independent cases, correction count and total time. Never claim mastery from a copied example. Test syntax verified with both 0.0.28 and 0.0.30: run blood --frozen test --trials 8 --timeout 20 --engine native or --engine vm as separate trials. For seed ranges use BLOOD_TEST_TIMEOUT_MS=20000 blood --frozen test --seeds 0:32 --engine vm. Do not combine seeds with trials or the global timeout flag. Two independent synthetic stock/payment exercises on 0.0.30 passed 2+3 tests in each engine, 32 seeds per exercise and rejected a deliberate mutant in three tests. This validates those narrow examples, not model mastery. Do not copy Rust #[test] attributes; consult the actual Blood test example from the pinned official reference. Release 0.0.29 scopes check/test/build to one package and its dependency closure, adds sealed declarations and simulated logs; 0.0.30 fixes live borrowing, escaping views and incremental constant/layout consistency. The ownership checker remains incomplete and the language pre-alpha. Existing 0.0.28 projects may need migration; keep their pinned version available and never rewrite a real project automatically. No new public std/pkg signatures changed from 0.0.29 to 0.0.30; changes from 0.0.28 still matter.",
       "exercise": "Implement a resource-delivery ledger preserving stock and unique request IDs; tests for demand 0, insufficient, maximum u64, retry without double charge and a small mutant that must fail. Then compare a synthetic service with a reference implementation.",
       "sources": [
+        "https://github.com/anomalyco/blood/releases/tag/v0.0.30",
+        "https://github.com/anomalyco/blood/releases/tag/v0.0.29",
         "https://github.com/anomalyco/blood/blob/v0.0.28/README.md",
         "https://github.com/anomalyco/blood/blob/v0.0.28/skills/blood/SKILL.md",
         "https://github.com/anomalyco/blood/blob/v0.0.28/skills/blood/references/language.md",
         "https://github.com/anomalyco/blood/blob/v0.0.28/.github/SECURITY.md",
         "https://github.com/anomalyco/blood/blob/v0.0.28/pkg/verify/README.md",
-        "https://github.com/anomalyco/blood/releases/tag/v0.0.28",
-        "https://github.com/anomalyco/blood"
+        "https://github.com/anomalyco/blood/releases/tag/v0.0.28"
       ],
       "provenance": [
         {
@@ -46,6 +47,11 @@
         {
           "source": "blood-0028.json",
           "sha256": "52642b4fae018b4cc68ab0b84179e22ce205a8c67a9585d8c1e76f84b83cee88",
+          "section": "manifest.guide"
+        },
+        {
+          "source": "blood-maestria-0030.json",
+          "sha256": "743fc2668beaba9547fc5a0a6c4c8b85850767134bc7e2b8cd5d0b6fe7b24598",
           "section": "manifest.guide"
         }
       ]

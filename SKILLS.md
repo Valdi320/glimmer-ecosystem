@@ -68,8 +68,9 @@ unchanged after the operation. Fixed argv may refer to `{input}` or the
 exact project root `/work`, never an arbitrary external path.
 No generic shell, arbitrary postprocessor or installer is enabled.
 
-Verified with the actual [Blood 0.0.28](https://github.com/anomalyco/blood/releases/tag/v0.0.28)
-compiler and full local standard library bundle: `check --offline` and
+Verified with both actual [Blood 0.0.28](https://github.com/anomalyco/blood/releases/tag/v0.0.28)
+and [Blood 0.0.30](https://github.com/anomalyco/blood/releases/tag/v0.0.30)
+compilers and their separate complete local standard library bundles: `check --offline` and
 `test --offline --engine vm --trials 8`, exact complete smoke output, and a
 deliberately incorrect test was rejected. The compiler and standard library
 are not bundled in Glimmer. The operator supplies legitimate upstream files.
