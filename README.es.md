@@ -5,7 +5,11 @@
 [English](README.md) · [Instalación](INSTALL.md) · [Primer uso](QUICKSTART.md) · [Inventario y límites](ECOSYSTEM-PORTABILITY.md) · [Seguridad](SECURITY.md) · [Versiones](RELEASE.md) · [RC95 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.95)
 
 
-**Prueba Glimmer sin modelo ni GPU:** [¿Tu prueba detecta un fallo?](examples/proofgate/README.md)
+**Empieza aquí: [prueba Glimmer en cinco minutos](FIRST-FIVE-MINUTES.md)** — sin modelo de IA, gráfica, compilador Rust ni user-systemd. Revisa una edición, comprueba que rechaza otra distinta y aplica únicamente la que aprobaste.
+
+**[Demostración ProofGate en 75 segundos (vídeo MP4)](https://github.com/Valdi320/glimmer-ecosystem/releases/download/v0.1.0-rc.97/glimmer-proofgate-demo.mp4)** · [Fuente del vídeo y resultados observados](https://github.com/Valdi320/glimmer-ecosystem/releases/download/v0.1.0-rc.97/glimmer-proofgate-demo-source.zip) · [Prueba avanzada en Linux compatible](examples/proofgate/README.md).
+
+El vídeo muestra resultados reales RC95 en Bazzite y ejecuciones directas de los ejemplos en Debian; no es una demostración de un modelo en vivo ni prueba de inteligencia general. RC95 superó 834 pruebas aplicables en Debian limpio (166 opcionales omitidas); RC97, 1.034 en el PC de desarrollo configurado. [Cómo contribuir](CONTRIBUTING.md).
 
 ## Empieza en tres pasos
 
