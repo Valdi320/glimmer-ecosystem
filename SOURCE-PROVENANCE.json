@@ -748,5 +748,17 @@
     "source_name": "capabilities.py",
     "source_sha256": "bb1bb41b7bdfe80fe1e52c48f276354729099c8ea0db6ae026493166e0528775",
     "adaptation": "Portable owner-confirmed note CRUD bounded to the native note limits, explicit scopes, revision checks and model disclosure gates; reuses existing private store and privacy filters. No native state, paths or private memory content."
+  },
+  {
+    "file": "glimmer_core/local_docs.py",
+    "source_name": "docfind-v3.rs",
+    "source_sha256": "4f1de7a661dfcc65e822d11f91446335b8844c9820b44ab512cdf223814c99ba",
+    "adaptation": "Portable bounded descriptor-anchored local corpus search, adapted lexical alias and ranking logic; concept disambiguation, exact content evidence and reviewed disclosure. No native pinned path or third-party documentation."
+  },
+  {
+    "file": "glimmer_core/file_ops.py",
+    "source_name": "portable reviewed file operations integration",
+    "source_sha256": "f8465398484c1d798f930d7326a861da36e9d1748edf9a6a9769496aae8a8796",
+    "adaptation": "Portable composition of existing safe file reads and native no-overwrite transfer principles, exact approval, descriptor-anchored anonymous-inode copy/creation. Move refused after a reproduced final-syscall source race; no arbitrary commands or source deletion."
   }
 ]
