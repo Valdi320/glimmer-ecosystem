@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc99
+# Portable edition scope — 0.1.0rc100
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -476,3 +476,5 @@ RC97 adds two practical, separately reviewed portable workflows: inert offline Z
 RC98 is a documentation and onboarding preview. It adds a measured first-five-minute trial using the verified RC96 release, links the actual recorded RC95 ProofGate demonstration and its source package (hosted on RC97), and explains how to contribute. Runtime code is unchanged from RC97 apart from the version marker. No new model capability or independent verification is claimed by this documentation change.
 
 RC99 adds reviewed offline single-package vendored Cargo QA with a pinned local rootless Podman image, isolated source snapshot and checked container configuration. Tests report results, not independent proof; no downloads, project writes or generic host execution. [Vendored Cargo QA](VENDORED-CARGO-QA.md).
+
+RC100 adds selected one-file Git HEAD/index/working-tree raw text review with checked blob IDs, separate staged/unstaged changes and rechecks; no index writes, model disclosure or remote actions. [Git text review](PROJECT-GIT-DIFF.md).

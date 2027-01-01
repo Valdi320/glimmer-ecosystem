@@ -736,5 +736,11 @@
     "source_name": "portable vendored Cargo integration",
     "source_sha256": "1ffb728638adbf383861524de3c87948f2bb4618e749bffe337a319315824bd1",
     "adaptation": "New portable fixed offline container adapter drawing on existing snapshot/approval primitives; no native private manifest, project data, dependencies or container image."
+  },
+  {
+    "file": "glimmer_core/project_git_diff.py",
+    "source_name": "portable exact Git review integration",
+    "source_sha256": "526c8f84bac75316af346e3be1521f33d4d29c001bd07358ddf99443314ae1eb",
+    "adaptation": "New portable composition of existing read-only Git sandbox and directory-descriptor reads; selected raw blob ID checks, separate staged/unstaged comparisons, no index writes or remote actions."
   }
 ]
