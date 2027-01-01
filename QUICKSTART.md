@@ -20,3 +20,5 @@ Si tu servidor exige una clave, usa --auth-env NAME_OF_EXISTING_ENVIRONMENT_VARI
 Para diagnosticar el ordenador usa glimmer doctor. Una comprobación de presencia o creación de carpetas no certifica el modelo, los compiladores ni el aislamiento en tu máquina. No se inicia el modelo automáticamente.
 
 English summary: explicit fresh private workspace staged and published no-clobber, reuses sessions/goals/permissions/guides stores, no hidden grants or model installation. An explicit local chat shortcut reuses the actual assistant and permits session reopening. Interrupted setup leaves a separate staging directory for review, never overwrites existing work.
+
+For optional persistent owner-authored preferences or project facts, initialize a separate private note directory and pass it to the interactive assistant with --notes-store. [Explicit owner notes](OWNER-NOTES.md). No notes are created or disclosed by default.

@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc100
+# Portable edition scope — 0.1.0rc101
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -478,3 +478,5 @@ RC98 is a documentation and onboarding preview. It adds a measured first-five-mi
 RC99 adds reviewed offline single-package vendored Cargo QA with a pinned local rootless Podman image, isolated source snapshot and checked container configuration. Tests report results, not independent proof; no downloads, project writes or generic host execution. [Vendored Cargo QA](VENDORED-CARGO-QA.md).
 
 RC100 adds selected one-file Git HEAD/index/working-tree raw text review with checked blob IDs, separate staged/unstaged changes and rechecks; no index writes, model disclosure or remote actions. [Git text review](PROJECT-GIT-DIFF.md).
+
+RC101 adds explicitly owner-written private notes, isolated general/project scopes, revision-checked create/replace/forget and reviewed local-model note-only context with checked references. Optional interactive commands retain current planning mode and do not store conversation data. [Owner notes](OWNER-NOTES.md).

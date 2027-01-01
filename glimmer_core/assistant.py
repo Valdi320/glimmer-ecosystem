@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 import time
-from . import planner,smart_router,terminal_view
+from . import planner,smart_router,terminal_view,owner_notes,context_memory
 from .chat import chat
 from .cli import LocalModel,bounded_input,design_plan
 from .session_store import Store,session_id
@@ -68,6 +68,7 @@ def main():
     parser.add_argument("--interactive",action="store_true")
     parser.add_argument("--json",action="store_true",help="Keep machine-readable JSON even in an interactive terminal.")
     parser.add_argument("--store");parser.add_argument("--session")
+    parser.add_argument("--notes-store",help="Optional explicitly initialized private owner-note store (interactive only).")
     parser.add_argument("--endpoint",required=True);parser.add_argument("--model",required=True)
     parser.add_argument("--context",type=int,default=32768);parser.add_argument("--max-tokens",type=int,default=4096)
     parser.add_argument("--auth-env");parser.add_argument("--reasoning",action="store_true")
@@ -78,6 +79,9 @@ def main():
         if not 1<=args.seconds<=1800:raise ValueError("Invalid per-turn time limit.")
         if args.interactive and args.prompt is not None:raise ValueError("Interactive mode reads one prompt per line.")
         store=Store(args.store) if args.store else None;sid=args.session
+        if args.notes_store and not args.interactive:raise ValueError("Owner-note commands require interactive mode.")
+        notes=owner_notes.NoteCommands(owner_notes.Notes(args.notes_store)) if args.notes_store else None
+        if notes is not None:notes.store.status()
         human=args.interactive and terminal_view.is_human(sys.stdin,sys.stdout,args.json)
         ui=terminal_view.Terminal() if human else None
         def factory(calls):
@@ -99,10 +103,15 @@ def main():
             if line.casefold().strip()=="/ayuda":
                 if ui is not None:ui.help()
                 else:print("Plan inteligente por defecto (smart). /planinteligente on/off; /plan activa solo el próximo prompt; /plan salir cancela; /modoplan on/off plan constante; /estado; /salir.",flush=True)
+                if notes is not None:
+                    if ui is not None:ui.line(owner_notes.NOTE_HELP,"muted")
+                    else:print(owner_notes.NOTE_HELP,flush=True)
                 continue
             if not line.strip():continue
             try:
-                started=time.monotonic();result,rc=turn(factory,modes,line,store,sid)
+                started=time.monotonic()
+                result=notes.handle(line,factory,context_memory.validated_profile(args)) if notes is not None else None
+                if result is None:result,rc=turn(factory,modes,line,store,sid)
                 if result.get("session"):sid=result["session"]
                 if ui is not None:ui.result(result,time.monotonic()-started)
                 else:print(json.dumps(result,ensure_ascii=False),flush=True)

@@ -35,3 +35,5 @@ La memoria busca en conversaciones locales ya guardadas por el usuario, con alca
 
 ## Explicit contextual memory
 See [CONTEXT-MEMORY.md](CONTEXT-MEMORY.md). Select individual permitted sessions, preview exact bounded source excerpts and approve the disclosure fingerprint before asking a trusted local model. No full-history disclosure, no automatic persistence or semantic search.
+
+For explicitly entered, revision-checked preferences or project facts separate from transcript retrieval, see [Owner notes](OWNER-NOTES.md).

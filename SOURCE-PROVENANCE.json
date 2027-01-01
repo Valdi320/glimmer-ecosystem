@@ -742,5 +742,11 @@
     "source_name": "portable exact Git review integration",
     "source_sha256": "526c8f84bac75316af346e3be1521f33d4d29c001bd07358ddf99443314ae1eb",
     "adaptation": "New portable composition of existing read-only Git sandbox and directory-descriptor reads; selected raw blob ID checks, separate staged/unstaged comparisons, no index writes or remote actions."
+  },
+  {
+    "file": "glimmer_core/owner_notes.py",
+    "source_name": "capabilities.py",
+    "source_sha256": "bb1bb41b7bdfe80fe1e52c48f276354729099c8ea0db6ae026493166e0528775",
+    "adaptation": "Portable owner-confirmed note CRUD bounded to the native note limits, explicit scopes, revision checks and model disclosure gates; reuses existing private store and privacy filters. No native state, paths or private memory content."
   }
 ]
