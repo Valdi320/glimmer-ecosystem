@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc93
+# Portable edition scope — 0.1.0rc94
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -464,3 +464,5 @@ RC91 ports Kani 0.68.0 bounded finite-type Rust model checks using separate inde
 RC92 consolidates the eleven bounded native quality-verification adapters behind one explicit catalog/preview/run interface. Review digest binds tool, spec and runtime; each adapter retains its independent validation and observed output. No automatic discovery, generic argv, model disclosure or host fallback. [Quality verify](QUALITY-VERIFY.md).
 
 RC93 adds a separate reviewed local-model source-drafting step for Kani, Proptest and Criterion. The caller's test oracle and benchmark baseline stay outside the model payload and unchanged in the resulting specification. The proposal is never a successful verification and cannot authorize execution; use the existing quality-verify preview/run interface. [Guided quality](QUALITY-GUIDED.md).
+
+RC94 ports a read-only Git status inspection for one explicit dedicated repository, through the existing offline sandbox anchored to an open directory descriptor. Git configuration with filters or includes is refused; external fsmonitor is disabled. Bounded NUL porcelain output, sensitive paths omitted, no commit, remote, model disclosure or host fallback. [Project Git](PROJECT-GIT.md).

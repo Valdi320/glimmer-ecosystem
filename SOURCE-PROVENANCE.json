@@ -694,5 +694,11 @@
     "source_name": "portable quality-guided integration",
     "source_sha256": "43d13ead2716201126c0438a5b368527d02f9548a260d189d54fefccf8e25c2d",
     "adaptation": "New portable composition of existing LocalModel and bounded quality adapters; independent caller oracle remains outside model disclosure."
+  },
+  {
+    "file": "glimmer_core/project_git.py",
+    "source_name": "pc_tools.py",
+    "source_sha256": "aa3169d341844a4c0226d5a0d7595678b3a38d729f2accb5628c39ac6d3e0278",
+    "adaptation": "Ported fixed read-only git_status only; existing offline sandbox, bounded porcelain parser, sensitive path omission, no commit or remote."
   }
 ]
