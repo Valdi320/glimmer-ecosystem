@@ -35,3 +35,5 @@ without replacing an existing file. If the destination changed or the transfer
 was incomplete, no successful acquisition is reported. The command does not
 extract archives, install, execute or automatically adopt anything. Use the
 separate reviewed skill registry and runtime workflows when appropriate.
+
+For a separately reviewed bounded offline ZIP/tar.gz extraction, see [Archive staging](ARCHIVE-STAGE.md).

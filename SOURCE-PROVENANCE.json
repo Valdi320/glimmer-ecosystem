@@ -712,5 +712,23 @@
     "source_name": "skill_installer.py",
     "source_sha256": "a34c8e57655335f188f12ed94d6f40afce462e505a0da3343f106e7bb4f1fd05",
     "adaptation": "Initial portable explicit artifact acquisition, reuses public DNS/TLS curl protections and exact file publication; no provider registry, redirects, extraction or installation."
+  },
+  {
+    "file": "glimmer_core/archive_extract_worker.py",
+    "source_name": "skill_installer.py",
+    "source_sha256": "a34c8e57655335f188f12ed94d6f40afce462e505a0da3343f106e7bb4f1fd05",
+    "adaptation": "Adapted native safe extraction to a fixed isolated inert ZIP/tar.gz worker, strict bounds, no executable output."
+  },
+  {
+    "file": "glimmer_core/archive_stage.py",
+    "source_name": "portable archive staging integration",
+    "source_sha256": "c7bee07d161b3469624f0fe1a5d931cfbfadbfe60f2bc2ba87ae2ddedf4b661f",
+    "adaptation": "Portable reviewed source hash and extraction publication, uses existing sandbox and tree verification."
+  },
+  {
+    "file": "glimmer_core/project_python.py",
+    "source_name": "code_lab.py",
+    "source_sha256": "7cf9a2735b508e94c028d35a966e3352986650da751c94854b187348882b0137",
+    "adaptation": "Adapted native selected-module bootstrap to reviewed private project grant, independent stdin/stdout tests and separate observation mode."
   }
 ]

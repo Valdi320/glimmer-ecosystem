@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc96
+# Portable edition scope — 0.1.0rc97
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -470,3 +470,5 @@ RC94 ports a read-only Git status inspection for one explicit dedicated reposito
 RC95 connects an explicitly granted set of existing Rust library files to the fixed offline Cargo laboratory. Preview binds source hashes, grant, mode and selected toolchain paths; run requires separate approval and rechecks the grant and source snapshot after verification. Real project manifests, dependencies, build scripts and target directories are not used. Reported tests remain self-reported, not independent proof. [Project Cargo QA](PROJECT-CARGO-QA.md).
 
 RC96 adds an explicitly reviewed public artifact fetch by independently supplied SHA-256 and exact bounded byte count. Reuses public-DNS and pinned-IP HTTPS protections, refuses redirects/credentials/query/private addresses, publishes mode-0600 verified files atomically without overwriting. Does not extract, execute or install downloaded software. [Artifact fetch](ARTIFACT-FETCH.md). RC95's independent Debian installation and 834 applicable tests are now linked from both READMEs.
+
+RC97 adds two practical, separately reviewed portable workflows: inert offline ZIP/tar.gz extraction with strict path/type/member/size bounds and no-overwrite publication; and selected Python module execution or exact-output tests with explicit project grants, source hashes and independent caller cases. Neither runs downloaded software automatically or invokes production projects. [Archive staging](ARCHIVE-STAGE.md), [Project Python QA](PROJECT-PYTHON-QA.md).
