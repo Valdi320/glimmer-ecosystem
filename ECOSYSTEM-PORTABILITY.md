@@ -116,3 +116,5 @@ RC104 corrects the recent-image selection limit, avoiding reading more candidate
 RC105 adds explicit one-shot quality jobs with durable reservation/result receipts over the existing eleven sandboxed adapters; not arbitrary or automatically scheduled processes. The legacy transfer helper is copy-only.
 
 RC106 adds a narrow reviewed staged-only local Git commit helper, not general Git write authority. Unsupported repositories and uncertain outcomes are refused; no remote actions.
+
+RC107 adds reviewed literal PNG rectangular lettering via an isolated local CPU renderer, conserving all decoded pixels outside the selected rectangle. This is not semantic vision or OCR.

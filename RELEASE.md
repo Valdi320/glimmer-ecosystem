@@ -492,3 +492,5 @@ RC104 fixes RC103 recent-image selection ignoring the requested result limit: it
 RC105 adds durable one-shot quality jobs for existing approved adapters, with exclusive cooperative lifetime lock, immutable reservations and receipts, explicit result reading, no automatic retry or arbitrary commands. The unused legacy transfer helper now refuses moves and delegates copies to the reviewed safe-copy route.
 
 RC106 adds explicitly reviewed staged-only local Git commits in an offline namespace sandbox, with exact reviewed content and commit metadata, ordinary Git locking and prepared branch CAS. No staging, hooks, remote, signing or arbitrary shell.
+
+RC107 adds reviewed CPU-only literal PNG label editing using the existing offline sandbox and pinned system renderer/font. Exact pixel comparison outside the selected rectangle includes transparent RGB values; a new output is published without overwrite. [Image labeling](IMAGE-LABEL.md).

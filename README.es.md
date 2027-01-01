@@ -104,3 +104,5 @@ MIT cubre nuestro código y las guías originales adaptadas. Los programas y mod
 - `quality-jobs`: [Trabajos de calidad duraderos](QUALITY-JOBS.md): comprobaciones aprobadas con recibos, sin reintento automático ni comandos libres.
 
 `project-git-commit`: [Commits locales revisados, solo cambios preparados](PROJECT-GIT-COMMIT.md).
+
+`image-label`: [Rotulación literal PNG por CPU](IMAGE-LABEL.md), conserva los píxeles descodificados fuera del rectángulo.
