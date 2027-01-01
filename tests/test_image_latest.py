@@ -11,6 +11,14 @@ class Latest(unittest.TestCase):
  def get(self,**kwargs):return m.latest(str(self.p),confirm=True,**kwargs)
  def test_latest_verified_signature(self):
   self.image('old.png',t=100);self.image('new.jpg',JPEG,200);self.image('newest.webp',WEBP,300);r=self.get();self.assertEqual(r['results'][0]['path'],'newest.webp');self.assertEqual(r['results'][0]['sha256'],hashlib.sha256(WEBP).hexdigest());self.assertFalse(r['image_decoded']);self.assertFalse(r['model_disclosure'])
+ def test_result_limit_stops_reads(self):
+  for i in range(5):self.image(f'{i}.png',t=100+i)
+  for limit in range(1,6):
+   r=self.get(limit=limit);self.assertEqual([x['path'] for x in r['results']],[f'{i}.png' for i in reversed(range(5-limit,5))]);self.assertEqual(r['checked'],limit);self.assertEqual(r['selection_complete'],limit==5)
+ def test_limit_with_invalid_candidates(self):
+  self.image('bad.png',b'wrong',300);self.image('good.png',t=200);self.image('older.png',t=100);r=self.get(limit=1);self.assertEqual([x['path'] for x in r['results']],['good.png']);self.assertEqual(r['checked'],2);self.assertFalse(r['selection_complete'])
+ def test_cli_enforces_limit(self):
+  self.image('old.png',t=100);self.image('new.png',t=200);cwd=pathlib.Path(__file__).resolve().parents[1];r=json.loads(subprocess.check_output([sys.executable,'-B','-m','glimmer_core','image-latest','--root',str(self.p),'--limit','1','--confirm-inspection'],cwd=cwd,text=True));self.assertEqual([x['path'] for x in r['results']],['new.png']);self.assertEqual(r['checked'],1)
  def test_invalid_falls_back_to_older(self):
   self.image('valid.png',t=100);self.image('bad.png',b'wrong',t=200);r=self.get();self.assertEqual(r['results'][0]['path'],'valid.png');self.assertEqual(r['invalid_signatures'],1)
  def test_fixed_read_bound(self):

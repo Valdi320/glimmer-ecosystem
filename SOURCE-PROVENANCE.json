@@ -771,6 +771,6 @@
     "file": "glimmer_core/image_latest.py",
     "source_name": "portable image_latest integration",
     "source_sha256": "68ff18e33e35bcb232cc9c9d7d725c1e35ab825dccb6236e3b2a776424856c7a",
-    "adaptation": "New bounded explicit-directory recent artifact selection using existing descriptor reads and safe paths; header signatures and byte hashes only; no visual decoding or native paths."
+    "adaptation": "New bounded explicit-directory recent artifact selection using existing descriptor reads and safe paths; header signatures and byte hashes only; no visual decoding or native paths. RC104 enforces the requested result limit and stops reading further candidates once reached."
   }
 ]

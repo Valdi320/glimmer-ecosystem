@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc102
+# Portable edition scope — 0.1.0rc104
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -486,3 +486,5 @@ RC102 adds selected-corpus local documentation search, checked source line excer
 RC102 also adds explicit reviewed file operations (anonymous-inode no-overwrite copy, single-directory creation), with source and parent identities and exact content hashes. Move is deliberately not automated because pathname rename cannot condition its source inode atomically. [File operations](FILE-OPS.md).
 
 RC103 adds local derived goal/attempt receipts with exact acknowledgments and no external delivery, and bounded explicit-directory recent PNG/JPEG/WebP signature selection with file hashes (not visual decoding). [Goal notices](GOAL-NOTICES.md) · [Recent images](IMAGE-LATEST.md).
+
+RC104 fixes RC103 recent-image selection ignoring the requested result limit: it now stops reading candidates when the limit is reached, keeping the five-candidate bound. Regression tests cover limits 1–5, invalid candidates, and the CLI.

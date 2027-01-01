@@ -40,6 +40,7 @@ def latest(root,*,limit=1,confirm=False):
             if identity(st)!=observed:raise ValueError('Image artifact changed during inspection.')
             if not signature(raw,kind):invalid+=1;continue
             selected.append({'path':name,'format':kind,'bytes':len(raw),'mtime_ns':st.st_mtime_ns,'sha256':hashlib.sha256(raw).hexdigest()})
+            if len(selected)==limit:break
         if inventory(fd)!=before or project_git.nested_mounts(p):raise ValueError('Directory inventory changed during inspection.')
         with secure_files.directory_fd(p) as current:
             if caps.inode(os.fstat(current))!=rid:raise ValueError('Directory changed during inspection.')

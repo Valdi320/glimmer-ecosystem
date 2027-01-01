@@ -110,3 +110,5 @@ RC102 adds a bounded direct offline local documentation search with explicit cor
 RC102 additionally adds exact owner-reviewed anonymous-inode file copy and directory creation. Move is intentionally not automated, even on one filesystem; copy is separate.
 
 RC103 adds local durable goal receipt acknowledgments and bounded recent-image selection by verified signature and byte hash; no external notices, image decoding, labeling or automatic model disclosure.
+
+RC104 corrects the recent-image selection limit, avoiding reading more candidates than required.
