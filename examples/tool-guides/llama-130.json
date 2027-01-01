@@ -1,0 +1,17 @@
+{
+  "id": "llama-130",
+  "name": "llama.cpp engine compatibility workflow",
+  "version": "1.3.0-b13865",
+  "aliases": [
+    "llama cpp",
+    "dflash",
+    "engine comparison"
+  ],
+  "purpose": "Compare explicitly installed engine versions without silent switching.",
+  "guide": "Pin official releases, verify archive SHA and compatible CUDA/runtime dependencies. Keep a working engine intact and test the candidate in a separate versioned path with the same model, quantization, context, KV profile, seed and GPU ownership. Use private loopback endpoints, temporary credentials, and close only the owned test server. Compare correctness, latency, throughput, ready time, long context, draft tokens genuinely accepted, memory/swap and cancellation, not one cherry-picked token speed. Small-model CPU compatibility tests are not evidence of full-model DFlash performance. In one actual 32K DFlash comparison the old and new builds both passed 16/16 checks; the new build did not show enough speed advantage to justify switching defaults. Hardware/models vary; use your own representative paired trials. Do not activate persistent prompt cache without considering private context data. Never overwrite the stable version or weaken resource and memory guards automatically. No model weights, engines, tool binaries or personal configuration are bundled. The guide grants no runtime execution.",
+  "sources": [
+    "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+    "https://github.com/ggml-org/llama.cpp/releases/tag/b13865"
+  ],
+  "runtime": null
+}

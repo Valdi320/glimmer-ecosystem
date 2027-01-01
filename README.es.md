@@ -106,3 +106,5 @@ MIT cubre nuestro código y las guías originales adaptadas. Los programas y mod
 `project-git-commit`: [Commits locales revisados, solo cambios preparados](PROJECT-GIT-COMMIT.md).
 
 `image-label`: [Rotulación literal PNG por CPU](IMAGE-LABEL.md), conserva los píxeles descodificados fuera del rectángulo.
+
+[Guías de referencia opcionales](TOOL-GUIDES.md): Patina, Game Assets, Outprinted, Remaster y llama.cpp; registro manual, sin permisos de ejecución.

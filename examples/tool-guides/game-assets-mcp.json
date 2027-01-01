@@ -1,0 +1,18 @@
+{
+  "id": "game-assets-mcp",
+  "name": "Game Assets licensing and staging",
+  "version": "0.103.0",
+  "aliases": [
+    "game assets",
+    "asset search",
+    "asset license"
+  ],
+  "purpose": "Select original or independently verified CC0 assets for isolated staging.",
+  "guide": "Pin upstream and treat search results only as leads. A real failure showed that a search JSON result may report CC0 for an asset whose actual license reserves rights. Inspect the authoritative license before preview or placement; absence of credit is not a license. Use only a library whose owner authorized use or a specifically approved provider; never fetch protected audio. Verify asset ID, version, official page and hash of every buffer/image; reject absent or conflicting license evidence, traversal, symlinks, mismatched hashes or arbitrary paths. Preview and place only after explicit approval into a dedicated scratch staging root; review output and manifest before copying to any project. A narrow isolated local guard accepted a verified original CC0 asset and rejected a proprietary fixture; a local model selected the exact authorized ID and refused the false CC0 claim. This was not a live third-party-provider import or unrestricted MCP. Provider API terms are separate from content license; Poly Haven API has its own identification/credit requirements. Use actual terms for your planned use. No full MCP, credential, network or filesystem permissions are granted by this guide. MIT upstream, separate tool, no third-party code or asset bundled.",
+  "sources": [
+    "https://github.com/Rare-Works/game-assets/tree/95e644cd25d22a3aa1d060efeed2322267bb769b",
+    "https://polyhaven.com/license",
+    "https://github.com/Poly-Haven/Public-API/blob/master/ToS.md"
+  ],
+  "runtime": null
+}

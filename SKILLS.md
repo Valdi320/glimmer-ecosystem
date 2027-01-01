@@ -133,3 +133,5 @@ collected 41, reported an invariant failure and exited 1. This was an
 explicitly unproved compilation and is not formal verification, visual
 quality certification, or proof of a whole game. No third-party code or
 binary is bundled here.
+
+See [optional guide-only tool workflows](TOOL-GUIDES.md) for five separately reviewed and manually enabled reference manifests.

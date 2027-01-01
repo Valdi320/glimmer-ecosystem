@@ -1,0 +1,18 @@
+{
+  "id": "patina-110",
+  "name": "Patina PBR material workflow",
+  "version": "1.1.0-beta",
+  "aliases": [
+    "patina",
+    "procedural pbr",
+    "material pbr"
+  ],
+  "purpose": "Create and validate original declarative material recipes.",
+  "guide": "Pin the upstream revision. Work on a new recipe and output directory, never overwrite a production material. Set physical tile size, pattern, fiber colors, relief, roughness and intended engine. Use patina check recipe.pat --json and review all errors and warnings; E205 rejects an unknown option and W205 must be corrected rather than ignored. For a small offline trial, patina export recipe.pat --size 256 --supersample 1 --normal dx --device cpu --profile png -o new-output --json. CPU Vulkan software adapter (Mesa lavapipe) was actually used to export six validated maps. Verify return status, six images, dimensions, content and hashes. For fabrics metallic=0 unless an independently named metal detail requires otherwise. Keep height precision if justified. glTF uses +Y-up normal maps; Unreal-native normals may use a different convention. Verify the actual importer and convert exactly once if needed, not globally. Base color RGB is sRGB; normals and packed masks linear; R=AO, G=roughness, B=metallic. A separately validated test produced six maps without warnings; this does not certify mesh fit or Unreal import. Glimmer can draft a recipe but an operator must review, validate and execute it in a separate trusted isolated runtime. No automatic downloads, shell/interpreter access or broad MCP. Patina Apache-2.0; formulas MIT and separate Blender worker GPL-3.0-or-later. Preserve relevant notices and source obligations; no third-party code or recipes are bundled here.",
+  "sources": [
+    "https://github.com/Kim2091/patina-toolset/tree/57d4a6267250df38dd616475400ac840df983fdc",
+    "https://dev.epicgames.com/documentation/unreal-engine/using-texture-masks-in-unreal-engine",
+    "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"
+  ],
+  "runtime": null
+}

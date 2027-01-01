@@ -790,5 +790,35 @@
     "source_name": "portable staged commit composition",
     "source_sha256": "35f48d147113b336e65a0396514af1ca7044ed61b6d1e0e8778b4c4175f63599",
     "adaptation": "New fixed offline staged-only Git workflow reusing project_git, selected-text review and code_qa isolation; no native paths or private data."
+  },
+  {
+    "file": "examples/tool-guides/patina-110.json",
+    "source_name": "patina-110.json",
+    "source_sha256": "52ac32638dc7b5475532858e053edb40f39dee71141864929d793668df1436a8",
+    "adaptation": "Original local guide adapted to standalone public English reference; removed machine/project-specific data and updated with bounded verified lab observations. No executable, third-party code, personal records or runtime permission."
+  },
+  {
+    "file": "examples/tool-guides/game-assets-mcp.json",
+    "source_name": "game-assets-mcp.json",
+    "source_sha256": "f5533c3600410a6498f06bf1351110aabc280245ca5b233e4baaf4c61e517b00",
+    "adaptation": "Original local guide adapted to standalone public English reference; removed machine/project-specific data and updated with bounded verified lab observations. No executable, third-party code, personal records or runtime permission."
+  },
+  {
+    "file": "examples/tool-guides/outprinted-cad.json",
+    "source_name": "outprinted-cad.json",
+    "source_sha256": "ff22d642cf1084c2bdfda2d9684d2af56c817d567cd943fb77b4b4f8f72aed95",
+    "adaptation": "Original local guide adapted to standalone public English reference; removed machine/project-specific data and updated with bounded verified lab observations. No executable, third-party code, personal records or runtime permission."
+  },
+  {
+    "file": "examples/tool-guides/realistic-remaster.json",
+    "source_name": "realistic-remaster.json",
+    "source_sha256": "3d7c32e1d6016775f9d51de7fc464c350acabaa67c700f25b58b373fafbd4d30",
+    "adaptation": "Original local guide adapted to standalone public English reference; removed machine/project-specific data and updated with bounded verified lab observations. No executable, third-party code, personal records or runtime permission."
+  },
+  {
+    "file": "examples/tool-guides/llama-130.json",
+    "source_name": "llama-130.json",
+    "source_sha256": "cdd53c6792b207f2b66951b66d24f99954e63464a74976336d968134f8acb6a7",
+    "adaptation": "Original local guide adapted to standalone public English reference; removed machine/project-specific data and updated with bounded verified lab observations. No executable, third-party code, personal records or runtime permission."
   }
 ]

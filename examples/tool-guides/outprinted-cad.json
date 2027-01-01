@@ -1,0 +1,18 @@
+{
+  "id": "outprinted-cad",
+  "name": "Outprinted CAD core workflow",
+  "version": "core-pinned",
+  "aliases": [
+    "outprinted",
+    "build123d",
+    "desktop cad"
+  ],
+  "purpose": "Design and verify bounded noncritical civil CAD objects.",
+  "guide": "Separate AGPL-3.0-only project; this MIT repository does not redistribute its code or runtime. Pin upstream and review dependencies and notices. The build123d 0.13.0 core with corrected cadquery-ocp-novtk 8.0.1.2.0 was tested; avoid the withdrawn 8.0.1.1.0 wheel and do not rewrite upstream locks without review. For a noncritical desktop object, specify dimensions in mm, wall/base thickness and clearances as typed data. Compute expected volume, cavity and part sizes. A model may propose that data; an operator must review exactly the typed schema and execute only a reviewed fixed constructor in a separate CPU process with no network, personal HOME or GPU. Validate solids and exact dimensions, re-import STEP and check closed STL surfaces. A compartmented organizer passed exact dimensional/volume probes and closed-mesh checks in a bounded example. This is not a full app/MCP/UI integration, a printability guarantee, structural certification, physical printing or arbitrary model-produced Python execution. Do not silently use generic interpreter access or install other agents. Retain the source/recipe and validation evidence separately.",
+  "sources": [
+    "https://github.com/outprinted/outprinted/tree/d5dee36c6664716e4aebf95a75221302b20ec72f",
+    "https://pypi.org/project/cadquery-ocp-novtk/8.0.1.2.0/",
+    "https://github.com/CadQuery/OCP/issues/234"
+  ],
+  "runtime": null
+}

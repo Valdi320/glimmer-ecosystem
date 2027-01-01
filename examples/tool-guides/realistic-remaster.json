@@ -1,0 +1,16 @@
+{
+  "id": "realistic-remaster",
+  "name": "Realistic Model Remaster quality checks",
+  "version": "pinned-bcf81fc8",
+  "aliases": [
+    "remaster",
+    "mesh qa",
+    "facet check"
+  ],
+  "purpose": "Interpret bounded mesh quality checks and avoid unsupported reference claims.",
+  "guide": "Pin the official MIT source. Its standalone CPU checks cover facets, topology, size and plan constraints; run their reviewed --test routines in a separate isolated environment. The full pipeline requires its documented Blender/Python dependencies and reference evidence (the upstream guide calls for Blender 5.2 and 16 GB RAM). Do not use the full real-object remaster pipeline for fictional assets without real references. Do not fabricate photos, plans or exception evidence. The facet check rejected a coarse 8-sided decorative knob at 1.67 mm deviation against a 0.5 mm limit and accepted the 64-sided candidate with no reported facet violations. A local model correctly interpreted the measurements and refused an unsupported exception. Scope is facets only: no universal mesh certification, no visual improvement claim. The checkers and separate sandbox passed bounded positive and negative fixtures; no full Blender render or production asset replacement was performed. An operator must review and run exact commands on scratch copies; no automatic setup, material downloads, broad MCP or external actions. Use exact scale and distinguish detected defects from inferred appearance.",
+  "sources": [
+    "https://github.com/genesisdone/realistic-model-remaster/tree/bcf81fc8d534bde5b96832681339fc46464bc149"
+  ],
+  "runtime": null
+}
