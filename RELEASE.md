@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc98
+# Portable edition scope — 0.1.0rc99
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -474,3 +474,5 @@ RC96 adds an explicitly reviewed public artifact fetch by independently supplied
 RC97 adds two practical, separately reviewed portable workflows: inert offline ZIP/tar.gz extraction with strict path/type/member/size bounds and no-overwrite publication; and selected Python module execution or exact-output tests with explicit project grants, source hashes and independent caller cases. Neither runs downloaded software automatically or invokes production projects. [Archive staging](ARCHIVE-STAGE.md), [Project Python QA](PROJECT-PYTHON-QA.md).
 
 RC98 is a documentation and onboarding preview. It adds a measured first-five-minute trial using the verified RC96 release, links the actual recorded RC95 ProofGate demonstration and its source package (hosted on RC97), and explains how to contribute. Runtime code is unchanged from RC97 apart from the version marker. No new model capability or independent verification is claimed by this documentation change.
+
+RC99 adds reviewed offline single-package vendored Cargo QA with a pinned local rootless Podman image, isolated source snapshot and checked container configuration. Tests report results, not independent proof; no downloads, project writes or generic host execution. [Vendored Cargo QA](VENDORED-CARGO-QA.md).

@@ -98,3 +98,5 @@ RC73 connects scoped multi-session retrieval to the existing memory-chat
 preview and exact approval. Only reviewed excerpts and indexed coverage
 reach the selected local model; private index paths do not. Scope changes
 and unapproved references are refused.
+
+RC99 adds explicit source-only vendored Cargo tests in rootless Podman. Snapshot, package checksums, image identity, resource limits and isolation are checked; ordinary Cargo test summaries are not independent correctness proof. No container image or dependencies are shipped.

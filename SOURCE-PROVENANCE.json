@@ -73,7 +73,7 @@
     "file": "glimmer_core/goals.py",
     "source_name": "sesiones.py",
     "source_sha256": "962ae7ededa7c987cec520e7f61f9a17a3d1ffc42e65d1dc5e89f035338c3a2f",
-    "adaptation": "Standalone adaptation of original new goal, control, status, checkpoint, archive/replacement and queued-order invariants. Keeps original 60–43200 seconds and 2000-character objective limits. A single atomic state publication replaces coupled multi-file controls; explicit FIFO goal queue, revision and operation IDs, manual simulated elapsed time. Uses published Store lock and secure file primitives, no launcher/project scope/data or original goal records."
+    "adaptation": "Standalone adaptation of original new goal, control, status, checkpoint, archive/replacement and queued-order invariants. Keeps original 60\u201343200 seconds and 2000-character objective limits. A single atomic state publication replaces coupled multi-file controls; explicit FIFO goal queue, revision and operation IDs, manual simulated elapsed time. Uses published Store lock and secure file primitives, no launcher/project scope/data or original goal records."
   },
   {
     "file": "glimmer_core/goal_cli.py",
@@ -185,7 +185,7 @@
   {
     "file": "glimmer_core/code_qa.py",
     "source_name": "public RC11 code_qa.py",
-    "adaptation": "Explicit recognized read-only Zig release mount and tmpfs caches, fixed C/C++ frontends and Rust linker shim, single CPU affinity preserving existing quotas, opt-in compiler wall cap 10–20s. C++ Zig linking refused after timeout. No external binaries or toolchains included."
+    "adaptation": "Explicit recognized read-only Zig release mount and tmpfs caches, fixed C/C++ frontends and Rust linker shim, single CPU affinity preserving existing quotas, opt-in compiler wall cap 10\u201320s. C++ Zig linking refused after timeout. No external binaries or toolchains included."
   },
   {
     "file": "glimmer_core/guided_code.py",
@@ -730,5 +730,11 @@
     "source_name": "code_lab.py",
     "source_sha256": "7cf9a2735b508e94c028d35a966e3352986650da751c94854b187348882b0137",
     "adaptation": "Adapted native selected-module bootstrap to reviewed private project grant, independent stdin/stdout tests and separate observation mode."
+  },
+  {
+    "file": "glimmer_core/vendored_cargo.py",
+    "source_name": "portable vendored Cargo integration",
+    "source_sha256": "1ffb728638adbf383861524de3c87948f2bb4618e749bffe337a319315824bd1",
+    "adaptation": "New portable fixed offline container adapter drawing on existing snapshot/approval primitives; no native private manifest, project data, dependencies or container image."
   }
 ]
