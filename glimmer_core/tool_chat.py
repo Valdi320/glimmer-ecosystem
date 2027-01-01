@@ -7,7 +7,7 @@ import re
 import sys
 import time
 from .cli import LocalModel,bounded_input
-from . import model_profiles,router,project_rust_lsp,graphify_query,project_capabilities as caps
+from . import model_profiles,router,project_rust_lsp,graphify_query,project_capabilities as caps,local_http
 from .planner import plan_text
 from .project_capabilities import Registry,OPS,schemas,ident
 
@@ -54,23 +54,9 @@ class ToolModel(LocalModel):
             "parallel_tool_calls":False})
         raw=wire(payload)
         if len(raw)>1024*1024:raise ValueError("Request too large.")
-        conn=http.client.HTTPConnection(self.host,self.port,timeout=max(0.1,min(300,self.deadline-time.monotonic())))
-        try:
-            conn.request("POST","/v1/chat/completions",body=raw,headers=self.headers)
-            response=conn.getresponse()
-            if response.status!=200:raise RuntimeError("Local API response failed.")
-            body=bytearray()
-            while True:
-                left=self.deadline-time.monotonic()
-                if left<=0:raise TimeoutError("Model deadline expired.")
-                if conn.sock is not None:conn.sock.settimeout(max(0.1,min(300,left)))
-                chunk=response.read1(min(65536,300001-len(body)))
-                if not chunk:break
-                body.extend(chunk)
-                if len(body)>300000:raise ValueError("Response too large.")
-        finally:conn.close()
-        if time.monotonic()>=self.deadline:raise TimeoutError("Model deadline expired.")
-        return model_profiles.parse_arguments(bytes(body).decode("utf-8"))
+        body=local_http.post(self.host,self.port,raw,self.headers,self.deadline,300000,
+            lambda status:"Local API response failed.")
+        return model_profiles.parse_arguments(body.decode("utf-8"))
 
 
 def grant_snapshot(registry,gid):

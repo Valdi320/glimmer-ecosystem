@@ -143,10 +143,12 @@ class Transport(unittest.TestCase):
         class Response:
             status=200
             def __init__(self):self.body=[json.dumps(packet(call())).encode(),b""]
-            def read1(self,n):return self.body.pop(0)
+            def read(self,n):return self.body.pop(0)
+            def close(self):pass
         class Connection:
             sock=None
             def __init__(self,host,port,**kw):self.host=host
+            def connect(self):self.sock=SimpleNamespace(shutdown=lambda *_:None)
             def request(self,method,path,body,headers):self.body=json.loads(body);observed.append((self.host,self.body))
             def getresponse(self):return Response()
             def close(self):pass

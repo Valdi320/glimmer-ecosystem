@@ -496,3 +496,5 @@ RC106 adds explicitly reviewed staged-only local Git commits in an offline names
 RC107 adds reviewed CPU-only literal PNG label editing using the existing offline sandbox and pinned system renderer/font. Exact pixel comparison outside the selected rectangle includes transparent RGB values; a new output is published without overwrite. [Image labeling](IMAGE-LABEL.md).
 
 RC108 refreshes the Blood guide to 0.0.30, preserves the earlier 0.0.28 project fixture and adds a separately enabled real-compiler regression for 0.0.30. Both offline adopted-skill adapters passed exact check/test and rejected the deliberately incorrect result. Guide changes require owner re-enablement; no compiler is shipped, no runtime auto-upgrade or model mastery is implied. [Blood guide](LANGUAGES.md) · [Adopted project skills](SKILLS.md).
+
+RC109 makes text chat and bounded tool-chat respect a single monotonic HTTP deadline, including slowly arriving headers and bodies. Both local adapters share the checked loopback transport; existing response size bounds remain. A timed-out client request does not prove that the local server stopped generation.

@@ -24,3 +24,5 @@ The command does not reuse stored history or write a session. Regular chat and m
 
 ## Español
 Un diálogo local con herramientas de lectura previamente autorizadas. El usuario elige un registro, una concesión, las operaciones concretas y confirma que el modelo local puede recibir los extractos. El modelo no obtiene permiso para crear permisos, ejecutar comandos, modificar archivos ni acceder a servicios externos. Se verifica cada llamada, se bloquean los duplicados y las propuestas inválidas, y se detiene el diálogo si el permiso cambia o se revoca. Los textos son datos no confiables, nunca nuevas órdenes. Hay límites de llamadas, tamaño y tiempo; no se guarda historial automáticamente. Se comprobaron también una lectura autorizada real con un modelo local compatible y la revocación posterior. No se certifican otros modelos ni todos los posibles casos.
+
+The configured HTTP deadline bounds the complete local response, not just socket inactivity. Slow headers and bodies time out; the client closes its connection. Server-side cancellation is not guaranteed.

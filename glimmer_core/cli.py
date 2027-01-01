@@ -1,6 +1,6 @@
 """Portable, design-only entry point. Use a user-started local API."""
 import argparse, http.client, json, os, pathlib, sys, time, urllib.parse
-from . import __version__, router, planner, model_profiles, logic_verify, secure_files
+from . import __version__, router, planner, model_profiles, logic_verify, secure_files, local_http
 
 def bounded_input(maximum=100000):
     data=sys.stdin.buffer.read(maximum+1)
@@ -35,14 +35,8 @@ class LocalModel:
         if len(raw)>1024*1024:raise ValueError("Request too large.")
         started=time.monotonic()
         if self.progress is not None:self.progress({"phase":"start","call":self.calls,"effort":effort})
-        conn=http.client.HTTPConnection(self.host,self.port,timeout=max(0.1,min(300,self.deadline-time.monotonic())))
-        try:
-            conn.request("POST","/v1/chat/completions",body=raw,headers=self.headers)
-            response=conn.getresponse()
-            if response.status!=200:raise RuntimeError("Local API HTTP status "+str(response.status))
-            body=response.read(1024*1024+1)
-            if len(body)>1024*1024:raise ValueError("Response too large.")
-        finally:conn.close()
+        body=local_http.post(self.host,self.port,raw,self.headers,self.deadline,1024*1024,
+            lambda status:"Local API HTTP status "+str(status))
         decoded=json.loads(body)
         choice,message,calls=model_profiles.completion_message(decoded)
         if calls or message.get("tool_calls"):raise ValueError("Unexpected tool proposal; no action executed.")
