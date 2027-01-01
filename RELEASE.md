@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc94
+# Portable edition scope — 0.1.0rc95
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -466,3 +466,5 @@ RC92 consolidates the eleven bounded native quality-verification adapters behind
 RC93 adds a separate reviewed local-model source-drafting step for Kani, Proptest and Criterion. The caller's test oracle and benchmark baseline stay outside the model payload and unchanged in the resulting specification. The proposal is never a successful verification and cannot authorize execution; use the existing quality-verify preview/run interface. [Guided quality](QUALITY-GUIDED.md).
 
 RC94 ports a read-only Git status inspection for one explicit dedicated repository, through the existing offline sandbox anchored to an open directory descriptor. Git configuration with filters or includes is refused; external fsmonitor is disabled. Bounded NUL porcelain output, sensitive paths omitted, no commit, remote, model disclosure or host fallback. [Project Git](PROJECT-GIT.md).
+
+RC95 connects an explicitly granted set of existing Rust library files to the fixed offline Cargo laboratory. Preview binds source hashes, grant, mode and selected toolchain paths; run requires separate approval and rechecks the grant and source snapshot after verification. Real project manifests, dependencies, build scripts and target directories are not used. Reported tests remain self-reported, not independent proof. [Project Cargo QA](PROJECT-CARGO-QA.md).

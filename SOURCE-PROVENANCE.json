@@ -700,5 +700,11 @@
     "source_name": "pc_tools.py",
     "source_sha256": "aa3169d341844a4c0226d5a0d7595678b3a38d729f2accb5628c39ac6d3e0278",
     "adaptation": "Ported fixed read-only git_status only; existing offline sandbox, bounded porcelain parser, sensitive path omission, no commit or remote."
+  },
+  {
+    "file": "glimmer_core/project_cargo.py",
+    "source_name": "portable project Cargo integration",
+    "source_sha256": "21fb498797ea70b631bbee4b6cb316d3517534424e095ac47869048d0e99ed13",
+    "adaptation": "Composition of existing grant snapshot read_batch and fixed offline Cargo laboratory; no native project manifest or production execution."
   }
 ]
