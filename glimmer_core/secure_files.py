@@ -109,61 +109,20 @@ def replace(path,before,after):
             except FileNotFoundError:pass
 
 def transfer_verified(source,destination,expected_sha,move=False,maximum=64*1024*1024):
-    """Copy, fsync and verify the exact bytes before optionally removing the original.
-    If anything changes, preserve both copies; no overwrite, no symlink traversal."""
-    import ctypes,errno
+    """Deprecated copy-only compatibility wrapper; never removes a source.
+
+    Use file-ops preview/apply for new integrations. The former move branch
+    cannot make Linux path rename conditional on the approved source inode.
+    """
+    from . import file_ops
+    if move is not False:raise ValueError('Use reviewed copy and manage the source manually.')
+    if type(maximum) is not int or maximum<1:raise ValueError('Invalid copy bound.')
     src=pathlib.Path(source);dst=pathlib.Path(destination)
-    if src==dst:raise ValueError('Ya está en el destino solicitado.')
-    if not isinstance(expected_sha,str) or len(expected_sha)!=64 or any(c not in '0123456789abcdef' for c in expected_sha):raise ValueError('Falta el hash verificado.')
-    libc=ctypes.CDLL(None,use_errno=True)
-    rename=getattr(libc,'renameat2',None)
-    if move and rename is None:raise ValueError('No se dispone de traslado atómico sin sobrescritura; usa copiar.')
-    if rename:
-        rename.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint];rename.restype=ctypes.c_int
-    def rename_no_replace(fd,a,b):
-        if rename(fd,os.fsencode(a),fd,os.fsencode(b),1)!=0:
-            e=ctypes.get_errno();raise OSError(e,os.strerror(e))
-    def read_at(parent,name):
-        fd=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=parent)
-        try:return _read(fd,maximum)
-        finally:os.close(fd)
-    def identity(st):return st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns
-    with directory_fd(src.parent) as sp, directory_fd(dst.parent) as dp:
-        data,st=read_at(sp,src.name)
-        digest=hashlib.sha256(data).hexdigest()
-        if digest!=expected_sha:raise ValueError('El archivo cambió desde que se creó; no lo traslado sin revisar.')
-        # Create with O_EXCL at the already opened destination, never overwrite.
-        fd=os.open(dst.name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=dp)
-        dstst=os.fstat(fd)
-        try:
-            with os.fdopen(fd,'wb') as out:out.write(data);out.flush();os.fsync(out.fileno())
-            actual,dstnow=read_at(dp,dst.name)
-            if identity(dstnow)[:2]!=identity(dstst)[:2] or hashlib.sha256(actual).hexdigest()!=digest:raise ValueError('No pude verificar la copia; el original se conserva.')
-            os.fsync(dp)
-        except BaseException:
-            try:now=os.stat(dst.name,dir_fd=dp,follow_symlinks=False)
-            except OSError:now=None
-            if now and identity(now)[:2]==identity(dstst)[:2]:os.unlink(dst.name,dir_fd=dp)
-            raise
-        if not move:return len(data),digest,True
-        hold='.glimmer-traslado-'+uuid.uuid4().hex;held=False
-        try:
-            latest=os.stat(src.name,dir_fd=sp,follow_symlinks=False)
-            if identity(latest)!=identity(st):return len(data),digest,False
-            rename_no_replace(sp,src.name,hold);held=True
-            grabbed,gs=read_at(sp,hold)
-            if identity(gs)!=identity(st) or hashlib.sha256(grabbed).hexdigest()!=digest:raise ValueError('El origen cambió; no se elimina.')
-            # Verify destination again immediately before removing the held original.
-            check,ds=read_at(dp,dst.name)
-            if identity(ds)!=identity(dstnow) or hashlib.sha256(check).hexdigest()!=digest:raise ValueError('Destino cambiado; se conserva origen.')
-            if identity(os.stat(hold,dir_fd=sp,follow_symlinks=False))!=identity(gs):raise ValueError('Archivo temporal cambiado; no se elimina.')
-            os.unlink(hold,dir_fd=sp);held=False;os.fsync(sp)
-            return len(data),digest,True
-        except (ValueError,OSError) as exc:
-            if held:
-                try:rename_no_replace(sp,hold,src.name);os.fsync(sp)
-                except OSError:raise ValueError('Copia creada; original conservado con nombre temporal '+hold+'. No se sobrescribió nada.') from exc
-            return len(data),digest,False
+    request={'action':'copy','source_root':str(src.parent),'source':src.name,'destination_root':str(dst.parent),'destination':dst.name}
+    review=file_ops.preview(request)
+    if review['source']['sha256']!=expected_sha or review['source']['bytes']>min(maximum,file_ops.MAX_FILE):raise ValueError('Source changed or exceeds bound.')
+    result=file_ops.apply(request,review['approval'],confirm=True)
+    return result['bytes'],result['sha256'],True
 
 
 def patch_identity(st):

@@ -112,3 +112,5 @@ RC102 additionally adds exact owner-reviewed anonymous-inode file copy and direc
 RC103 adds local durable goal receipt acknowledgments and bounded recent-image selection by verified signature and byte hash; no external notices, image decoding, labeling or automatic model disclosure.
 
 RC104 corrects the recent-image selection limit, avoiding reading more candidates than required.
+
+RC105 adds explicit one-shot quality jobs with durable reservation/result receipts over the existing eleven sandboxed adapters; not arbitrary or automatically scheduled processes. The legacy transfer helper is copy-only.

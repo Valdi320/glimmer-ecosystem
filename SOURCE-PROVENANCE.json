@@ -21,7 +21,7 @@
     "file": "glimmer_core/secure_files.py",
     "source_name": "secure_files.py",
     "source_sha256": "23e92ca9440981b76e80453f041772b659a000f48a047e9665f1ea0994215fcf",
-    "adaptation": "No source changes; low-level FD anchored file primitives, explicit caller paths."
+    "adaptation": "No source changes; low-level FD anchored file primitives, explicit caller paths. RC105 removes the unused legacy path-based move branch and delegates its copy-only compatibility wrapper to reviewed file-ops."
   },
   {
     "file": "glimmer_core/model_profiles.py",
@@ -772,5 +772,11 @@
     "source_name": "portable image_latest integration",
     "source_sha256": "68ff18e33e35bcb232cc9c9d7d725c1e35ab825dccb6236e3b2a776424856c7a",
     "adaptation": "New bounded explicit-directory recent artifact selection using existing descriptor reads and safe paths; header signatures and byte hashes only; no visual decoding or native paths. RC104 enforces the requested result limit and stops reading further candidates once reached."
+  },
+  {
+    "file": "glimmer_core/quality_jobs.py",
+    "source_name": "portable quality job composition",
+    "source_sha256": "7b5c07cc98ff0648954b3a5139c3a34af06705a9ddf8ffa701cb58f51e70ed38",
+    "adaptation": "New explicit foreground durable job composition over fixed quality_dispatch adapters and private store locks. Anonymous immutable receipts; no arbitrary commands, model or external delivery."
   }
 ]

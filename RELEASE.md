@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc104
+# Portable edition scope — 0.1.0rc105
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -488,3 +488,5 @@ RC102 also adds explicit reviewed file operations (anonymous-inode no-overwrite 
 RC103 adds local derived goal/attempt receipts with exact acknowledgments and no external delivery, and bounded explicit-directory recent PNG/JPEG/WebP signature selection with file hashes (not visual decoding). [Goal notices](GOAL-NOTICES.md) · [Recent images](IMAGE-LATEST.md).
 
 RC104 fixes RC103 recent-image selection ignoring the requested result limit: it now stops reading candidates when the limit is reached, keeping the five-candidate bound. Regression tests cover limits 1–5, invalid candidates, and the CLI.
+
+RC105 adds durable one-shot quality jobs for existing approved adapters, with exclusive cooperative lifetime lock, immutable reservations and receipts, explicit result reading, no automatic retry or arbitrary commands. The unused legacy transfer helper now refuses moves and delegates copies to the reviewed safe-copy route.

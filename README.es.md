@@ -100,3 +100,5 @@ MIT cubre nuestro código y las guías originales adaptadas. Los programas y mod
 `goal-notices`: [Local goal receipts / Avisos locales](GOAL-NOTICES.md).
 
 `image-latest`: [Recent local images / Imágenes recientes](IMAGE-LATEST.md).
+
+- `quality-jobs`: [Trabajos de calidad duraderos](QUALITY-JOBS.md): comprobaciones aprobadas con recibos, sin reintento automático ni comandos libres.

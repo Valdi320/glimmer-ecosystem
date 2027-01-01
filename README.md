@@ -100,3 +100,5 @@ MIT covers the original project code and adapted original guides. External tools
 `goal-notices`: [Local goal receipts / Avisos locales](GOAL-NOTICES.md).
 
 `image-latest`: [Recent local images / Imágenes recientes](IMAGE-LATEST.md).
+
+- `quality-jobs`: [Durable quality jobs](QUALITY-JOBS.md): exact reviewed one-shot checks with persistent receipts; no automatic retry or arbitrary shell.
