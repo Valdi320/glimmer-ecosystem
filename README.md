@@ -37,7 +37,7 @@ No models, permissions or external services are installed or activated automatic
 | Conversation and planning | `assistant`, `chat`, `route`, `plan` — [adaptive planning](SMART-PLAN.md), [chat](CHAT.md), [terminal](TERMINAL.md) |
 | Plans supported by public evidence | `evidence-plan`, `research-evidence`, `research-pdf`, `web-evidence`, `artifact-fetch`, `archive-stage`, `local-search` — [research](RESEARCH.md), [evidence planning](EVIDENCE-PLAN.md), [optional search](LOCAL-SEARCH.md), [web evidence](WEB-EVIDENCE.md) |
 | History and memory | `sessions`, `semantic-memory`, `semantic-index`, `semantic-multi`, `memory-chat`, `notes`, `session-transfer` — [sessions](SESSIONS.md), [memory](MEMORY.md), [context](CONTEXT-MEMORY.md), [owner notes](OWNER-NOTES.md), [private transfer](SESSION-TRANSFER.md), [multi-session hybrid retrieval](SEMANTIC-MULTI.md) |
-| Recoverable goals | `goals`, `goal-step`, `goal-run`, `goal-inspect` — [goals](GOALS.md), [step](GOAL-WORKER.md), [run](GOAL-RUN.md), [recovery](GOAL-INSPECT.md) |
+| Recoverable goals | `goals`, `goal-step`, `goal-run`, `goal-inspect`, `goal-notices` — [goals](GOALS.md), [step](GOAL-WORKER.md), [run](GOAL-RUN.md), [recovery](GOAL-INSPECT.md) |
 | Project tools | `permissions`, `tool-chat`, `project-map`, `project-git`, `project-git-diff`, `file-ops`, `structural-search`, `project-propose` — [permissions](CAPABILITIES.md), [model tools](TOOL-CHAT.md), [source map](PROJECT-MAP.md), [Git text review](PROJECT-GIT-DIFF.md), [change proposal](PROJECT-PROPOSE.md) |
 | Approved writes | `patch`, `bundle-patch`, `save-code` — [single file](PROJECT-PATCH.md), [bundle](BUNDLE-PATCH.md), [save code](GUIDED-SAVE.md) |
 | Languages and verification | `languages`, `skills`, `skill-recipes`, `skill-guided`, `code`, `qa`, `cargo-qa`, `project-cargo-qa`, `project-python-qa`, `vendored-cargo-qa`, `proof-qa`, `code-benchmark`, `script-qa`, `sql-qa`, `roc-qa`, `experimental-qa`, `koka-qa`, `flix-qa`, `proptest-qa`, `idris2-qa`, `criterion-qa`, `lean4-qa`, `verus-qa`, `kani-qa`, `quality-verify`, `quality-guided`, `gleam-qa`, `odin-qa`, `zig-qa`, `go-qa`, `check` — [28 guides](LANGUAGES.md), [guided code](GUIDED-CODE.md), [QA](QA.md), [C/C++ and Rust](COMPILED-LANGUAGES.md), [Cargo](CARGO-QA.md), [Project Cargo QA](PROJECT-CARGO-QA.md), [Project Python QA](PROJECT-PYTHON-QA.md), [Vendored Cargo QA](VENDORED-CARGO-QA.md), [JS/TS](SCRIPT-QA.md), [SQLite fixture QA](SQL-QA.md), [Go](GO-QA.md), [Roc](ROC-QA.md), [Bend2/Lobster](EXPERIMENTAL-QA.md), [Koka](KOKA-QA.md), [Flix](FLIX-QA.md), [Proptest](PROPTEST-QA.md), [Idris 2](IDRIS2-QA.md), [Criterion](CRITERION-QA.md), [Lean 4](LEAN4-QA.md), [Verus](VERUS-QA.md), [Kani](KANI-QA.md), [Quality verify](QUALITY-VERIFY.md), [Guided quality](QUALITY-GUIDED.md), [Gleam](GLEAM-QA.md), [ready-to-review skill recipes](SKILL-RECIPES.md), [Odin](ODIN-QA.md), [Zig](ZIG-QA.md), [headless game QA](SKILLS.md#fixed-headless-run-script-rc68) |
@@ -81,7 +81,7 @@ MIT covers the original project code and adapted original guides. External tools
 
 [Equivalent-output performance comparison](CODE-BENCHMARK.md) using optional Hyperfine.
 
-[Local image planning and structural PNG verification](IMAGE-PLAN.md): `image-plan` (external local image engine required).
+[Local image planning and structural PNG verification](IMAGE-PLAN.md): `image-plan`, `image-latest` (external local image engine required).
 
 `image-engine`: optional one-to-four-image local SD CLI execution, with reviewed plan, pinned engine/weights and cooperating GPU lease ([guide](IMAGE-PLAN.md)).
 
@@ -96,3 +96,7 @@ MIT covers the original project code and adapted original guides. External tools
 `local-docs`: [Local documentation search / búsqueda documental local](LOCAL-DOCS.md).
 
 `file-ops`: [Reviewed local file operations / Operaciones locales revisadas](FILE-OPS.md).
+
+`goal-notices`: [Local goal receipts / Avisos locales](GOAL-NOTICES.md).
+
+`image-latest`: [Recent local images / Imágenes recientes](IMAGE-LATEST.md).

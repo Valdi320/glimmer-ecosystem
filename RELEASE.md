@@ -484,3 +484,5 @@ RC101 adds explicitly owner-written private notes, isolated general/project scop
 RC102 adds selected-corpus local documentation search, checked source line excerpts and explicitly reviewed local-model citation context; no corpus shipped or automatic retrieval. [Local documentation](LOCAL-DOCS.md).
 
 RC102 also adds explicit reviewed file operations (anonymous-inode no-overwrite copy, single-directory creation), with source and parent identities and exact content hashes. Move is deliberately not automated because pathname rename cannot condition its source inode atomically. [File operations](FILE-OPS.md).
+
+RC103 adds local derived goal/attempt receipts with exact acknowledgments and no external delivery, and bounded explicit-directory recent PNG/JPEG/WebP signature selection with file hashes (not visual decoding). [Goal notices](GOAL-NOTICES.md) · [Recent images](IMAGE-LATEST.md).
