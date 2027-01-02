@@ -29,6 +29,12 @@ even when valid. RC111 additionally requires complete literal ISO dates
 citations and in the supporting review subquotes. Combining the year of one
 date with the day/month of another no longer suffices. This is a literal
 check, not calendar validation or semantic attribution of dates in words.
+RC112 also requires literal memory amounts with common byte/bit prefixes
+(KB/MB/GB/TB and binary variants) and optional /s rates to match in citations
+and review subquotes, whether written compactly or with spaces. It preserves
+number punctuation and unit case; it does not convert units, infer equivalent
+values or certify semantic relationships. Other units and unknown notation
+remain subject to the existing model review.
 Next, a separate local model review receives only the
 already-selected claims and their cited excerpts. It must cover every claim
 exactly once, judge subject, relationship, quantity, unit, date and negation,

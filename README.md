@@ -13,7 +13,7 @@ The video shows recorded RC95 results on Bazzite and direct example runs on Debi
 
 ## Get started in three steps
 
-1. **Install.** Linux, Python 3.11 or newer, no external Python dependencies for the core. Download a [reviewed preview RC111](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.111) (clean Linux installation verified; RC110 independently installed on Debian 13; not a stable release) or another [versioned preview](https://github.com/Valdi320/glimmer-ecosystem/releases), verify its manifest using [INSTALL.md](INSTALL.md), and use that version's launcher. No sudo or overwriting another version.
+1. **Install.** Linux, Python 3.11 or newer, no external Python dependencies for the core. Download a [reviewed preview RC112](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.112) (clean Linux installation verified; RC112 independently tested on Debian 13; not a stable release) or another [versioned preview](https://github.com/Valdi320/glimmer-ecosystem/releases), verify its manifest using [INSTALL.md](INSTALL.md), and use that version's launcher. No sudo or overwriting another version.
 2. **Create a private workspace.** From the installed directory, choose a new path you own:
 
    ```sh

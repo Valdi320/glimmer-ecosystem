@@ -585,7 +585,7 @@
     "file": "glimmer_core/fact_audit.py",
     "source_name": "facts.py",
     "source_sha256": "23e2fadc27bc3f25768bc59db364eb5c48fb9cdde76a99afcfddd5a8fea437ea",
-    "adaptation": "Port separate claim review and citation-local literal number checks to the existing selected-source report. No native resolver, source catalog, private question data, or automatic web disclosure. RC111 adds a public-port literal date token check over ISO and numeric slash dates. Original synthetic web/PDF tests; no new native source or private data."
+    "adaptation": "Port separate claim review and citation-local literal number checks to the existing selected-source report. No native resolver, source catalog, private question data, or automatic web disclosure. RC111 adds a public-port literal date token check over ISO and numeric slash dates. RC112 adds literal memory amount/unit checks including compact notation, binary prefixes, and rates. Original synthetic web/PDF tests; no new native source or private data."
   },
   {
     "file": "glimmer_core/runtime_fifo.py",

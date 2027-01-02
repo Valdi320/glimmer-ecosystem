@@ -22,8 +22,21 @@ SYSTEM=("Review every numbered claim against ONLY its attached literal source ex
 # Exact ISO and day/month/year forms only; no locale conversion is inferred.
 DATE=re.compile(r"(?<![\w/])(?:[0-9]{4}-[0-9]{2}-[0-9]{2}(?=$|T[0-9]{2}:|[^\w/])|[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}(?![\w/]))")
 
+# Memory quantities often omit the separating space (32GB). Preserve
+# the whole literal amount and unit, not just its number. Only this bounded
+# family is recognized; spacing may differ, but case, bits/bytes, decimal/
+# binary prefixes and a per-second suffix are never treated as equivalent.
+MEMORY_AMOUNT=re.compile(
+    r"(?<![\w.,])([+\-−]?\d+(?:[.,]\d+)*)(?:[ \t\u00a0\u202f]*)"
+    r"([kKMGTPE](?:i)?[Bb](?:/s)?)(?![\w/])")
+
 def numbers(text):
-    tokens=set(NUMBER.findall(text))
+    # Do not let the older standalone regex backtrack into a compact
+    # decimal/grouped amount, e.g. extracting "0" from "0.5GiB".
+    tokens=set(NUMBER.findall(MEMORY_AMOUNT.sub(" ",text)))
+    for amount,unit in MEMORY_AMOUNT.findall(text):
+        tokens.add(amount)
+        tokens.add(amount+unit)
     for date in DATE.findall(text):
         tokens.add(date)
         # ISO timestamps can place T immediately after the day. Preserve

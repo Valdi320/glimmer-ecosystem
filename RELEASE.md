@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc111
+# Portable edition scope — 0.1.0rc112
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -505,4 +505,8 @@ RC110 verification: independent Debian 13 Python 3.12.16 default suite ran 1,239
 
 RC111 closes a literal-date attribution defect in reviewed web and selected-PDF synthesis. In addition to existing numeric tokens, complete ISO and numeric slash dates must appear in both the claim's cited excerpts and the review's supporting subquotes. Eight original tests cover recombined dates, literal positive controls, supporting subquotes, timestamp dates, and the web and PDF paths. The older unreviewed web mode is unchanged. This check does not validate calendars, dates in words or truth.
 
-RC111 verification: the default suite on the Linux development PC ran 1,247 tests (1,051 applicable passed, 196 optional cases skipped). A separate clean source installation verified all 370 manifest files; the installed launcher reported RC111 and all eight new focused tests passed. The previous RC110 independent Debian installation remains the most recent independent Debian test. No real model was required for this fix.
+RC111 verification: the default suite on the Linux development PC ran 1,247 tests (1,051 applicable passed, 196 optional cases skipped). A separate clean source installation verified all 370 manifest files; the installed launcher reported RC111 and all eight new focused tests passed. Independent Debian 13 Python 3.12.16 clean installation also verified all 370 manifest files; 1,052 applicable passed, 195 optional cases skipped. No real model was required for this fix.
+
+RC112 closes a literal memory-amount omission in reviewed web/PDF synthesis: a claim of 64GB could previously pass the numeric check against 32GB because attached unit suffixes hid the numbers. Common memory amount/unit pairs and /s rates must now match in the claim excerpts and review subquotes, with spacing variants accepted and exact case, prefixes and rates retained. Twelve new synthetic tests cover wrong/recombined amounts, distinct units, rates, supporting subquotes, decimal/grouped spacing and web/PDF paths. Other units remain subject to model review; this is not a unit converter or truth verifier. Unreviewed mode remains unchanged.
+
+RC112 candidate verification: Debian 13 Python 3.12.16 default suite ran 1,259 tests: 1,064 applicable passed and 195 optional real-tool cases skipped. No real model was used.
