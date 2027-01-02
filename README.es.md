@@ -9,11 +9,11 @@
 
 **[Demostración ProofGate en 75 segundos (vídeo MP4)](https://github.com/Valdi320/glimmer-ecosystem/releases/download/v0.1.0-rc.97/glimmer-proofgate-demo.mp4)** · [Fuente del vídeo y resultados observados](https://github.com/Valdi320/glimmer-ecosystem/releases/download/v0.1.0-rc.97/glimmer-proofgate-demo-source.zip) · [Prueba avanzada en Linux compatible](examples/proofgate/README.md).
 
-El vídeo muestra resultados reales RC95 en Bazzite y ejecuciones directas de los ejemplos en Debian; no es una demostración de un modelo en vivo ni prueba de inteligencia general. RC95 superó 834 pruebas aplicables en Debian limpio (166 opcionales omitidas); RC97, 1.034 en el PC de desarrollo configurado. RC99 también se instaló en Debian limpio (886 pruebas aplicables correctas y 178 opcionales omitidas). [Cómo contribuir](CONTRIBUTING.md).
+El vídeo muestra resultados reales RC95 en Bazzite y ejecuciones directas de los ejemplos en Debian; no es una demostración de un modelo en vivo ni prueba de inteligencia general. RC95 superó 834 pruebas aplicables en Debian limpio (166 opcionales omitidas); RC97, 1.034 en el PC de desarrollo configurado. RC99 también se instaló en Debian limpio (886 pruebas aplicables correctas y 178 opcionales omitidas). RC110 también se instaló en Debian 13 limpio (1.044 pruebas aplicables correctas y 195 opcionales omitidas). [Cómo contribuir](CONTRIBUTING.md).
 
 ## Empieza en tres pasos
 
-1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión previa RC99 comprobada en Debian](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.99) (no estable) u otra [versión previa numerada](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
+1. **Instala.** Linux y Python 3.11 o superior, sin dependencias Python externas para el núcleo. Descarga una [versión previa RC111](https://github.com/Valdi320/glimmer-ecosystem/releases/tag/v0.1.0-rc.111) (instalación limpia en Linux comprobada; RC110 comprobada independientemente en Debian 13; no estable) u otra [versión previa numerada](https://github.com/Valdi320/glimmer-ecosystem/releases), comprueba su manifiesto según [INSTALL.md](INSTALL.md) y ejecuta el lanzador de esa versión. No necesita sudo ni sobrescribe otra instalación.
 2. **Crea un espacio privado.** Desde el directorio instalado, sustituye la ruta por una carpeta nueva de tu propiedad:
 
    ```sh

@@ -1,4 +1,4 @@
-# Portable edition scope — 0.1.0rc106
+# Portable edition scope — 0.1.0rc111
 
 This is a clean source candidate derived from the existing installed Glimmer ecosystem. It is not a full export of the private machine.
 
@@ -502,3 +502,7 @@ RC109 makes text chat and bounded tool-chat respect a single monotonic HTTP dead
 RC110 adds five portable, explicitly registered guide-only manifests adapted from reviewed local tool reference guides: Patina, Game Assets, Outprinted CAD, Realistic Model Remaster and llama.cpp comparisons. No runtime, binary, third-party code or private configuration is shipped; each manifest explicitly requires preview and owner approval. Focused tests verify all five register only as guides, reject unconfirmed or altered requests and cannot execute. [Optional reference workflows](TOOL-GUIDES.md).
 
 RC110 verification: independent Debian 13 Python 3.12.16 default suite ran 1,239 tests: 1,044 applicable passed and 195 optional real-tool cases skipped. The version-specific clean source installer verified all 369 files and the installed launcher registered all five guide-only manifests after explicit preview/adoption, rejecting every attempted execution. No external runtime or local model was tested for this documentation-only release.
+
+RC111 closes a literal-date attribution defect in reviewed web and selected-PDF synthesis. In addition to existing numeric tokens, complete ISO and numeric slash dates must appear in both the claim's cited excerpts and the review's supporting subquotes. Eight original tests cover recombined dates, literal positive controls, supporting subquotes, timestamp dates, and the web and PDF paths. The older unreviewed web mode is unchanged. This check does not validate calendars, dates in words or truth.
+
+RC111 verification: the default suite on the Linux development PC ran 1,247 tests (1,051 applicable passed, 196 optional cases skipped). A separate clean source installation verified all 370 manifest files; the installed launcher reported RC111 and all eight new focused tests passed. The previous RC110 independent Debian installation remains the most recent independent Debian test. No real model was required for this fix.

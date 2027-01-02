@@ -24,7 +24,12 @@ two local model calls instead of one. First, every standalone literal numeric
 token in a claim must be present in that claim's own quoted evidence (not
 elsewhere in the report). Numeric notation is intentionally conservative:
 rewritten numbers, arithmetic derivations and unit conversions may be refused
-even when valid. Next, a separate local model review receives only the
+even when valid. RC111 additionally requires complete literal ISO dates
+(YYYY-MM-DD) and numeric day/month/year dates to occur intact in the claim's
+citations and in the supporting review subquotes. Combining the year of one
+date with the day/month of another no longer suffices. This is a literal
+check, not calendar validation or semantic attribution of dates in words.
+Next, a separate local model review receives only the
 already-selected claims and their cited excerpts. It must cover every claim
 exactly once, judge subject, relationship, quantity, unit, date and negation,
 and supply exact subquotes from that claim's existing citations. Contradictions

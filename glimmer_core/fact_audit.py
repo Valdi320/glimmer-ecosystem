@@ -17,8 +17,19 @@ SYSTEM=("Review every numbered claim against ONLY its attached literal source ex
         "not whether it is proven true. Mark unsupported or uncertain whenever the evidence is insufficient. "
         "No tools, network or actions are available.")
 
+# Keep a date as a single literal in addition to its numeric components.
+# Otherwise components from different citations can fabricate an unseen date.
+# Exact ISO and day/month/year forms only; no locale conversion is inferred.
+DATE=re.compile(r"(?<![\w/])(?:[0-9]{4}-[0-9]{2}-[0-9]{2}(?=$|T[0-9]{2}:|[^\w/])|[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}(?![\w/]))")
+
 def numbers(text):
-    return set(NUMBER.findall(text))
+    tokens=set(NUMBER.findall(text))
+    for date in DATE.findall(text):
+        tokens.add(date)
+        # ISO timestamps can place T immediately after the day. Preserve
+        # numeric components of the verified literal date even there.
+        tokens.update(NUMBER.findall(date))
+    return tokens
 
 def check_numbers(claims):
     for claim in claims:
